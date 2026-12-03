@@ -27,7 +27,9 @@ async def main(proy, salida):
                 fotos.append(ruta)
             cols = min(5, len(fotos))
             ent = sum([['-i', f] for f in fotos], [])
-            esc = ';'.join(f'[{i}:v]scale=360:640,drawbox=x=27:y=73:w=306:h=427:color=red@0.6:t=2[v{i}]' for i in range(len(fotos)))
+            z = {'normal': (220, 420, 80, 80), 'todas': (288, 672, 120, 192), 'todasCentro': (288, 672, 192, 192), 'meta': (269, 672, 65, 65)}.get(json.loads(txt).get('proyecto', {}).get('zona') or 'normal', (220, 420, 80, 80))
+            caja = f'x={z[2]//3}:y={z[0]//3}:w={(1080-z[2]-z[3])//3}:h={(1920-z[0]-z[1])//3}'
+            esc = ';'.join(f'[{i}:v]scale=360:640,drawbox={caja}:color=red@0.6:t=2[v{i}]' for i in range(len(fotos)))
             lay = '|'.join(f'{(i % cols) * 360}_{(i // cols) * 640}' for i in range(len(fotos)))
             ids = ''.join(f'[v{i}]' for i in range(len(fotos)))
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *ent, '-filter_complex',

@@ -1,7 +1,7 @@
 {
   "app": "editor-videos-2d", "version": 1,
   "proyecto": {
-    "titulo": "Prueba del motor", "musicaId": null, "volumen": 0.1, "subtitulos": true, "sombreado": true, "paneo": true,
+    "titulo": "Prueba del motor", "musicaId": null, "volumen": 0.1, "subtitulos": true, "sombreado": true, "paneo": true, "zona": "todas",
     "escenas": [
       {
         "id": "e1", "fondo": "#FFD93D", "escenario": "aldea", "entrada": "pop", "segundos": 3, "ajustarVoz": true,
