@@ -1,0 +1,38 @@
+{
+  "app": "editor-videos-2d", "version": 1,
+  "proyecto": {
+    "titulo": "Prueba del motor", "musicaId": null, "volumen": 0.1, "subtitulos": true, "sombreado": true, "paneo": true,
+    "escenas": [
+      {
+        "id": "e1", "fondo": "#FFD93D", "escenario": "aldea", "entrada": "pop", "segundos": 3, "ajustarVoz": true,
+        "titulo": "Prueba del motor", "tamTitulo": 110, "colorTitulo": "#1E1E24",
+        "voz": "Imagínate que este video sale perfecto a la primera", "audioId": null,
+        "grafico": {"tipo": "ninguno", "icono": "estrella", "colorIcono": "#FF8C42", "valor": 0, "prefijo": "", "sufijo": "", "barras": [], "lista": []},
+        "personajes": [
+          {"color": "#4D96FF", "pose": "saluda", "cara": "feliz", "accesorio": "ninguno", "tam": "grande", "mirar": 1, "ropa": "campesino", "colorRopa": "", "cejas": false, "barba": "bigote", "colorBarba": ""},
+          {"color": "#FF6B6B", "pose": "parado", "cara": "sorpresa", "accesorio": "ninguno", "tam": "grande", "mirar": -1, "ropa": "vestido", "colorRopa": "", "cejas": false, "barba": "ninguna", "colorBarba": "", "pelo": "trenzas"}
+        ]
+      },
+      {
+        "id": "e2", "fondo": "#4D96FF", "escenario": "cuarto", "entrada": "zoom", "segundos": 3, "ajustarVoz": true,
+        "titulo": "Luz de ventana", "tamTitulo": 110, "colorTitulo": "#FFFFFF",
+        "voz": "Con fondos con profundidad sombreado y paneo", "audioId": null,
+        "grafico": {"tipo": "icono", "icono": "libro", "colorIcono": "#FF8C42", "valor": 0, "prefijo": "", "sufijo": "", "barras": [], "lista": []},
+        "personajes": [
+          {"color": "#B37BFF", "pose": "piensa", "cara": "picaro", "accesorio": "lentes", "tam": "grande", "mirar": 1, "ropa": "formal", "colorRopa": "", "cejas": true, "barba": "barbaLarga", "colorBarba": ""}
+        ]
+      },
+      {
+        "id": "e3", "fondo": "#6BCB77", "escenario": "selva", "entrada": "slide", "segundos": 3, "ajustarVoz": true,
+        "titulo": "Sígueme para más historias", "tamTitulo": 100, "colorTitulo": "#FFFFFF",
+        "voz": "Sígueme para más historias", "audioId": null,
+        "grafico": {"tipo": "ninguno", "icono": "estrella", "colorIcono": "#FF8C42", "valor": 0, "prefijo": "", "sufijo": "", "barras": [], "lista": []},
+        "personajes": [
+          {"color": "#6BCB77", "pose": "celebra", "cara": "feliz", "accesorio": "gorra", "tam": "grande", "mirar": 1, "ropa": "moderno", "colorRopa": "", "cejas": false, "barba": "ninguna", "colorBarba": ""},
+          {"especie": "oso", "color": "#FFD93D", "pose": "camina", "cara": "feliz", "accesorio": "ninguno", "tam": "mediano", "mirar": -1, "ropa": "ninguna", "colorRopa": "", "cejas": false, "barba": "ninguna", "colorBarba": ""}
+        ]
+      }
+    ]
+  },
+  "audios": {}
+}

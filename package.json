@@ -1,0 +1,13 @@
+{
+  "name": "videos-2d",
+  "private": true,
+  "description": "Motor de los videos 2D animados de Las Historias de Lena (monitos de palitos): dibujo, render a MP4 y portadas",
+  "dependencies": {
+    "mp4-muxer": "5.2.2",
+    "@fontsource/fredoka": "^5",
+    "@fontsource/anton": "^5",
+    "@fontsource/playfair-display": "^5",
+    "@fontsource/permanent-marker": "^5",
+    "@fontsource/special-elite": "^5"
+  }
+}

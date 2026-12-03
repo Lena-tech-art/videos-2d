@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Fredoka';font-weight:600;src:url(data:font/woff2;base64,__FONT600__) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:700;src:url(data:font/woff2;base64,__FONT700__) format('woff2')}
+</style></head><body>
+<script>__MUXER__</script>
+<script>__MOTOR__
+const aB64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+async function fuentes(){await document.fonts.load(font(100));await document.fonts.load(font(100,600))}
+window.cargar=async txt=>{const o=JSON.parse(txt);for(const k in AUD)delete AUD[k];
+  for(const [id,a] of Object.entries(o.audios||{}))await cargarAudio(a.dataUrl,a.name,id);
+  P=o.proyecto;P.escenas=P.escenas.map(s=>nuevaEscena({...s,grafico:{...nuevaEscena().grafico,...(s.grafico||{})},personajes:(s.personajes||[]).map(pj)}));
+  await fuentes();return {escenas:P.escenas.map((s,i)=>({n:i+1,inicio:inicioEsc(i),frames:framesEsc(s),segundos:durEsc(s)})),total:totalFrames()}};
+window.foto=f=>{const c=document.createElement('canvas');c.width=W;c.height=H;dibFrame(c.getContext('2d'),f);return c.toDataURL('image/png')};
+window.exportar=async()=>{
+  let vc=null;for(const c of ['avc1.640028','avc1.4d0028','avc1.42002a'])if((await VideoEncoder.isConfigSupported({codec:c,width:W,height:H,bitrate:8e6,framerate:FPS})).supported){vc=c;break}
+  const mix=await mezcla();let ac=null;
+  if(mix)for(const [c,n] of [['mp4a.40.2','aac'],['opus','opus']])if((await AudioEncoder.isConfigSupported({codec:c,sampleRate:48000,numberOfChannels:2,bitrate:160000})).supported){ac={c,n};break}
+  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},audio:ac?{codec:ac.n,sampleRate:48000,numberOfChannels:2}:undefined,fastStart:'in-memory'});
+  let err=null;const ve=new VideoEncoder({output:(ch,md)=>muxer.addVideoChunk(ch,md),error:e=>err=e});ve.configure({codec:vc,width:W,height:H,bitrate:8e6,framerate:FPS});
+  const oc=document.createElement('canvas');oc.width=W;oc.height=H;const ox=oc.getContext('2d',{alpha:false}),N=totalFrames();
+  for(let f=0;f<N;f++){if(err)throw err;dibFrame(ox,f);const vf=new VideoFrame(oc,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(vf,{keyFrame:f%60===0});vf.close();while(ve.encodeQueueSize>6)await new Promise(r=>setTimeout(r,4))}
+  await ve.flush();
+  if(ac){const ae=new AudioEncoder({output:(ch,md)=>muxer.addAudioChunk(ch,md),error:e=>err=e});ae.configure({codec:ac.c,sampleRate:48000,numberOfChannels:2,bitrate:160000});
+    const L=mix.getChannelData(0),R=mix.getChannelData(1);for(let s=0;s<mix.length;s+=4800){const n=Math.min(4800,mix.length-s),b=new Float32Array(n*2);b.set(L.subarray(s,s+n),0);b.set(R.subarray(s,s+n),n);
+      ae.encode(new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(s/48000*1e6),data:b}))}await ae.flush();if(err)throw err}
+  muxer.finalize();return {b64:aB64(new Uint8Array(muxer.target.buffer)),audio:ac?ac.n:null,frames:N}};
+</script></body></html>
