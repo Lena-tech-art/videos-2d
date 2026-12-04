@@ -99,6 +99,7 @@ let CARD: HTMLCanvasElement | null = null;
 const MX = 250, MY = 150, CW = 1100, CH = 1200;
 /** mismas medidas de entrada que dibPersonaje del 2D: (cx, by) = pies, alto = alto del muñeco de 300 unidades */
 function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, alto: number, lf: number, sombraPiso: number | null) {
+  by += 26; // un poco más abajo, para que pise el piso del escenario
   const t = lf / 30, pose = c.pose, k = (alto / 300) * 0.34, dir = c.mirar === -1 ? -1 : 1;
   const expr: any = CARA[c.cara] || "feliz", blink = lf % 90 < 4, o = traje(c);
   const w = Math.ceil(CW * k), h = Math.ceil(CH * k);

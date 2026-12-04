@@ -18,14 +18,14 @@ var PLANO = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // ../../tmp/tmp.v4tYsQNWB4/plano.ts
+  // ../../tmp/tmp.7ycdS8PDPM/plano.ts
   var plano_exports = {};
   __export(plano_exports, {
     dibujar: () => dibujar,
     soporta: () => soporta
   });
 
-  // ../../tmp/tmp.v4tYsQNWB4/toon.ts
+  // ../../tmp/tmp.7ycdS8PDPM/toon.ts
   var INK = "#241726";
   var SKIN = "#ffe2c2";
   var WHITE = "#ffffff";
@@ -1607,7 +1607,7 @@ var PLANO = (() => {
     p.rot = null;
   };
 
-  // ../../tmp/tmp.v4tYsQNWB4/sombra.ts
+  // ../../tmp/tmp.7ycdS8PDPM/sombra.ts
   var SOMBRA = (x) => {
     const c = x.canvas, W = c.width, H = c.height, m = x.getTransform(), u = Math.hypot(m.a, m.b);
     const mk = () => {
@@ -1650,7 +1650,7 @@ var PLANO = (() => {
     x.restore();
   };
 
-  // ../../tmp/tmp.v4tYsQNWB4/ropa2d.ts
+  // ../../tmp/tmp.7ycdS8PDPM/ropa2d.ts
   var ORO = "#e8c45a";
   var TELA = [0.64, 0.66, 0.74];
   var panel = (p, G, pts, col, w = 3.6) => {
@@ -1985,7 +1985,7 @@ var PLANO = (() => {
     };
   }
 
-  // ../../tmp/tmp.v4tYsQNWB4/plano.ts
+  // ../../tmp/tmp.7ycdS8PDPM/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
   var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
   function traje(c) {
@@ -2120,6 +2120,7 @@ var PLANO = (() => {
   var CW = 1100;
   var CH = 1200;
   function dibujar(ctx, c, cx, by, alto, lf, sombraPiso) {
+    by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
     const expr = CARA[c.cara] || "feliz", blink = lf % 90 < 4, o = traje(c);
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
