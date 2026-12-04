@@ -20,7 +20,9 @@ async def main(proy, salida):
             os.makedirs('revision', exist_ok=True)
             fotos = []
             for e in info['escenas']:
-                f = e['inicio'] + int(e['frames'] * 0.7)
+                lf = int(e['frames'] * 0.7)
+                if lf % 90 < 4: lf += 5  # que la foto no caiga en un parpadeo
+                f = e['inicio'] + lf
                 png = await pg.evaluate('f => foto(f)', f)
                 ruta = f"revision/escena{e['n']}.png"
                 open(ruta, 'wb').write(base64.b64decode(png.split(',')[1]))
