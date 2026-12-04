@@ -3,12 +3,13 @@
 Uso: python3 portada.py datos.json salida.jpg
 datos.json:
 {
-  "estilo": "periodico" | "expediente" | "polaroid",
+  "estilo": "periodico" | "expediente" | "polaroid" | "subasta",
   "lineas": [["VIVIÓ", 150, "n"], ["18 MESES", 190, "a"], ["SIN CABEZA", 140, "n"]],
      # n = color normal, a = color de acento; tamaño en px (bajar si no cabe en una línea)
   "anio": "1945",
   "imagen": "img.png",          # cuadro del video SIN textos (recortar con ffmpeg)
   "pie": "el pollo Mike · Colorado, EE. UU.",   # periodico: línea de abajo; polaroid: texto escrito en la foto
+  "titular": "SUBASTA", "etiqueta": "PRECIO",   # solo subasta (cartel): cabecera y rótulo con el dato tapado
   "acento": "#D62828",          # opcional
   "fondo": "#F2E6CC"            # opcional
 }
@@ -61,6 +62,17 @@ elif est == "expediente":
 <img class="ab" src="{img}" style="left:140px;top:860px;width:800px;height:800px;object-fit:cover;border:22px solid #fff;box-shadow:12px 14px 0 #00000055;transform:rotate(3deg)">
 <div class="ab" style="left:420px;top:830px;width:260px;height:70px;background:#ffffffaa;transform:rotate(-8deg)"></div>
 <div class="ab" style="left:110px;top:1660px;font:70px SE;color:{ac};border:8px solid {ac};padding:6px 26px;transform:rotate(-7deg)">HISTORIA REAL</div></body></html>"""
+elif est == "subasta":
+    ac = d.get("acento", "#9E1B1B"); bg = d.get("fondo", "#F4E6C4")
+    html = head + f"""body{{background:#4A2E1C;background-image:repeating-linear-gradient(90deg,#00000030 0 4px,transparent 4px 180px)}}</style></head><body>
+<div class="ab" style="left:60px;top:90px;width:960px;height:1740px;background:{bg};background-image:radial-gradient(ellipse at center,transparent 55%,#8a5a2455);box-shadow:18px 22px 0 #00000055"></div>
+<div class="ab" style="left:90px;top:120px;width:900px;height:1680px;border:10px double #2B1B10"></div>
+<div class="ab" style="left:0;right:0;top:165px;text-align:center;font:900 140px PF;color:#2B1B10;letter-spacing:6px">{d.get("titular","SUBASTA")}</div>
+<div class="ab" style="left:150px;right:150px;top:345px;border-top:5px solid #2B1B10;border-bottom:2px solid #2B1B10;padding:12px 0;text-align:center;font:46px SE;color:#2B1B10">AÑO {anio}</div>
+{lineas('A', 470, 1.12, '#2B1B10', ac)}
+<img class="ab" src="{img}" style="left:220px;top:975px;width:640px;height:640px;object-fit:cover;border-radius:50%;border:16px solid #2B1B10;outline:8px solid #C99A3C">
+<div class="ab" style="left:240px;width:600px;top:1565px;background:{ac};color:#FFF3D6;text-align:center;font:64px SE;padding:22px 0;transform:rotate(-4deg);box-shadow:8px 10px 0 #00000050">{d.get("etiqueta","PRECIO")}: <span style="display:inline-block;width:210px;height:54px;background:#2B1B10;vertical-align:-6px"></span></div>
+<div class="ab" style="left:0;right:0;top:1725px;text-align:center;font:36px SE;color:#2B1B10">{pie}</div></body></html>"""
 elif est == "polaroid":
     ac = d.get("acento", "#FFD93D"); bg = d.get("fondo", "#22253A")
     html = head + f"""body{{background:{bg};background-image:radial-gradient(#ffffff10 2px,transparent 2px);background-size:40px 40px}}</style></head><body>
