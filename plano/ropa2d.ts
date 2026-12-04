@@ -1,0 +1,151 @@
+// Ropa y accesorios del 2D que no existían en el 3D, con el mismo diseño (sello) y las mismas herramientas de dibujo.
+import { Pen, conSello, EPOCA, SKINS, INK, ROJO, mul } from "./toon";
+type P2 = [number, number];
+const ORO = "#e8c45a", BLANCO = "#f6f3ea", TELA: any = [0.64, 0.66, 0.74];
+
+const panel = (p: Pen, G: any, pts: P2[], col: string, w = 3.6) => { p.gradFill(pts, col, mul(col, TELA), G.light); p.poly(pts, null, w * G.u); };
+const X = (G: any) => (G.side ? G.tcx + 0.42 * G.ta : G.tcx);
+/** falda de casaca o túnica */
+const falda = (p: Pen, G: any, col: string, largo: number, ancho = 1.15) => {
+  const { tcx, ta, torsoBot: tb, HH, u } = G, w = G.side ? 0.75 : 1;
+  panel(p, G, [[tcx - ta * 0.95 * w, tb - 26 * u], [tcx + ta * 0.95 * w, tb - 26 * u], [tcx + ta * ancho * w, tb + largo * HH], [tcx - ta * ancho * w, tb + largo * HH]], col);
+};
+const cinto = (p: Pen, G: any, col: string, hebilla = true) => {
+  const { tcx, ta, torsoBot: tb, u } = G, w = G.side ? 0.7 : 0.97;
+  p.band([[tcx - ta * w, tb - 24 * u], [tcx + ta * w, tb - 24 * u]], col, 8 * u, 2 * u);
+  if (hebilla) p.poly([[X(G) - 6 * u, tb - 30 * u], [X(G) + 6 * u, tb - 30 * u], [X(G) + 6 * u, tb - 18 * u], [X(G) - 6 * u, tb - 18 * u]], ORO, 2 * u);
+};
+const botones = (p: Pen, G: any, ys: number[], col = ROJO, dx = 0) => { for (const y of ys) p.ell(X(G) + dx * G.u, G.chin + y * G.u, 2.8 * G.u, 2.8 * G.u, col, 1.4 * G.u); };
+const pechera = (p: Pen, G: any, col: string, w0: number, largo: number, w1 = 0) => {
+  const x = X(G), { chin, u } = G, k = G.side ? 0.5 : 1; p.poly([[x - w0 * k * u, chin - 3 * u], [x + w0 * k * u, chin - 3 * u], [x + w1 * k * u, chin + largo * u], [x - w1 * k * u, chin + largo * u]], col, 2.4 * u);
+};
+const cuello = (p: Pen, G: any, col: string) => { const x = X(G), { chin, u } = G; for (const s of [-1, 1]) p.poly([[x, chin + 3 * u], [x + s * 20 * u, chin - 4 * u], [x + s * 14 * u, chin + 14 * u]], col, 2.2 * u); };
+const caña = (col: string, alto: number) => (p: Pen, q: P2, s: number, u: number, HH: number) => { p.band([[q[0] - s * 3 * u, q[1] - alto * HH], [q[0], q[1] - 2 * u]], col, 18 * u, 3 * u, "round"); };
+const disco = (p: Pen, G: any, x: number, y: number, rx: number, ry: number, col: string, w = 3) => p.ell(G.hx + x * G.u, G.hc + y * G.u, rx * G.u, ry * G.u, col, w * G.u);
+const forma = (p: Pen, G: any, pts: P2[], col: string, w = 3.6) => p.poly(pts.map(([x, y]) => [G.hx + x * G.u, G.hc + y * G.u] as P2), col, w * G.u);
+const arco = (x0: number, x1: number, y: number, h: number, n = 12): P2[] => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [x0 + (x1 - x0) * t, y - h * Math.sin(Math.PI * t)] as P2; });
+const trenza = (p: Pen, G: any, s: number, col: string, lazo: string) => {
+  for (let i = 0; i < 4; i++) disco(p, G, s * (46 + i * 1.5), 20 + i * 14, 10 - i * 0.7, 9, col, 2.6);
+  disco(p, G, s * 52.5, 74, 5, 4.5, lazo, 2.2);
+};
+const base = (extra: any) => conSello({ jacket: "#888888", pants: "#38363f", boots: "#5a3b2a", skin: SKINS[1], limpio: true, ...extra }) as any;
+
+/** ropa del 2D -> traje con el diseño 3D. col = colorRopa del proyecto (vacío = el del 2D) */
+export const ROPA2D: Record<string, (col: string) => any> = {
+  campesino74: (c) => base({ jacket: c || "#4f6f8f", pants: "#5a4a38", boots: "#2b2830", hat: "straw", sinPanuelo: true,
+    torso: (p: Pen, G: any) => { falda(p, G, c || "#4f6f8f", 0.16, 1.08); const x = X(G), { chin, torsoBot: tb, u } = G;
+      p.band([[x - 15 * u, chin + 1 * u], [x + 15 * u, chin + 1 * u]], mul(c || "#4f6f8f", TELA), 7 * u, 2 * u, "round");
+      p.stroke([[x, chin + 4 * u], [x, tb + 0.15 * G.HH]], 2 * u, INK);
+      for (const y of [14, 32, 50]) { p.stroke([[x - 9 * u, chin + y * u], [x + 9 * u, chin + y * u]], 3.4 * u, INK); botones(p, G, [y]); }
+      if (!G.side) p.poly([[x + 16 * u, tb - 14 * u], [x + 32 * u, tb - 16 * u], [x + 33 * u, tb + 1 * u], [x + 17 * u, tb + 3 * u]], "#c49a63", 2 * u); } }),
+  moderno: (c) => base({ jacket: c || "#f08a2c", pants: "#3b5ba9", boots: "#f4f1ea", sinPanuelo: true,
+    torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, u } = G; p.stroke([[x, chin + 10 * u], [x, tb - 28 * u]], 2 * u, INK); cuello(p, G, "#ffffff"); botones(p, G, [24, 40, 56]); cinto(p, G, "#5a3b2a", false); } }),
+  traje: (c) => base({ jacket: c || "#5a6170", pants: c || "#5a6170", boots: "#2b2830", sinPanuelo: true,
+    torso: (p: Pen, G: any) => { falda(p, G, c || "#5a6170", 0.14, 1.04); const x = X(G), { chin, u } = G;
+      pechera(p, G, "#ffffff", 17, 50, 2);
+      p.poly([[x - 4.5 * u, chin + 2 * u], [x + 4.5 * u, chin + 2 * u], [x + 7 * u, chin + 35 * u], [x, chin + 45 * u], [x - 7 * u, chin + 35 * u]], ROJO, 2.2 * u);
+      for (const s of [-1, 1]) p.poly([[x + s * 17 * u, chin - 4 * u], [x + s * 29 * u, chin + 6 * u], [x + s * 20 * u, chin + 20 * u], [x + s * 23 * u, chin + 25 * u], [x + s * 3 * u, chin + 52 * u]], mul(c || "#5a6170", [0.85, 0.85, 0.88]), 2.4 * u);
+      botones(p, G, [62], INK); } }),
+  soldado: (c) => base({ jacket: c || "#8c8a55", pants: "#77744a", boots: "#4a3a2a", sinPanuelo: true, caña: caña("#4a3a2a", 0.25),
+    torso: (p: Pen, G: any) => { falda(p, G, c || "#8c8a55", 0.1, 1.05); const x = X(G), { chin, u } = G;
+      cuello(p, G, "#77744a"); if (!G.side) for (const s of [-1, 1]) { p.poly([[x + s * 11 * u, chin + 22 * u], [x + s * 31 * u, chin + 22 * u], [x + s * 31 * u, chin + 40 * u], [x + s * 11 * u, chin + 40 * u]], "#7e7c4c", 2 * u); p.ell(x + s * 21 * u, chin + 26 * u, 2 * u, 2 * u, ORO, u); }
+      botones(p, G, [24, 40, 56], ORO); cinto(p, G, "#5a3e2b"); },
+    atras: (p: Pen, G: any) => { for (const s of G.side ? [-1] : [-1, 1]) forma(p, G, [[s * 40, -22], [s * 57, 22], [s * 38, 18], [s * 34, -20]], c || "#8c8a55"); },
+    cabeza: (p: Pen, G: any) => { forma(p, G, [...arco(-52, 52, -25, 36), [52, -25]], c || "#8c8a55"); forma(p, G, [[-55, -28], [58, -27], [64, -19], [-55, -21]], "#5a5a3a", 3);
+      forma(p, G, Array.from({ length: 10 }, (_, i): P2 => { const r = i % 2 ? 3.5 : 8.5, a = (i * Math.PI) / 5 - Math.PI / 2; return [(G.side ? 18 : 0) + r * Math.cos(a), -44 + r * Math.sin(a)]; }), ORO, 1.8); } }),
+  napoleon: (c) => napo(c, false),
+  imperio: (c) => napo(c, true),
+  holandes: (c) => base({ jacket: c || "#2f2f3d", pants: c || "#2f2f3d", boots: "#2b2830", sinPanuelo: true, manga: c || "#2f2f3d", caña: caña("#f4f1ea", 0.28),
+    torso: (p: Pen, G: any) => { falda(p, G, c || "#2f2f3d", 0.24, 1.2); botones(p, G, [34, 49, 64], ORO); cinto(p, G, "#8b5a2b"); gorguera(p, G); },
+    cabeza: (p: Pen, G: any) => { forma(p, G, [[-31, -33], [-25, -80], [-8, -86], [14, -85], [27, -78], [32, -33]], "#26262f"); forma(p, G, [[-30, -46], [31, -46], [32, -36], [-31, -36]], "#8b5a2b", 2.4); disco(p, G, 0, -32, 68, 9, "#26262f", 3.6); } }),
+  holandesa: (c) => base({ jacket: c || "#3f5f6e", dress: c || "#3f5f6e", dressStyle: "lady", trim: "#f6f3ea",
+    torso: (p: Pen, G: any) => { const { tcx, chin, sole, W, HH, u } = G, y = chin + 62 * u;
+      panel(p, G, [[tcx - 0.2 * W, y], [tcx + 0.2 * W, y], [tcx + 0.31 * W, sole - 0.42 * HH], [tcx - 0.31 * W, sole - 0.42 * HH]], "#f4f1ea", 3);
+      p.band([[tcx - 0.28 * W, y], [tcx + 0.28 * W, y]], "#f4f1ea", 7 * u, 2 * u, "round"); gorguera(p, G); },
+    atras: (p: Pen, G: any) => forma(p, G, [...arco(-62, 62, -2, 66), [57, 30], [40, 34], [-40, 34], [-57, 30]], "#f6f3ea"),
+    cabeza: (p: Pen, G: any) => { forma(p, G, [...arco(-54, 54, -14, 46), ...arco(44, -44, -20, 15)], "#ffffff", 3); } }),
+  barroco: (c) => base({ jacket: c || "#7b2d3a", pants: "#3a3a48", boots: "#2b2830", sinPanuelo: true, manga: c || "#7b2d3a", caña: caña("#f4f1ea", 0.34),
+    torso: (p: Pen, G: any) => { falda(p, G, c || "#7b2d3a", 0.3, 1.28); const x = X(G), { chin, torsoBot: tb, tcx, ta, HH, u } = G;
+      p.band([[x, chin + 24 * u], [x, tb + 0.28 * HH]], ORO, 6 * u, 1.6 * u); p.band([[tcx - ta * 1.2, tb + 0.26 * HH], [tcx + ta * 1.2, tb + 0.26 * HH]], ORO, 6 * u, 1.6 * u); botones(p, G, [38, 54, 70], ORO, 9);
+      for (const s of [-1, 1]) p.poly([[x, chin - 3 * u], [x + s * 27 * u, chin - 3 * u], [x + s * 30 * u, chin + 24 * u], [x + s * 15 * u, chin + 30 * u], [x, chin + 13 * u]], "#ffffff", 2.4 * u); },
+    atras: (p: Pen, G: any) => { const pelo = "#5a3e2b"; for (const [x, y] of [[-46, -14], [-56, 6], [-52, 28], [-43, 47], [46, -14], [56, 6], [52, 28], [43, 47]]) disco(p, G, x, y, 17, 16, pelo); },
+    cabeza: (p: Pen, G: any) => { for (const [x, y] of [[-38, -31], [38, -31], [-22, -43], [22, -43], [0, -46]]) disco(p, G, x, y, 15, 13, "#5a3e2b", 2.8); } }),
+  galo: (c) => base({ jacket: c || "#4e8a3e", pants: "#a0522d", boots: "#5a3b2a", sinPanuelo: true, brows: "#b5651d",
+    torso: (p: Pen, G: any) => { const col = c || "#4e8a3e", { tcx, ta, chin, torsoBot: tb, HH, u } = G; falda(p, G, col, 0.2, 1.14);
+      p.clip([[tcx - ta * 0.9, chin + 8 * u], [tcx + ta * 0.9, chin + 8 * u], [tcx + ta * 1.1, tb + 0.19 * HH], [tcx - ta * 1.1, tb + 0.19 * HH]], () => {
+        for (let k = -3; k <= 3; k++) p.stroke([[tcx + k * 24 * u, chin], [tcx + k * 27 * u, tb + 0.25 * HH]], 4 * u, "rgba(255,230,120,0.45)");
+        for (let y = chin + 18 * u; y < tb + 0.2 * HH; y += 22 * u) p.stroke([[tcx - ta * 1.2, y], [tcx + ta * 1.2, y]], 3.6 * u, "rgba(36,23,38,0.25)"); });
+      cinto(p, G, "#5a3e2b"); const x = X(G); p.arc(x, chin - 2 * u, 19 * u, 13 * u, 15, 165, 8 * u); p.arc(x, chin - 2 * u, 19 * u, 13 * u, 15, 165, 4.6 * u, ORO);
+      for (const s of [-1, 1]) p.ell(x + s * 17 * u, chin + 3 * u, 4 * u, 4 * u, ORO, 1.8 * u); },
+    atras: (p: Pen, G: any) => disco(p, G, 0, -6, 55, 47, "#d9822b", 3.6),
+    cabeza: (p: Pen, G: any) => { for (const [x, y, rx] of [[-40, -30, 15], [40, -30, 15], [-23, -43, 18], [23, -43, 18], [0, -46, 20]]) disco(p, G, x, y, rx, 13, "#d9822b", 2.8);
+      for (const s of G.side ? [-1] : [-1, 1]) trenza(p, G, s, "#d9822b", ORO); } }),
+};
+function gorguera(p: Pen, G: any) {
+  const x = X(G), { chin, u } = G;
+  for (let i = 0; i <= 8; i++) { const t = i / 8; p.ell(x + (t - 0.5) * 62 * u, chin + (1 + 15 * Math.sin(Math.PI * t)) * u, 7.5 * u, 7.5 * u, "#ffffff", 1.8 * u); }
+  p.poly([[x - 30 * u, chin - 4 * u], [x + 30 * u, chin - 4 * u], [x + 18 * u, chin + 10 * u], [x, chin + 15 * u], [x - 18 * u, chin + 10 * u]], "#ffffff", 0);
+}
+function napo(c: string, oficial: boolean) {
+  const col = c || "#2c3e78";
+  return base({ jacket: col, pants: "#f4f1ea", boots: "#1e1e24", hat: "bicorne", bajar: 11, manga: col, sinPanuelo: true, caña: caña("#1e1e24", 0.36),
+    fondo: (p: Pen, G: any) => { const { tcx, ta, torsoBot: tb, HH, u } = G; for (const s of [-1, 1]) panel(p, G, [[tcx + s * ta * 0.4, tb - 24 * u], [tcx + s * ta * 1.02, tb - 24 * u], [tcx + s * ta * 1.25, tb + 0.48 * HH], [tcx + s * ta * 0.75, tb + 0.4 * HH]], col); },
+    torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, tcx, ta, u } = G; pechera(p, G, "#f4f1ea", 15, (tb - chin) / u - 24, 16);
+      p.band([[x - 14 * u, chin + 1 * u], [x + 14 * u, chin + 1 * u]], ROJO, 7 * u, 2 * u, "round");
+      for (const s of G.side ? [0] : [-1, 1]) botones(p, G, [22, 40, 58], ORO, s * 24);
+      cinto(p, G, oficial ? ROJO : "#f4f1ea", false);
+      if (oficial) for (const s of G.side ? [-1] : [-1, 1]) { const ex = tcx + s * ta * 0.82; p.ell(ex, chin + 10 * u, 15 * u, 8 * u, ORO, 2.4 * u); for (const k of [-9, -3, 3, 9]) p.stroke([[ex + k * u, chin + 15 * u], [ex + (k + s) * u, chin + 24 * u]], 3 * u, ORO); } },
+    cabeza: oficial ? (p: Pen, G: any) => forma(p, G, [[-6, -57], [-10, -73], [2, -84], [22, -86], [38, -74], [24, -76], [14, -69], [10, -57]], "#ffffff", 3) : undefined });
+}
+
+/** pelo, accesorios y piernas del proyecto, sobre cualquier traje */
+export function extras(o: any, c: any) {
+  // mujer: se deduce del vestido, el peinado o el accesorio (el proyecto no tiene ese dato)
+  const fem = (!c.barba || c.barba === "ninguna") && (c.ropa === "vestido" || c.ropa === "holandesa" || ["melena", "mono", "trenzas", "colitas"].includes(c.pelo) || ["lazo", "flor", "diadema", "sombrerito", "cofia"].includes(c.accesorio));
+  if (fem) { o.fem = true; o.sinPanuelo = true; delete o.moustache; }
+  let elegido = c.pelo && c.pelo !== "ninguno" ? c.pelo : null;
+  if (!elegido && fem && (c.accesorio === "sombrerito" || c.accesorio === "cofia")) elegido = "melena";
+  if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra") elegido = "corto";
+  const pelo = elegido, cp = c.colorPelo || "#5a3e2b", ca = c.colorAcc || (c.accesorio === "flor" ? "#ff7eb6" : ROJO), acc = c.accesorio;
+  const prev = { atras: o.atras, cabeza: o.cabeza };
+  if (pelo) {
+    o.hair = cp;
+    if (!o.hat) { o.hat = "hair"; o.fringe = 0.3; }
+    if (o.hat === "hair") { o.hairStyle = pelo === "mono" ? "bun" : "short"; o.sinMecha = true; o.nucaPropia = true; }
+  }
+  if (acc === "gorra") { o.bajar = 3; o.hat = "cap"; o.cap = c.colorAcc || "#3a3742"; o.cabeza = undefined; prev.cabeza = undefined; }
+  o.atras = (p: Pen, G: any) => { prev.atras?.(p, G); if (fem && (pelo === "trenzas" || pelo === "colitas" || pelo === "mono")) disco(p, G, G.side ? -7 : 0, -3, 54, 48, cp, 3.6); if (pelo === "melena") forma(p, G, [...arco(-54, 54, -8, 50), [58, 22], [56, 40], [44, 50], [30, 43], [-30, 43], [-44, 50], [-56, 40], [-58, 22]], cp); if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) forma(p, G, [[s * 44, -22], [s * 70, -8], [s * 72, 16], [s * 60, 34], [s * 56, 8], [s * 40, -4]], cp); };
+  o.cabeza = (p: Pen, G: any) => {
+    prev.cabeza?.(p, G);
+    if (pelo === "trenzas") for (const s of G.side ? [-1] : [-1, 1]) trenza(p, G, s, cp, ca);
+    if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) disco(p, G, s * 47, -18, 6.5, 6.5, ca, 2.4);
+    if (pelo === "mono") p.stroke([[G.hx - 13 * G.u, G.hc - 46 * G.u], [G.hx + 13 * G.u, G.hc - 46 * G.u]], 4 * G.u, ca);
+    if (acc === "lentes") { const dx = G.side ? 19 : G.fx, grande = c.cara === "sorpresa" || c.cara === "asustado", r = grande ? 14.5 : 12.5, sep = grande ? 15 : 14;
+      for (const s of [-1, 1]) disco(p, G, dx + s * sep, 0, r, r, grande ? "rgba(255,255,255,0)" : "rgba(255,255,255,0.28)", grande ? 2.4 : 3);
+      p.stroke([[G.hx + (dx - 2) * G.u, G.hc - 2 * G.u], [G.hx + (dx + 2) * G.u, G.hc - 2 * G.u]], 3 * G.u, INK); }
+    if (acc === "lazo") { for (const s of [-1, 1]) forma(p, G, [[28, -42], [28 + s * 20, -55], [28 + s * 20, -29]], ca, 3); disco(p, G, 28, -42, 6, 6, ca, 2.6); }
+    if (acc === "flor") { for (let a = 0; a < 5; a++) disco(p, G, 32 + 9 * Math.cos(a * 1.257), -38 + 9 * Math.sin(a * 1.257), 7, 7, ca, 2.2); disco(p, G, 32, -38, 5, 5, "#ffd93d", 2); }
+    if (acc === "diadema") { p.arc(G.hx, G.hc - 4 * G.u, 48 * G.u, 43 * G.u, 215, 325, 11 * G.u); p.arc(G.hx, G.hc - 4 * G.u, 48 * G.u, 43 * G.u, 215, 325, 7 * G.u, ca); }
+    if (acc === "sombrerito") { const G0 = G; G = { ...G0, hc: G0.hc + 7 * G0.u }; forma(p, G, [...arco(-34, 34, -42, 30), [34, -42]], "#f4e3b5"); forma(p, G, [[-33, -52], [33, -52], [34, -42], [-34, -42]], ca, 2.4); disco(p, G, 0, -38, 58, 9, "#f4e3b5", 3.4); disco(p, G, 30, -48, 7, 7, ca, 2.4); G = G0; }
+    if (acc === "cofia") { forma(p, G, [...arco(-46, 46, -24, 42), ...arco(40, -40, -26, 14)], "#ffffff", 3); for (let i = 0; i <= 6; i++) disco(p, G, -36 + i * 12, -27 - 12 * Math.sin((Math.PI * i) / 6), 6, 6, "#ffffff", 1.8); }
+  };
+  if (fem && (c.ropa === "moderno" || c.ropa === "traje")) mujer(o, c);
+  if (c.piernas === "palo") o.palo = true;
+  return o;
+}
+export const BASE3D = EPOCA;
+/** ropa moderna de mujer: blusa entallada con cintura y falda a la rodilla o pantalón */
+function mujer(o: any, c: any) {
+  const col = o.jacket, falda_ = (c.abajo || "falda") === "falda", abajo = falda_ ? (c.ropa === "traje" ? mul(col, [0.72, 0.72, 0.8]) : "#3b5ba9") : o.pants;
+  o.talle = 0.84; o.manga = col; o.pants = falda_ ? o.skin : abajo;
+  o.torso = (p: Pen, G: any) => {
+    const { tcx, ta, chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.8 : 1, x = X(G), cy = tb - 30 * u;
+    const q = (s: number, k: number, y: number): P2 => [tcx + s * ta * k * w, y];
+    if (falda_) panel(p, G, [q(-1, 0.82, cy), q(1, 0.82, cy), q(1, 1.18, tb + 0.04 * HH), q(1, 1.34, tb + 0.4 * HH), q(-1, 1.34, tb + 0.4 * HH), q(-1, 1.18, tb + 0.04 * HH)], abajo);
+    else panel(p, G, [q(-1, 0.84, cy), q(1, 0.84, cy), q(1, 1.14, tb + 2 * u), q(-1, 1.14, tb + 2 * u)], abajo);
+    p.band([q(-1, 0.84, cy), q(1, 0.84, cy)], ROJO, 7 * u, 2 * u);
+    p.poly([[x - 13 * u, chin - 4 * u], [x + 13 * u, chin - 4 * u], [x, chin + 17 * u]], o.skin, 2.4 * u);
+    if (c.ropa === "traje") for (const s of [-1, 1]) p.stroke([[x + s * 15 * u, chin - 3 * u], [x, chin + 30 * u], [x, cy - 4 * u]], 2.4 * u, INK);
+    botones(p, G, c.ropa === "traje" ? [38, 50] : [27, 41]);
+  };
+}

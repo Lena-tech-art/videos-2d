@@ -53,8 +53,8 @@ function wrapText(ctx,text,maxW){const words=String(text).split(/\s+/).filter(Bo
   for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width<=maxW||!cur)cur=t;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);return lines}
 function withPop(ctx,p,cx,cy,fn){if(p<=0.001)return;ctx.save();ctx.globalAlpha*=Math.min(1,p*2);ctx.translate(cx,cy);ctx.scale(p,p);ctx.translate(-cx,-cy);fn();ctx.restore()}
 
-const ROPAS={holandes:'Holandés de 1637 (sombrero y cuello blanco)',holandesa:'Holandesa de 1637 (cofia y delantal)',ninguna:'Ninguna',china:'Túnica china',kimono:'Kimono',samurai:'Armadura samurái',rey:'Rey (corona y capa)',romano:'Soldado romano',medieval:'Caballero medieval',vestido:'Vestido de época',campesino:'Campesino',formal:'Traje formal antiguo',soldado:'Soldado (uniforme años 40)',moderno:'Ropa moderna (camisa y jean)',traje:'Traje moderno',galo:'Galo (guerrero celta)',barroco:'Caballero del siglo XVII (peluca y cuello blanco)',napoleon:'Napoleón (casaca azul y bicornio)',imperio:'Oficial de Napoleón (charreteras y bicornio con pluma)'};
-const COLROPA={holandes:'#2F2F3D',holandesa:'#3F5F6E',china:'#C0392B',kimono:'#3B5BA9',samurai:'#8E2C2C',rey:'#7D3C98',romano:'#C0392B',medieval:'#9AA3AD',vestido:'#B37BFF',campesino:'#E2CFA0',formal:'#2B2B33',soldado:'#8C8A55',moderno:'#FF8C42',traje:'#5A6170',galo:'#4E8A3E',barroco:'#7B2D3A',napoleon:'#2C3E78',imperio:'#2C3E78'};
+const ROPAS={holandes:'Holandés de 1637 (sombrero y cuello blanco)',holandesa:'Holandesa de 1637 (cofia y delantal)',ninguna:'Ninguna',china:'Túnica china',kimono:'Kimono',samurai:'Armadura samurái',rey:'Rey (corona y capa)',romano:'Soldado romano',medieval:'Caballero medieval',vestido:'Vestido de época',campesino:'Campesino',campesino74:'Campesino chino (1974)',formal:'Traje formal antiguo',soldado:'Soldado (uniforme años 40)',moderno:'Ropa moderna (camisa y jean)',traje:'Traje moderno',galo:'Galo (guerrero celta)',barroco:'Caballero del siglo XVII (peluca y cuello blanco)',napoleon:'Napoleón (casaca azul y bicornio)',imperio:'Oficial de Napoleón (charreteras y bicornio con pluma)'};
+const COLROPA={holandes:'#2F2F3D',holandesa:'#3F5F6E',china:'#C0392B',kimono:'#3B5BA9',samurai:'#8E2C2C',rey:'#7D3C98',romano:'#C0392B',medieval:'#9AA3AD',vestido:'#B37BFF',campesino:'#E2CFA0',campesino74:'#4F6F8F',formal:'#2B2B33',soldado:'#8C8A55',moderno:'#FF8C42',traje:'#5A6170',galo:'#4E8A3E',barroco:'#7B2D3A',napoleon:'#2C3E78',imperio:'#2C3E78'};
 const BARBAS={ninguna:'Ninguna',bigote:'Bigote',barba:'Barba y bigote',barbaLarga:'Barba larga'};
 const PIERNAS={normales:'Normales',palo:'De palo (desde la rodilla)'};
 const ORO='#F2C14E';
@@ -98,7 +98,7 @@ function tcGuerrero(ctx,cx,by,h,v=0){const k=h/260;ctx.save();ctx.translate(cx-5
 
 
 function dibPersonaje0(ctx,c,cx,by,alto,lf){
-  const t=lf/30,dg=-Math.abs(Math.sin(t*3.2))*24,resp=Math.sin(t*3)*4,sw=Math.sin(t*8)*25,s=7.8,k=alto/300,pose=c.pose,ropa=c.ropa||'ninguna',col=c.colorRopa||COLROPA[ropa];
+  const t=lf/30,dg=-Math.abs(Math.sin(t*3.2))*24,resp=Math.sin(t*3)*4,sw=Math.sin(t*8)*25,s=7.8,k=alto/300,pose=c.pose,ropa=c.ropa==='campesino74'?'campesino':c.ropa||'ninguna',col=c.colorRopa||COLROPA[c.ropa];
   const B={parado:['M100 140 L72 180 L66 220','M100 140 L128 180 L134 220'],saluda:['M100 140 L72 180 L66 220',`M100 140 L150 118 L${180+sw/3} 74`],
     piensa:['M100 140 L72 180 L66 220','M100 140 L135 165 L112 112'],celebra:[`M100 140 L58 118 L${36+sw/4} 78`,`M100 140 L142 118 L${164-sw/4} 78`],
     'señala':['M100 140 L72 180 L66 220','M100 140 L145 135 L188 128'],camina:[`M100 140 L${85-sw/2} 180 L${80-sw} 215`,`M100 140 L${115+sw/2} 180 L${120+sw} 215`],
@@ -332,11 +332,18 @@ function dibPersonaje0(ctx,c,cx,by,alto,lf){
 // Con sombreado el personaje se dibuja aparte y luego se pega (así el sombreado solo cae sobre él).
 const OFF={};
 function dibPersonaje(ctx,c,cx,by,alto,lf){
+  // diseño plano (personajes del 3D): solo si el proyecto lo pide con "diseno":"plano"
+  if(P.diseno==='plano'&&typeof PLANO!=='undefined'&&PLANO.soporta(c)){
+    PLANO.dibujar(ctx,c,cx,by,alto,lf,FXon('sombras')&&FXC?Math.max(-30,Math.min(30,(cx-FXC.luz[0])/12)):null);
+    if(c.conejos)dibConejosPersonaje(ctx,c,cx,by,alto,lf);return}
   if(P.sombreado===false)return dibPersonaje0(ctx,c,cx,by,alto,lf);
   const k=alto/300,w=Math.ceil(280*k),h=Math.ceil(400*k);let o=OFF.c;if(!o)o=OFF.c=document.createElement('canvas');
   if(o.width<w||o.height<h){o.width=Math.max(o.width,w);o.height=Math.max(o.height,h)}
   const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,o.width,o.height);dibPersonaje0(x,c,140*k,380*k,alto,lf);
   ctx.drawImage(o,0,0,w,h,cx-140*k,by-380*k,w,h);
+  if(c.conejos)dibConejosPersonaje(ctx,c,cx,by,alto,lf);
+}
+function dibConejosPersonaje(ctx,c,cx,by,alto,lf){const k=alto/300;
   if(c.conejos){const t=lf/30,d=c.mirar===-1?-1:1;
     [[-118,0,1,0],[-64,6,1,2],[62,4,-1,1],[116,0,-1,3]].forEach(([dx,dy,dr,i])=>conejo(ctx,cx+dx*k,by+dy*k,0.75*k,dr,t,COLCON[i],i*1.3));
     [[-26,-70,1,-1.25,4],[22,-128,-1,1.25,1]].forEach(([dx,dy,dr,r,i])=>conejo(ctx,cx+dx*k+Math.sin(t*7+i)*2*k,by+dy*k,0.62*k,dr,t,COLCON[i],0,false,r))}
