@@ -18,14 +18,14 @@ var PLANO = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // ../../tmp/tmp.7ycdS8PDPM/plano.ts
+  // ../../tmp/tmp.9H2SdUMbjC/plano.ts
   var plano_exports = {};
   __export(plano_exports, {
     dibujar: () => dibujar,
     soporta: () => soporta
   });
 
-  // ../../tmp/tmp.7ycdS8PDPM/toon.ts
+  // ../../tmp/tmp.9H2SdUMbjC/toon.ts
   var INK = "#241726";
   var SKIN = "#ffe2c2";
   var WHITE = "#ffffff";
@@ -567,11 +567,12 @@ var PLANO = (() => {
       }
     }
     const mx = cx + 8 * u * facing, my = cy + 20 * u;
-    if (X2.beard) beardFront(p, mx, cy, u, X2.beard, X2.beardStyle ?? "full");
+    const ojon = X2.sello && (expr === "shock" || expr === "scared") ? 1 : 0;
+    if (X2.beard) beardFront(p, mx, cy + ojon * 5 * u, u, X2.beard, X2.beardStyle ?? "full");
     const abierta = F.mouth === "O" || F.mouth === "laugh";
     const baja = !X2.sello ? 0 : F.mouth === "O" ? moustache ? 4.5 : 4 : F.mouth === "laugh" ? moustache ? 4 : -1 : moustache ? 6 : 0;
-    mouth(p, F.mouth, mx, my + baja * u, u, X2.sello && F.mouth === "O" ? 0.68 : X2.sello && F.mouth === "laugh" ? 0.82 : 1);
-    if (moustache && X2.sello) bigote(p, mx, cy + (abierta ? 14 : 16.5) * u, u, moustache);
+    mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X2.sello && F.mouth === "O" ? 0.68 : X2.sello && F.mouth === "laugh" ? 0.82 : 1);
+    if (moustache && X2.sello) bigote(p, mx, cy + ((abierta ? 14 : 16.5) + ojon * 3) * u, u, moustache);
     else if (moustache) for (const s of [-1, 1])
       taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
     if (expr === "nervous" || expr === "scared" || expr === "preocupado") p.ell(cx + (X2.sello ? 36 : 40) * u * (facing || 1), cy + (X2.sello ? 3 : -22) * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -1607,7 +1608,7 @@ var PLANO = (() => {
     p.rot = null;
   };
 
-  // ../../tmp/tmp.7ycdS8PDPM/sombra.ts
+  // ../../tmp/tmp.9H2SdUMbjC/sombra.ts
   var SOMBRA = (x) => {
     const c = x.canvas, W = c.width, H = c.height, m = x.getTransform(), u = Math.hypot(m.a, m.b);
     const mk = () => {
@@ -1650,7 +1651,7 @@ var PLANO = (() => {
     x.restore();
   };
 
-  // ../../tmp/tmp.7ycdS8PDPM/ropa2d.ts
+  // ../../tmp/tmp.9H2SdUMbjC/ropa2d.ts
   var ORO = "#e8c45a";
   var TELA = [0.64, 0.66, 0.74];
   var panel = (p, G, pts, col, w = 3.6) => {
@@ -1767,6 +1768,67 @@ var PLANO = (() => {
         }), ORO, 1.8);
       }
     }),
+    emperador: (c) => {
+      const col = c || "#2c4a8c";
+      return base({
+        jacket: col,
+        pants: "#3a3f55",
+        boots: "#1e1e24",
+        hat: "bicorne",
+        bajar: 12,
+        manga: col,
+        sinPanuelo: true,
+        caña: caña("#1e1e24", 0.2),
+        torso: (p, G) => {
+          falda(p, G, col, 0.28, 1.18);
+          const x = X(G), { chin, tcx, ta, u } = G;
+          cuello(p, G, ORO);
+          for (const s of G.side ? [0] : [-1, 1]) botones(p, G, [22, 38, 54], ORO, s * 12);
+          p.band([[x - 22 * u, chin + 4 * u], [x + 22 * u, G.torsoBot - 30 * u]], ROJO, 9 * u, 2 * u);
+          cinto(p, G, "#1e1e24");
+          for (const s of G.side ? [-1] : [-1, 1]) {
+            const ex = tcx + s * ta * 0.82;
+            p.ell(ex, chin + 10 * u, 17 * u, 9 * u, ORO, 2.4 * u);
+            for (const k of [-10, -4, 2, 8]) p.stroke([[ex + k * u, chin + 16 * u], [ex + (k + s) * u, chin + 29 * u]], 3.4 * u, ORO);
+          }
+        },
+        cabeza: (p, G) => {
+          forma(p, G, [[-34, -34], [-39, -86], [-12, -92], [14, -91], [39, -86], [34, -34]], "#4a3a30");
+          forma(p, G, [[-35, -48], [35, -48], [35, -37], [-35, -37]], ORO, 2.4);
+          disco(p, G, 0, -33, 60, 8, "#4a3a30", 3.6);
+          forma(p, G, [[24, -52], [34, -84], [52, -112], [70, -116], [62, -92], [44, -66]], "#2f9a86", 3);
+          disco(p, G, 56, -100, 8, 9, "#3b5ba9", 2);
+          disco(p, G, 56, -100, 3.5, 4, ORO, 1.2);
+          disco(p, G, 24, -50, 8, 8, ROJO, 2.4);
+        }
+      });
+    },
+    policia: (c) => {
+      const col = c || "#26324f";
+      return base({
+        jacket: col,
+        pants: col,
+        boots: "#1e1e24",
+        manga: col,
+        sinPanuelo: true,
+        hat: "bicorne",
+        bajar: 11,
+        torso: (p, G) => {
+          falda(p, G, col, 0.2, 1.08);
+          botones(p, G, [20, 36, 52], ORO);
+          cinto(p, G, "#1e1e24");
+          if (!G.side) {
+            const x = X(G);
+            p.ell(x - 20 * G.u, G.chin + 24 * G.u, 8 * G.u, 9 * G.u, ORO, 2 * G.u);
+          }
+        },
+        cabeza: (p, G) => {
+          forma(p, G, [...arco(-46, 46, -32, 38), [46, -32]], col);
+          forma(p, G, [[-50, -34], [54, -34], [62, -22], [-50, -26]], "#15151c", 3);
+          disco(p, G, G.side ? 20 : 0, -50, 8, 9, ORO, 2);
+        }
+      });
+    },
     napoleon: (c) => napo(c, false),
     imperio: (c) => napo(c, true),
     holandes: (c) => base({
@@ -1985,7 +2047,7 @@ var PLANO = (() => {
     };
   }
 
-  // ../../tmp/tmp.7ycdS8PDPM/plano.ts
+  // ../../tmp/tmp.9H2SdUMbjC/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
   var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
   function traje(c) {
