@@ -3,7 +3,8 @@
 Uso: python3 portada.py datos.json salida.jpg
 datos.json:
 {
-  "estilo": "periodico" | "expediente" | "polaroid" | "subasta",
+  "estilo": "periodico" | "expediente" | "polaroid" | "subasta" | "postal",
+     # postal: tarjeta postal con borde de correo aéreo, estampilla con el año y matasellos con el pie
   "lineas": [["VIVIÓ", 150, "n"], ["18 MESES", 190, "a"], ["SIN CABEZA", 140, "n"]],
      # n = color normal, a = color de acento; tamaño en px (bajar si no cabe en una línea)
   "anio": "1945",
@@ -79,6 +80,15 @@ elif est == "polaroid":
 {lineas('PM', 150, 1.05, '#fff', ac)}
 <div class="ab" style="left:120px;top:880px;width:840px;height:960px;background:#fff;padding:36px 36px 0;transform:rotate(-4deg);box-shadow:16px 18px 0 #00000070">
 <img src="{img}" style="width:768px;height:768px;object-fit:cover;display:block"><div style="font:64px PM;color:#22253A;text-align:center;margin-top:24px">{pie or anio}</div></div></body></html>"""
+elif est == "postal":
+    ac = d.get("acento", "#D62828"); bg = d.get("fondo", "#1F3A5F")
+    html = head + f"""body{{background:{bg};background-image:repeating-linear-gradient(45deg,#ffffff0a 0 30px,transparent 30px 60px)}}</style></head><body>
+<div class="ab" style="left:50px;top:70px;width:980px;height:1780px;transform:rotate(-2deg);background:repeating-linear-gradient(135deg,{ac} 0 40px,#F4EFE2 40px 60px,#2C5FBF 60px 100px,#F4EFE2 100px 120px);box-shadow:20px 24px 0 #00000060"></div>
+<div class="ab" style="left:80px;top:100px;width:920px;height:1720px;transform:rotate(-2deg);background:#F4EFE2"></div>
+<div class="ab" style="right:110px;top:150px;width:200px;height:240px;background:#fff;border:10px dashed #F4EFE2;outline:6px solid {ac};transform:rotate(6deg);display:grid;place-items:center;font:64px A;color:{ac}">{anio}</div>
+<div class="ab" style="left:110px;top:170px;width:270px;height:270px;border:8px solid #1E1E24aa;border-radius:50%;transform:rotate(-14deg);display:grid;place-items:center;text-align:center;font:34px SE;color:#1E1E24aa;line-height:1.2">{pie}</div>
+{lineas('A', 470, 1.0, '#1E1E24', ac)}
+<img class="ab" src="{img}" style="left:150px;top:1010px;width:780px;height:740px;object-fit:cover;border:18px solid #fff;box-shadow:10px 12px 0 #00000040;transform:rotate(2deg)"></body></html>"""
 else:
     sys.exit("estilo desconocido: " + est)
 
