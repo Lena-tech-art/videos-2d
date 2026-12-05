@@ -1931,6 +1931,20 @@ var PLANO = (() => {
     },
     napoleon: (c) => napo(c, false),
     imperio: (c) => napo(c, true),
+  colonial: (c) => { const col = c || "#7a3b2a", cha = "#e8c86a", blanco = "#f6f3ea", peluca = "#e9e6df", som = "#26232b";
+    return base({ jacket: col, pants: "#e6d6b0", boots: "#2b2830", manga: col, sinPanuelo: true, caña: caña(blanco, 0.3),
+      fondo: (p, G) => { const { tcx, ta, torsoBot: tb, HH, u } = G; for (const s of [-1, 1]) panel(p, G, [[tcx + s * ta * 0.35, tb - 24 * u], [tcx + s * ta * 1.02, tb - 24 * u], [tcx + s * ta * 1.22, tb + 0.42 * HH], [tcx + s * ta * 0.6, tb + 0.36 * HH]], col); },
+      torso: (p, G) => { const x = X(G), { chin, torsoBot: tb, u } = G;
+        pechera(p, G, cha, 14, (tb - chin) / u - 18, 14);
+        botones(p, G, [24, 38, 52, 66], "#8a5a2b");
+        for (const s of G.side ? [0] : [-1, 1]) botones(p, G, [22, 42, 62], ORO, s * 24);
+        p.poly([[x - 10 * u, chin - 3 * u], [x + 10 * u, chin - 3 * u], [x + 7 * u, chin + 22 * u], [x, chin + 27 * u], [x - 7 * u, chin + 22 * u]], blanco, 2 * u); },
+      atras: (p, G) => { for (const s of G.side ? [-1] : [-1, 1]) { disco(p, G, s * 50, -6, 11, 10, peluca, 2.4); disco(p, G, s * 51, 12, 11, 10, peluca, 2.4); } if (G.side) { disco(p, G, -60, 26, 7, 14, peluca, 2.2); disco(p, G, -60, 18, 7, 5, "#1e1e24", 1.6); } },
+      cabeza: (p, G) => { const dx = G.side ? 6 : 0;
+        forma(p, G, [...arco(dx - 38, dx + 38, -40, 40), [dx + 38, -40]], som);
+        forma(p, G, [[dx - 66, -58], [dx - 44, -40], [dx, -30], [dx + 44, -40], [dx + 66, -58], [dx + 50, -30], [dx, -20], [dx - 50, -30]], som, 3.4);
+        p.stroke([[G.hx + (dx - 60) * G.u, G.hc - 54 * G.u], [G.hx + (dx - 44) * G.u, G.hc - 37 * G.u], [G.hx + dx * G.u, G.hc - 27 * G.u], [G.hx + (dx + 44) * G.u, G.hc - 37 * G.u], [G.hx + (dx + 60) * G.u, G.hc - 54 * G.u]], 3 * G.u, ORO);
+        disco(p, G, dx + 30, -44, 6, 6, ORO, 2); } }); },
     holandes: (c) => base({
       jacket: c || "#2f2f3d",
       pants: c || "#2f2f3d",
