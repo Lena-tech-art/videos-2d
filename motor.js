@@ -6,15 +6,15 @@ const zonaAncha=()=>P.zona&&P.zona!=='normal',CX=()=>(SAFE.left+W-SAFE.right)/2;
 const COL={amarillo:'#FFD93D',verde:'#6BCB77',azul:'#4D96FF',coral:'#FF6B6B',crema:'#F4F1EA',naranja:'#FF8C42',blanco:'#FFFFFF',tinta:'#1E1E24'};
 const FONDOS=['#FFD93D','#6BCB77','#4D96FF','#FF6B6B','#F4F1EA','#FF8C42'];
 const CABEZAS=['#4D96FF','#FF6B6B','#6BCB77','#FFD93D','#FF8C42','#B37BFF','#F4F1EA'];
-const POSES={tijeras:'Con tijeras',cava:'Cava con pala',escopeta:'Con escopeta (camina)',entrega:'Entrega un papel',parado:'Parado',saluda:'Saluda',piensa:'Piensa',celebra:'Celebra','señala':'Señala',camina:'Camina',triste:'Triste',carga:'Carga una caja'};
+const POSES={corre:'Corre',duerme:'Duerme (acostado)',tijeras:'Con tijeras',cava:'Cava con pala',escopeta:'Con escopeta (camina)',entrega:'Entrega un papel',parado:'Parado',saluda:'Saluda',piensa:'Piensa',celebra:'Celebra','señala':'Señala',camina:'Camina',triste:'Triste',carga:'Carga una caja'};
 const ESPECIES={persona:'Persona',oso:'Oso pardo',osoPolar:'Oso polar'};
-const CARAS={feliz:'Feliz',sorpresa:'Sorpresa',serio:'Serio',triste:'Triste',enojado:'Enojado',picaro:'Pícaro',asustado:'Asustado',preocupado:'Preocupado'};
+const CARAS={feliz:'Feliz',sorpresa:'Sorpresa',serio:'Serio',triste:'Triste',enojado:'Enojado',picaro:'Pícaro',asustado:'Asustado',preocupado:'Preocupado',mareado:'Mareado (ojos en espiral)'};
 const ACCS={ninguno:'Ninguno',gorra:'Gorra',lazo:'Lazo',lentes:'Lentes',flor:'Flor',diadema:'Diadema',sombrerito:'Sombrerito de dama',cofia:'Cofia blanca',casco:'Casco de minero'};
 const PELOS={ninguno:'Ninguno',melena:'Melena larga',mono:'Moño',trenzas:'Trenzas',colitas:'Dos colitas',corto:'Corto'};
 const COLPELO=['#5A3E2B','#2B2B33','#E3B04B','#C0602B','#DADDE2'],COLACC=['#FF6B6B','#FF7EB6','#4D96FF','#6BCB77','#FFD93D','#B37BFF','#FFFFFF'];
 const TAMS={grande:'Grande',mediano:'Mediano',pequeno:'Pequeño'};
 const ENTRADAS={pop:'Pop (rebote)',zoom:'Zoom',slide:'Deslizar',ninguna:'Ninguna'};
-const ICONOS={nevera:'Nevera de hielo antigua',neveraOro:'Nevera abierta llena de oro',pepitas:'Batea con pepitas de oro',periodicoPerro:'Periódico: perro alcalde',periodicoChina:'Periódico de China: perro alcalde',bosco:'Bosco (perro negro sentado)',boscoCamina:'Bosco caminando',boscoFeliz:'Bosco celebrando',urna:'Urna de votos',estatuaBosco:'Estatua de Bosco',monedaBarba:'Moneda de la barba',tijeras:'Tijeras',billete:'Billete del emperador Norton',sacos:'Sacos de arroz',periodico:'Periódico',guerrero:'Guerrero de terracota (tamaño real)',cabezaBarro:'Cabeza de barro en la tierra',tinaja:'Tinaja de barro',pedazos:'Pedazos de barro y flechas',balde:'Balde vacío',conejos:'Conejos saltando',jaulas:'Jaulas con conejos',carruaje:'Carruaje con caballo',tulipanMaceta:'Tulipán en maceta (tamaño real)',tulipan:'Tulipán rayado',bulbo:'Bulbo bajo tierra',casona:'Casa holandesa',check:'Check',documento:'Documento con sello',equis:'Equis',estrella:'Estrella',corazon:'Corazón',reloj:'Reloj',bombillo:'Bombillo',flecha:'Flecha',luna:'Luna',eclipse:'Luna en eclipse',barco:'Barco',canasta:'Canasta',libro:'Libro',torre:'Torre Eiffel',tomate:'Tomate',pastillas:'Frasco de pastillas',perro:'Perro',emu:'Emú',ganso:'Ganso',babuino:'Babuino',babuinoPalanca:'Babuino con palancas',babuinoCarrito:'Babuino con carrito',tren:'Tren de vapor'};
+const ICONOS={carro:'Carro antiguo de 1904 (con chofer y pasajero)',veneno:'Frasco de veneno para ratas',manzana:'Manzana podrida con gusanito',medalla:'Medalla de oro',nevera:'Nevera de hielo antigua',neveraOro:'Nevera abierta llena de oro',pepitas:'Batea con pepitas de oro',periodicoPerro:'Periódico: perro alcalde',periodicoChina:'Periódico de China: perro alcalde',bosco:'Bosco (perro negro sentado)',boscoCamina:'Bosco caminando',boscoFeliz:'Bosco celebrando',urna:'Urna de votos',estatuaBosco:'Estatua de Bosco',monedaBarba:'Moneda de la barba',tijeras:'Tijeras',billete:'Billete del emperador Norton',sacos:'Sacos de arroz',periodico:'Periódico',guerrero:'Guerrero de terracota (tamaño real)',cabezaBarro:'Cabeza de barro en la tierra',tinaja:'Tinaja de barro',pedazos:'Pedazos de barro y flechas',balde:'Balde vacío',conejos:'Conejos saltando',jaulas:'Jaulas con conejos',carruaje:'Carruaje con caballo',tulipanMaceta:'Tulipán en maceta (tamaño real)',tulipan:'Tulipán rayado',bulbo:'Bulbo bajo tierra',casona:'Casa holandesa',check:'Check',documento:'Documento con sello',equis:'Equis',estrella:'Estrella',corazon:'Corazón',reloj:'Reloj',bombillo:'Bombillo',flecha:'Flecha',luna:'Luna',eclipse:'Luna en eclipse',barco:'Barco',canasta:'Canasta',libro:'Libro',torre:'Torre Eiffel',tomate:'Tomate',pastillas:'Frasco de pastillas',perro:'Perro',emu:'Emú',ganso:'Ganso',babuino:'Babuino',babuinoPalanca:'Babuino con palancas',babuinoCarrito:'Babuino con carrito',tren:'Tren de vapor'};
 const GRAF={ninguno:'Ninguno',icono:'Icono',numero:'Número grande',barras:'Barras',lista:'Lista',celular:'Celular con zonas'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -53,8 +53,8 @@ function wrapText(ctx,text,maxW){const words=String(text).split(/\s+/).filter(Bo
   for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width<=maxW||!cur)cur=t;else{lines.push(cur);cur=w}}if(cur)lines.push(cur);return lines}
 function withPop(ctx,p,cx,cy,fn){if(p<=0.001)return;ctx.save();ctx.globalAlpha*=Math.min(1,p*2);ctx.translate(cx,cy);ctx.scale(p,p);ctx.translate(-cx,-cy);fn();ctx.restore()}
 
-const ROPAS={minero:'Minero (1890: camisa a cuadros, tirantes y sombrero)',zar:'Zar Pedro (uniforme verde y sombrero)',boyardo:'Ruso antiguo (abrigo largo y gorro de piel)',guardiaRuso:'Guardia ruso (abrigo rojo)',emperador:'Emperador Norton (charreteras y sombrero con pluma)',policia:'Policía antiguo (1860)',holandes:'Holandés de 1637 (sombrero y cuello blanco)',holandesa:'Holandesa de 1637 (cofia y delantal)',ninguna:'Ninguna',china:'Túnica china',kimono:'Kimono',samurai:'Armadura samurái',rey:'Rey (corona y capa)',romano:'Soldado romano',medieval:'Caballero medieval',vestido:'Vestido de época',campesino:'Campesino',campesino74:'Campesino chino (1974)',formal:'Traje formal antiguo',soldado:'Soldado (uniforme años 40)',moderno:'Ropa moderna (camisa y jean)',traje:'Traje moderno',galo:'Galo (guerrero celta)',barroco:'Caballero del siglo XVII (peluca y cuello blanco)',napoleon:'Napoleón (casaca azul y bicornio)',imperio:'Oficial de Napoleón (charreteras y bicornio con pluma)'};
-const COLROPA={minero:'#B8342C',zar:'#2F6B4F',boyardo:'#7B3F2A',guardiaRuso:'#A8342C',emperador:'#2C4A8C',policia:'#26324F',holandes:'#2F2F3D',holandesa:'#3F5F6E',china:'#C0392B',kimono:'#3B5BA9',samurai:'#8E2C2C',rey:'#7D3C98',romano:'#C0392B',medieval:'#9AA3AD',vestido:'#B37BFF',campesino:'#E2CFA0',campesino74:'#4F6F8F',formal:'#2B2B33',soldado:'#8C8A55',moderno:'#FF8C42',traje:'#5A6170',galo:'#4E8A3E',barroco:'#7B2D3A',napoleon:'#2C3E78',imperio:'#2C3E78'};
+const ROPAS={corredor:'Corredor de 1904 (camiseta con número y pantaloneta)',carvajal:'Carvajal (camisa, pantalón cortado y boina)',minero:'Minero (1890: camisa a cuadros, tirantes y sombrero)',zar:'Zar Pedro (uniforme verde y sombrero)',boyardo:'Ruso antiguo (abrigo largo y gorro de piel)',guardiaRuso:'Guardia ruso (abrigo rojo)',emperador:'Emperador Norton (charreteras y sombrero con pluma)',policia:'Policía antiguo (1860)',holandes:'Holandés de 1637 (sombrero y cuello blanco)',holandesa:'Holandesa de 1637 (cofia y delantal)',ninguna:'Ninguna',china:'Túnica china',kimono:'Kimono',samurai:'Armadura samurái',rey:'Rey (corona y capa)',romano:'Soldado romano',medieval:'Caballero medieval',vestido:'Vestido de época',campesino:'Campesino',campesino74:'Campesino chino (1974)',formal:'Traje formal antiguo',soldado:'Soldado (uniforme años 40)',moderno:'Ropa moderna (camisa y jean)',traje:'Traje moderno',galo:'Galo (guerrero celta)',barroco:'Caballero del siglo XVII (peluca y cuello blanco)',napoleon:'Napoleón (casaca azul y bicornio)',imperio:'Oficial de Napoleón (charreteras y bicornio con pluma)'};
+const COLROPA={corredor:'#F6F3EA',carvajal:'#F4EFE2',minero:'#B8342C',zar:'#2F6B4F',boyardo:'#7B3F2A',guardiaRuso:'#A8342C',emperador:'#2C4A8C',policia:'#26324F',holandes:'#2F2F3D',holandesa:'#3F5F6E',china:'#C0392B',kimono:'#3B5BA9',samurai:'#8E2C2C',rey:'#7D3C98',romano:'#C0392B',medieval:'#9AA3AD',vestido:'#B37BFF',campesino:'#E2CFA0',campesino74:'#4F6F8F',formal:'#2B2B33',soldado:'#8C8A55',moderno:'#FF8C42',traje:'#5A6170',galo:'#4E8A3E',barroco:'#7B2D3A',napoleon:'#2C3E78',imperio:'#2C3E78'};
 const BARBAS={ninguna:'Ninguna',bigote:'Bigote',barba:'Barba y bigote',barbaLarga:'Barba larga'};
 const PIERNAS={normales:'Normales',palo:'De palo (desde la rodilla)'};
 const ORO='#F2C14E';
@@ -333,10 +333,22 @@ function dibPersonaje0(ctx,c,cx,by,alto,lf){
 // Con sombreado el personaje se dibuja aparte y luego se pega (así el sombreado solo cae sobre él).
 const OFF={};
 function dibPersonaje(ctx,c,cx,by,alto,lf){
+  if(c.pose==='duerme'&&!c.dormido){const s=alto/300,t=lf/30,sent=false;
+    if(FXon('sombras')){ctx.save();ctx.translate(cx,by+6*s);ctx.scale(1,0.1);const r=sent?alto*0.35:alto*0.6,gr=ctx.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(0,0,0,0.4)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(-r,-r,2*r,2*r);ctx.restore()}
+    ctx.save();if(!sent){ctx.translate(cx+alto*0.45,by-alto*0.03);ctx.rotate(-Math.PI/2+Math.sin(t*1.6)*0.006);ctx.translate(-cx,-by)}
+    const c2={...c,pose:'parado',dormido:sent?'sentado':true,cara:c.cara||'feliz',mirar:1};
+    if(P.diseno==='plano'&&typeof PLANO!=='undefined'&&PLANO.soporta(c2))PLANO.dibujar(ctx,c2,cx,by,alto,lf,null);else dibPersonaje(ctx,{...c2,cara:'serio'},cx,by,alto,lf);
+    ctx.restore();
+    ctx.save();ctx.fillStyle='#FFFFFF';ctx.strokeStyle=INK;ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle';
+    const zx=sent?cx+alto*0.12:cx-alto*0.32,zy=sent?by-alto*0.75:by-alto*0.3;
+    for(let i=0;i<3;i++){const k=(t*0.45+i/3)%1,x=zx+k*60*s,y=zy-k*170*s,px=(34+k*40)*s;ctx.globalAlpha=Math.min(1,(1-k)*2.2);ctx.font=font(px);ctx.lineWidth=8*s;ctx.strokeText('Z',x,y);ctx.fillText('Z',x,y)}
+    ctx.restore();return}
+  if(P.diseno!=='plano'||typeof PLANO==='undefined'){if(c.pose==='corre')c={...c,pose:'camina'};if(c.cara==='mareado')c={...c,cara:'asustado'};if(c.ropa==='corredor'||c.ropa==='carvajal')c={...c,ropa:'moderno'}}
   if(c.pose==='tijeras'&&P.diseno!=='plano')c={...c,pose:'señala'};
   // diseño plano (personajes del 3D): solo si el proyecto lo pide con "diseno":"plano"
   if(P.diseno==='plano'&&typeof PLANO!=='undefined'&&PLANO.soporta(c)){
     PLANO.dibujar(ctx,c,cx,by,alto,lf,FXon('sombras')&&FXC?Math.max(-30,Math.min(30,(cx-FXC.luz[0])/12)):null);
+    if(c.cara==='mareado'){const s=alto/300,t=lf/30,hx=cx+Math.sin(t*2.6)*7*s,hy=by-alto*0.93;ctx.save();for(let i=0;i<3;i++){const a=t*3+i*2.094,x=hx+Math.cos(a)*62*s,y=hy+Math.sin(a)*14*s,r=11*s;ctx.beginPath();for(let j=0;j<10;j++){const rr=j%2?r*0.45:r,aa=-Math.PI/2+j*Math.PI/5;ctx.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr)}ctx.closePath();ctx.fillStyle='#FFD93D';ctx.fill();ctx.lineWidth=3*s;ctx.strokeStyle=INK;ctx.stroke()}ctx.restore()}
     if(c.conejos)dibConejosPersonaje(ctx,c,cx,by,alto,lf);return}
   if(P.sombreado===false)return dibPersonaje0(ctx,c,cx,by,alto,lf);
   const k=alto/300,w=Math.ceil(280*k),h=Math.ceil(400*k);let o=OFF.c;if(!o)o=OFF.c=document.createElement('canvas');
@@ -350,10 +362,10 @@ function dibConejosPersonaje(ctx,c,cx,by,alto,lf){const k=alto/300;
     [[-118,0,1,0],[-64,6,1,2],[62,4,-1,1],[116,0,-1,3]].forEach(([dx,dy,dr,i])=>conejo(ctx,cx+dx*k,by+dy*k,0.75*k,dr,t,COLCON[i],i*1.3));
     [[-26,-70,1,-1.25,4],[22,-128,-1,1.25,1]].forEach(([dx,dy,dr,r,i])=>conejo(ctx,cx+dx*k+Math.sin(t*7+i)*2*k,by+dy*k,0.62*k,dr,t,COLCON[i],0,false,r))}
 }
-const ESCENARIOS={alaska:'Alaska: montañas nevadas y glaciar',alaskaTarde:'Alaska al atardecer',playaNome:'Playa de Nome con oro (1899)',bigBen:'Big Ben al atardecer (1949)',bigBenBandada:'Big Ben con bandada de estorninos',bigBenNoche:'Big Ben de noche',bigBenGuerra:'Big Ben en la guerra (apagado, reflectores)',esfera:'Reloj del Big Ben de cerca',esferaPajaros:'Reloj: estorninos llegando al minutero',esferaLlena:'Reloj: minutero lleno de estorninos',esferaLibre:'Reloj: estorninos saliendo volando',salaRadio:'Sala antigua con radio',maquinaria:'Maquinaria del reloj',sunol:'Calle de Sunol (día)',sunolTarde:'Calle de Sunol (atardecer)',barPueblo:'Bar del pueblo',correo:'Correo de Sunol',cuartoBajo:'Cuarto antiguo con ventana baja',calleRusa:'Calle rusa con nieve',puertaRusa:'Puerta de ciudad rusa con nieve',puerto:'Puerto con muelle ancho',puertoBarcos:'Puerto lleno de barcos',cuartoPobre:'Cuarto antiguo casi vacío',sfCalle:'Calle de San Francisco (1859)',sfCalleTarde:'Calle de San Francisco al atardecer',redaccion:'Oficina de periódico antiguo',bahia:'Bahía de San Francisco sin puente',bahiaPuente:'Bahía con el puente construido',congreso:'Congreso a lo lejos',campoSeco:'Campo seco con caquis (China 1974)',pozo:'Campo seco con el pozo',pozoTarde:'Campo con el pozo al atardecer',hueco:'Dentro del pozo (tierra roja)',excavacion:'Excavación con filas de guerreros',cazadero:'Campo de caza con castillo (1807)',cazaderoTarde:'Campo de caza al atardecer',canal:'Canal holandés con molino',canalTarde:'Canal holandés al atardecer',taberna:'Taberna holandesa (1637)',tulipanes:'Campo de tulipanes con molino',ninguno:'Ninguno (color liso)',faisanes:'Río con la isla y dos orillas',faisanesTarde:'Río con la isla al atardecer',islaFaisanes:'En la isla (monumento)',islaFaisanesTarde:'En la isla al atardecer',palacio:'Palacio',cuarto:'Cuarto antiguo con estantes',mercado:'Mercado',batalla:'Campo de batalla',mar:'Mar con barcos',aldea:'Aldea',castillo:'Castillo',bosque:'Bosque de noche',selva:'Selva de día',capitolio:'Capitolio de noche',capitolioDia:'Capitolio de día',tamesis:'Río Támesis sucio (Londres 1858)',alcantarilla:'Cloaca vieja de ladrillo',alcantarillaNueva:'Alcantarilla nueva con faroles',estacion:'Estación de tren (1880)',estacionTarde:'Estación de tren al atardecer',estacionTren:'Estación con tren de pasajeros',estacionTardeTren:'Estación con tren al atardecer',iran:'Irán (montañas secas y casas de barro)',estudio:'Escritorio de creadora (día)',estudioNoche:'Escritorio de creadora (noche)',kiruna:'Kiruna: calle con nieve e iglesia roja',kirunaLejos:'Kiruna de lejos con la montaña de la mina',kirunaGrietas:'Kiruna: calle con grietas y cerca de peligro',kirunaDerribo:'Kiruna: casas tumbándose con excavadora',mina:'Túnel de la mina por dentro',iglesiaRuedas:'Iglesia de Kiruna sobre ruedas (2025)',kirunaNueva:'Centro nuevo de Kiruna con la iglesia'};
+const ESCENARIOS={cuartoBajoNoche:'Cuarto antiguo con ventana baja, de noche (luna y vela)',estadio1904:'Estadio olímpico de 1904 (pista y tribuna)',caminoTierra:'Camino de tierra con polvo y sol (1904)',huerto:'Huerto de manzanos',alaska:'Alaska: montañas nevadas y glaciar',alaskaTarde:'Alaska al atardecer',playaNome:'Playa de Nome con oro (1899)',bigBen:'Big Ben al atardecer (1949)',bigBenBandada:'Big Ben con bandada de estorninos',bigBenNoche:'Big Ben de noche',bigBenGuerra:'Big Ben en la guerra (apagado, reflectores)',esfera:'Reloj del Big Ben de cerca',esferaPajaros:'Reloj: estorninos llegando al minutero',esferaLlena:'Reloj: minutero lleno de estorninos',esferaLibre:'Reloj: estorninos saliendo volando',salaRadio:'Sala antigua con radio',maquinaria:'Maquinaria del reloj',sunol:'Calle de Sunol (día)',sunolTarde:'Calle de Sunol (atardecer)',barPueblo:'Bar del pueblo',correo:'Correo de Sunol',cuartoBajo:'Cuarto antiguo con ventana baja',calleRusa:'Calle rusa con nieve',puertaRusa:'Puerta de ciudad rusa con nieve',puerto:'Puerto con muelle ancho',puertoBarcos:'Puerto lleno de barcos',cuartoPobre:'Cuarto antiguo casi vacío',sfCalle:'Calle de San Francisco (1859)',sfCalleTarde:'Calle de San Francisco al atardecer',redaccion:'Oficina de periódico antiguo',bahia:'Bahía de San Francisco sin puente',bahiaPuente:'Bahía con el puente construido',congreso:'Congreso a lo lejos',campoSeco:'Campo seco con caquis (China 1974)',pozo:'Campo seco con el pozo',pozoTarde:'Campo con el pozo al atardecer',hueco:'Dentro del pozo (tierra roja)',excavacion:'Excavación con filas de guerreros',cazadero:'Campo de caza con castillo (1807)',cazaderoTarde:'Campo de caza al atardecer',canal:'Canal holandés con molino',canalTarde:'Canal holandés al atardecer',taberna:'Taberna holandesa (1637)',tulipanes:'Campo de tulipanes con molino',ninguno:'Ninguno (color liso)',faisanes:'Río con la isla y dos orillas',faisanesTarde:'Río con la isla al atardecer',islaFaisanes:'En la isla (monumento)',islaFaisanesTarde:'En la isla al atardecer',palacio:'Palacio',cuarto:'Cuarto antiguo con estantes',mercado:'Mercado',batalla:'Campo de batalla',mar:'Mar con barcos',aldea:'Aldea',castillo:'Castillo',bosque:'Bosque de noche',selva:'Selva de día',capitolio:'Capitolio de noche',capitolioDia:'Capitolio de día',tamesis:'Río Támesis sucio (Londres 1858)',alcantarilla:'Cloaca vieja de ladrillo',alcantarillaNueva:'Alcantarilla nueva con faroles',estacion:'Estación de tren (1880)',estacionTarde:'Estación de tren al atardecer',estacionTren:'Estación con tren de pasajeros',estacionTardeTren:'Estación con tren al atardecer',iran:'Irán (montañas secas y casas de barro)',estudio:'Escritorio de creadora (día)',estudioNoche:'Escritorio de creadora (noche)',kiruna:'Kiruna: calle con nieve e iglesia roja',kirunaLejos:'Kiruna de lejos con la montaña de la mina',kirunaGrietas:'Kiruna: calle con grietas y cerca de peligro',kirunaDerribo:'Kiruna: casas tumbándose con excavadora',mina:'Túnel de la mina por dentro',iglesiaRuedas:'Iglesia de Kiruna sobre ruedas (2025)',kirunaNueva:'Centro nuevo de Kiruna con la iglesia'};
 // ===== fondos con profundidad (P.fx: neblina, degradados, sombras, luz, papel) =====
 // piso = línea donde empieza el piso; luz = de dónde viene la luz; aire = color de la neblina; noche/dentro cambian la luz
-const ESC_FX={alaska:{piso:1110,luz:[860,430],aire:'225,238,250'},alaskaTarde:{piso:1110,luz:[190,690],aire:'255,200,170'},playaNome:{piso:1110,luz:[880,420],aire:'228,238,246'},kiruna:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaLejos:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaGrietas:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaDerribo:{piso:1110,luz:[880,640],aire:'225,235,248'},mina:{piso:1110,luz:[540,700],aire:'255,200,140',dentro:1,rayos:0},iglesiaRuedas:{piso:1110,luz:[880,420],aire:'225,242,255'},kirunaNueva:{piso:1110,luz:[880,420],aire:'225,242,255'},bigBen:{piso:1108,luz:[180,640],aire:'255,205,170'},bigBenBandada:{piso:1108,luz:[180,640],aire:'255,205,170'},bigBenNoche:{piso:1108,luz:[180,640],aire:'70,90,140',noche:1,rayos:0},bigBenGuerra:{piso:1108,luz:[180,640],aire:'120,60,60',noche:1,rayos:0},esfera:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaPajaros:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaLlena:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaLibre:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},salaRadio:{piso:1150,luz:[190,830],aire:'255,225,190',dentro:1,ventana:[90,600,340,340]},maquinaria:{piso:1150,luz:[560,352],aire:'255,205,140',dentro:1,rayos:0},sunol:{piso:1120,luz:[880,430],aire:'226,240,250'},sunolTarde:{piso:1120,luz:[880,560],aire:'255,200,170'},barPueblo:{piso:1150,luz:[540,420],aire:'255,220,170',dentro:1,rayos:0},correo:{piso:1120,luz:[170,430],aire:'226,240,250'},cuartoBajo:{piso:1150,luz:[540,790],aire:'255,235,200',dentro:1,ventana:[400,610,280,360]},calleRusa:{piso:1120,luz:[900,440],aire:'226,238,250'},puertaRusa:{piso:1120,luz:[150,420],aire:'226,238,250'},sfCalle:{piso:1100,luz:[880,420],aire:'230,242,255'},sfCalleTarde:{piso:1100,luz:[840,640],aire:'255,190,120'},redaccion:{piso:1150,luz:[230,760],aire:'255,225,175',dentro:1,ventana:[90,600,280,320]},bahia:{piso:1110,luz:[890,430],aire:'225,242,255'},bahiaPuente:{piso:1110,luz:[890,430],aire:'225,242,255'},congreso:{piso:1100,luz:[900,420],aire:'230,242,255'},canal:{piso:1130,luz:[500,650],aire:'225,240,255'},canalTarde:{piso:1130,luz:[500,780],aire:'255,190,120'},tulipanes:{piso:1100,luz:[690,650],aire:'225,240,255'},
+const ESC_FX={cuartoBajoNoche:{piso:1150,luz:[233,725],aire:'60,60,110',dentro:1,noche:1,rayos:0},estadio1904:{piso:1110,luz:[880,420],aire:'230,240,250'},caminoTierra:{piso:1110,luz:[860,430],aire:'250,235,200'},huerto:{piso:1110,luz:[880,420],aire:'228,240,250'},alaska:{piso:1110,luz:[860,430],aire:'225,238,250'},alaskaTarde:{piso:1110,luz:[190,690],aire:'255,200,170'},playaNome:{piso:1110,luz:[880,420],aire:'228,238,246'},kiruna:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaLejos:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaGrietas:{piso:1110,luz:[880,640],aire:'225,235,248'},kirunaDerribo:{piso:1110,luz:[880,640],aire:'225,235,248'},mina:{piso:1110,luz:[540,700],aire:'255,200,140',dentro:1,rayos:0},iglesiaRuedas:{piso:1110,luz:[880,420],aire:'225,242,255'},kirunaNueva:{piso:1110,luz:[880,420],aire:'225,242,255'},bigBen:{piso:1108,luz:[180,640],aire:'255,205,170'},bigBenBandada:{piso:1108,luz:[180,640],aire:'255,205,170'},bigBenNoche:{piso:1108,luz:[180,640],aire:'70,90,140',noche:1,rayos:0},bigBenGuerra:{piso:1108,luz:[180,640],aire:'120,60,60',noche:1,rayos:0},esfera:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaPajaros:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaLlena:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},esferaLibre:{piso:1940,luz:[900,380],aire:'255,215,160',rayos:0},salaRadio:{piso:1150,luz:[190,830],aire:'255,225,190',dentro:1,ventana:[90,600,340,340]},maquinaria:{piso:1150,luz:[560,352],aire:'255,205,140',dentro:1,rayos:0},sunol:{piso:1120,luz:[880,430],aire:'226,240,250'},sunolTarde:{piso:1120,luz:[880,560],aire:'255,200,170'},barPueblo:{piso:1150,luz:[540,420],aire:'255,220,170',dentro:1,rayos:0},correo:{piso:1120,luz:[170,430],aire:'226,240,250'},cuartoBajo:{piso:1150,luz:[540,790],aire:'255,235,200',dentro:1,ventana:[400,610,280,360]},calleRusa:{piso:1120,luz:[900,440],aire:'226,238,250'},puertaRusa:{piso:1120,luz:[150,420],aire:'226,238,250'},sfCalle:{piso:1100,luz:[880,420],aire:'230,242,255'},sfCalleTarde:{piso:1100,luz:[840,640],aire:'255,190,120'},redaccion:{piso:1150,luz:[230,760],aire:'255,225,175',dentro:1,ventana:[90,600,280,320]},bahia:{piso:1110,luz:[890,430],aire:'225,242,255'},bahiaPuente:{piso:1110,luz:[890,430],aire:'225,242,255'},congreso:{piso:1100,luz:[900,420],aire:'230,242,255'},canal:{piso:1130,luz:[500,650],aire:'225,240,255'},canalTarde:{piso:1130,luz:[500,780],aire:'255,190,120'},tulipanes:{piso:1100,luz:[690,650],aire:'225,240,255'},
   taberna:{piso:1150,luz:[250,720],aire:'255,205,140',dentro:1,ventana:[110,640,280,300]},faisanes:{piso:1940,luz:[880,480],aire:'220,240,255'},faisanesTarde:{piso:1940,luz:[800,740],aire:'255,190,120'},islaFaisanes:{piso:1120,luz:[880,480],aire:'220,240,255'},islaFaisanesTarde:{piso:1120,luz:[800,700],aire:'255,190,120'},palacio:{piso:1150,luz:[540,700],aire:'255,225,170',dentro:1,rayos:0},cuarto:{piso:1150,luz:[540,600],aire:'255,235,200',dentro:1,ventana:[400,420,280,360]},cuartoPobre:{piso:1150,luz:[540,600],aire:'255,235,200',dentro:1,ventana:[400,420,280,360]},
   mercado:{piso:1060,luz:[930,470],aire:'228,244,255'},batalla:{piso:1110,luz:[540,1080],aire:'246,178,92'},mar:{piso:1230,luz:[800,800],aire:'255,231,194'},puerto:{piso:1090,luz:[800,660],aire:'255,231,194'},puertoBarcos:{piso:1090,luz:[800,660],aire:'255,231,194'},
   aldea:{piso:1080,luz:[160,300],aire:'235,245,255'},castillo:{piso:1150,luz:[150,260],aire:'210,236,255'},bosque:{piso:1150,luz:[830,500],aire:'52,73,122',noche:1},
@@ -444,17 +456,18 @@ capa(0.75);   R(30,1010,110,140,'#C66A3D',5);[[-40,-140],[0,-170],[40,-130],[-20
 capa(1);    ctx.fillStyle=gV(1150,H,n?['#3E3346','#211B28']:['#C99A6B','#8E6440']);ctx.fillRect(-80,1150,W+160,H-1150);for(let i=-8;i<=8;i++)S(`M${540+i*90} 1150 L${540+i*260} ${H}`,'rgba(0,0,0,0.18)',4);
     E(540,1520,430,110,n?'rgba(120,90,160,0.55)':'rgba(255,170,120,0.55)');
     capa(0);vin(n?0.5:0.22)}
-  if(tipo==='cuarto'||tipo==='cuartoPobre'||tipo==='cuartoBajo'){const pobre=tipo==='cuartoPobre',vb=tipo==='cuartoBajo'?190:0;
+  if(tipo==='cuarto'||tipo==='cuartoPobre'||tipo==='cuartoBajo'||tipo==='cuartoBajoNoche'){const pobre=tipo==='cuartoPobre',noc=tipo==='cuartoBajoNoche',vb=tipo==='cuartoBajo'||noc?190:0;
 capa(0.3);    ctx.fillStyle=gV(0,1150,['#4A2E1A','#7A5232']);ctx.fillRect(0,0,W,1150);for(let x=45;x<W;x+=90)S(`M${x} 0 L${x} 1150`,'rgba(0,0,0,0.25)',4);
-    R(400,420+vb,280,360,gV(420+vb,780+vb,['#9ED8FF','#E8F6FF']));S(`M540 ${420+vb} L540 ${780+vb} M400 ${600+vb} L680 ${600+vb}`,INK,10);R(380,780+vb,320,26,'#8B5E3C');luz(540,600+vb,420,'255,240,200',0.35);
-    F(`M400 ${806+vb} L680 ${806+vb} L860 1560 L250 1560 Z`,'rgba(255,240,200,0.13)',0);
+    R(400,420+vb,280,360,gV(420+vb,780+vb,noc?['#0B1230','#26386A']:['#9ED8FF','#E8F6FF']));if(noc){for(let i=0;i<10;i++){const a=0.4+0.6*Math.abs(Math.sin(t*1.5+i*2.1));C(415+rnd(i)*250,435+vb+rnd(i+7)*330,3,`rgba(255,255,230,${a})`,0)}luz(610,500+vb,90,'200,215,255',0.5);C(610,500+vb,30,'#F4F1EA',4);C(600,494+vb,7,'rgba(190,190,200,0.6)',0)}S(`M540 ${420+vb} L540 ${780+vb} M400 ${600+vb} L680 ${600+vb}`,INK,10);R(380,780+vb,320,26,'#8B5E3C');if(noc){luz(540,600+vb,300,'150,170,230',0.18);F(`M400 ${806+vb} L680 ${806+vb} L860 1560 L250 1560 Z`,'rgba(170,190,255,0.06)',0)}else{luz(540,600+vb,420,'255,240,200',0.35);
+    F(`M400 ${806+vb} L680 ${806+vb} L860 1560 L250 1560 Z`,'rgba(255,240,200,0.13)',0)}
     capa(0.6);const libros=['#C0392B','#2E86AB','#E3A869','#6BCB77','#7D3C98',ORO,'#F4F1EA'];
     [[30,330],[750,1050]].forEach(([x0,x1],lado)=>{R(x0,400,22,760,'#6E4528');R(x1-22,400,22,760,'#6E4528');
       [580,800,1020].forEach((y,fi)=>{R(x0,y,x1-x0,22,'#8B5E3C');let x=x0+28,i=lado*50+fi*10;
         while(x<x1-60){const w=26+rnd(i)*24,h=100+rnd(i+0.5)*70;if(pobre&&!(fi===1&&x<x0+110)&&!(fi===2&&lado&&x<x0+80))break;if(rnd(i+0.3)<0.15&&fi!==1){i++;x+=40;continue}R(x,y-h,w,h,libros[Math.floor(rnd(i+0.7)*libros.length)],4);x+=w+3;i++}})});
     R(220,740,26,60,'#F4F1EA',4);F('M233 740 Q224 722 233 706 Q242 722 233 740 Z',ORO,3);luz(233,725,140+Math.sin(t*9)*10,'255,200,100',0.55);
     capa(1);ctx.fillStyle=gV(1150,H,['#9C6B43','#5E3A20']);ctx.fillRect(0,1150,W,H-1150);for(let i=-8;i<=8;i++)S(`M${540+i*80} 1150 L${540+i*240} ${H}`,'rgba(0,0,0,0.22)',4);
-    E(540,1420,420,120,'#8E2C2C');ctx.lineWidth=8;ctx.strokeStyle=ORO;ctx.beginPath();ctx.ellipse(540,1420,380,100,0,0,7);ctx.stroke();S(`M0 1150 L${W} 1150`,INK,6);capa(0);vin(0.5)}
+    E(540,1420,420,120,'#8E2C2C');ctx.lineWidth=8;ctx.strokeStyle=ORO;ctx.beginPath();ctx.ellipse(540,1420,380,100,0,0,7);ctx.stroke();S(`M0 1150 L${W} 1150`,INK,6);
+    if(noc){ctx.fillStyle='rgba(12,14,40,0.42)';ctx.fillRect(-300,-300,W+600,H+600);capa(0.6);luz(233,725,420+Math.sin(t*9)*18,'255,190,90',0.45);R(220,740,26,60,'#F4F1EA',4);F('M233 740 Q224 722 233 706 Q242 722 233 740 Z',ORO,3);luz(233,722,60,'255,240,180',0.8)}capa(0);vin(0.5)}
   if(tipo==='mercado'){capa(0.12);
     ctx.fillStyle=gV(0,1100,['#8FD3FF','#E4F6FF']);ctx.fillRect(0,0,W,1100);luz(930,470,330,'255,230,120',0.5);C(930,470,80,'#FFD93D');
     nube(140+((t*12)%200),380,1);
@@ -788,6 +801,70 @@ capa(0.12);    ctx.fillStyle=gV(0,1150,n?['#0B1230','#1D2B5A','#3A4D80']:['#6EC1
     [[150,1160,46],[930,1200,40]].forEach(([x,y,r])=>{F(`M${x-r} ${y} Q${x-r*0.8} ${y-r} ${x} ${y-r*1.05} Q${x+r} ${y-r*0.9} ${x+r*1.1} ${y} Z`,'#7A7F8C',5);F(`M${x-r*0.7} ${y-r*0.62} Q${x} ${y-r*1.2} ${x+r*0.8} ${y-r*0.7} Q${x} ${y-r*0.8} ${x-r*0.7} ${y-r*0.62} Z`,nv,3)});
     pino(-10,P+120,1.45);pino(1090,P+140,1.55);
     capa(0);vin(0.3)}
+  if(tipo==='estadio1904'){
+    const P=1110,[sx,sy]=FXC.luz;
+    capa(0.12);ctx.fillStyle=gV(0,900,['#6FB2E8','#BFE0F5','#F2F8FC']);ctx.fillRect(-300,0,W+600,900);
+    luz(sx,sy,380,'255,238,170',0.6);C(sx,sy,58,'#FFD93D');nube(60+((t*7)%120),300,0.55);nube(600+((t*5)%110),220,0.4);
+    capa(0.3);
+    // tribuna de madera con techo y público
+    F('M-300 900 L-300 610 L1380 610 L1380 900 Z','#B07A4F',5);
+    F('M-320 612 L1400 612 L1380 560 L-300 560 Z','#7A4A2E',5);for(let x=-280;x<1380;x+=110)R(x,612,12,60,'#6B4024',3);
+    for(let r=0;r<5;r++){const y=690+r*44;ctx.fillStyle=r%2?'#9C6A42':'#A9774D';ctx.fillRect(-300,y,W+600,44);S(`M-300 ${y} H${W+300}`,'rgba(30,30,36,0.35)',3);
+      for(let i=0;i<34;i++){const x=-280+i*48+(r%2)*24+rnd(i+r*40)*10,b=Math.sin(t*5+i*1.3+r)*2*(rnd(i*3+r)>0.6?1:0),cl=['#2B2B33','#F4F1EA','#4D5A7A','#7A3B3B','#E8D8C0','#3B4A3A'][(i+r)%6];
+        C(x,y+14+b,13,'#E6B98F',2.5);F(`M${x-15} ${y+6+b} L${x+15} ${y+6+b} L${x+11} ${y-4+b} L${x-11} ${y-4+b} Z`,cl,2.5)}}
+    for(let i=0;i<14;i++){const x=-260+i*110,o=Math.sin(t*3+i)*4;F(`M${x} 612 L${x+110} 612 Q${x+55} ${640+o} ${x} 612 Z`,['#C0392B','#F4F1EA','#2C4A8C'][i%3],3)}
+    capa(0.6);
+    // cerca blanca
+    ctx.fillStyle=gV(900,1000,['#5FA25A','#4E8E4A']);ctx.fillRect(-300,900,W+600,100);
+    for(let x=-300;x<1400;x+=40)R(x,920,12,70,'#F4F1EA',3);R(-300,930,W+600,12,'#F4F1EA',3);R(-300,965,W+600,12,'#F4F1EA',3);
+    // poste y cinta de la meta
+    R(770,760,16,260,'#F4F1EA',4);R(1000,760,16,260,'#F4F1EA',4);F('M786 770 L1000 770 L1000 830 L786 830 Z','#C0392B',4);
+    ctx.fillStyle='#FFFFFF';ctx.font=font(46);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('META',893,802);
+    capa(1);
+    // pista de tierra
+    ctx.fillStyle=gV(1000,H,['#C98B5B','#A86E44']);ctx.fillRect(-300,1000,W+600,H-1000);S(`M-300 1000 H${W+300}`,INK,5);
+    for(let j=0;j<4;j++){const y=1040+j*50+j*j*18;S(`M-300 ${y} Q540 ${y-14} 1380 ${y}`,'rgba(255,255,255,0.75)',6)}
+    for(let i=0;i<60;i++)C(-280+rnd(i)*1460,1020+rnd(i+9)*860,3+rnd(i+3)*4,'rgba(120,70,40,0.35)',0);
+    capa(0);vin(0.28)}
+  if(tipo==='caminoTierra'){
+    const P=1110,[sx,sy]=FXC.luz;
+    capa(0.12);ctx.fillStyle=gV(0,900,['#8EC3E6','#E8E4C8','#FBEFC8']);ctx.fillRect(-300,0,W+600,920);
+    luz(sx,sy,460,'255,226,150',0.7);C(sx,sy,64,'#FFD93D');nube(80+((t*6)%100),320,0.5);
+    capa(0.22);F('M-300 900 Q-60 760 220 820 Q440 740 700 810 Q920 760 1380 830 L1380 920 L-300 920 Z','#A7B07A',5);
+    capa(0.35);
+    // campos de trigo con surcos
+    ctx.fillStyle=gV(880,1010,['#D8BE68','#C9A84E']);ctx.fillRect(-300,880,W+600,130);S(`M-300 880 H${W+300}`,INK,4);
+    for(let i=0;i<40;i++){const x=-300+i*45;S(`M${x} 1010 L${540+(x-540)*0.35} 880`,'rgba(140,110,40,0.35)',3)}
+    [[60,860],[980,850]].forEach(([x,y],i)=>{R(x-8,y-10,16,40,'#6B4A32',3);C(x,y-50,58,'#6E9A4A');C(x-30,y-28,36,'#7BAA52',4);C(x+32,y-30,34,'#6E9A4A',4)});
+    // postes del telégrafo
+    capa(0.55);[[-60,620,1],[260,760,0.62],[440,830,0.4]].forEach(([x,y,k])=>{R(x,y,14*k,1040-y,'#7A5236',4*k);R(x-40*k,y+20*k,94*k,10*k,'#7A5236',3*k)});S('M-60 640 Q120 700 260 772 Q360 815 440 838','rgba(30,30,36,0.6)',3);
+    // cerca de madera a los lados
+    capa(0.7);for(let i=0;i<7;i++){const x=700+i*80,y=1020-i*22,h=90-i*8;R(x,y-h,12,h,'#8B5A2B',3)}S('M700 960 L1180 828 M700 990 L1180 860','#8B5A2B',8);
+    capa(1);
+    // camino de tierra en perspectiva
+    ctx.fillStyle=gV(1000,H,['#D9B98A','#C49A66']);ctx.fillRect(-300,1000,W+600,H-1000);
+    F(`M470 1000 L610 1000 L1300 ${H} L-200 ${H} Z`,gV(1000,H,['#E6C99A','#D4AE78']),0);S(`M470 1000 L-200 ${H} M610 1000 L1300 ${H}`,'rgba(120,80,40,0.45)',5);S(`M-300 1000 H${W+300}`,INK,5);
+    for(let i=0;i<40;i++){const x=-260+rnd(i)*1420,y=1030+rnd(i+11)*860;E(x,y,8+rnd(i+2)*8,4,'rgba(130,90,50,0.35)')}
+    for(let i=0;i<10;i++){const x=-160+rnd(i+20)*1400,y=1080+rnd(i+30)*700;F(`M${x} ${y} l12 -26 l12 26`,null,0);S(`M${x} ${y} l8 -22 M${x+8} ${y} l4 -26 M${x+16} ${y} l-2 -20`,'#9AAA5A',4)}
+    // polvo que flota
+    for(let i=0;i<7;i++){const k=((t*0.08+i/7)%1),x=-200+k*1500,y=1000+rnd(i+50)*220-k*60,r=80+rnd(i+60)*90;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(222,196,150,0.55)');g.addColorStop(1,'rgba(222,196,150,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+    capa(0);vin(0.28)}
+  if(tipo==='huerto'){
+    const P=1110,[sx,sy]=FXC.luz;
+    capa(0.12);ctx.fillStyle=gV(0,900,['#77B8E8','#CDE7F6','#F4FAFD']);ctx.fillRect(-300,0,W+600,920);
+    luz(sx,sy,380,'255,238,170',0.6);C(sx,sy,56,'#FFD93D');nube(100+((t*6)%110),330,0.5);nube(640+((t*4)%90),250,0.38);
+    capa(0.22);F('M-300 900 Q0 790 300 840 Q600 770 860 830 Q1100 790 1380 840 L1380 920 L-300 920 Z','#8DB872',5);
+    const arbol=(x,y,k,sem)=>{R(x-12*k,y-130*k,24*k,130*k,'#7A5236',5*k);S(`M${x} ${y-100*k} L${x-40*k} ${y-150*k} M${x} ${y-110*k} L${x+44*k} ${y-160*k}`,'#7A5236',10*k);
+      const cp=[[0,-200,95],[-70,-170,70],[70,-170,72],[-35,-240,62],[45,-235,64]];cp.forEach(([a,b,r])=>C(x+a*k,y+b*k,r*k,'#5E9A46',5*k));cp.forEach(([a,b,r])=>C(x+a*k-r*k*0.25,y+b*k-r*k*0.3,r*k*0.55,'#73B256',0));
+      for(let i=0;i<9;i++){const a=rnd(sem+i)*6.28,d=rnd(sem+i+9)*85;const ax=x+Math.cos(a)*d*k*1.2,ay=y-200*k+Math.sin(a)*d*k*0.8;C(ax,ay,10*k,'#D63A2F',3*k);C(ax-3*k,ay-3*k,3*k,'rgba(255,255,255,0.6)',0)}};
+    capa(0.35);[[-60,900,0.55,1],[180,880,0.5,7],[420,890,0.52,13],[660,880,0.5,19],[900,890,0.55,25],[1130,900,0.55,31]].forEach(([x,y,k,s])=>arbol(x,y,k,s));
+    capa(0.6);for(let x=-300;x<1400;x+=70)R(x,950,12,60,'#A87A4F',3);R(-300,965,W+600,10,'#A87A4F',3);
+    [[110,1060,0.95,41],[1000,1070,1,47]].forEach(([x,y,k,s])=>arbol(x,y,k,s));
+    capa(1);ctx.fillStyle=gV(1000,H,['#7DB85A','#5E9A46']);ctx.fillRect(-300,1000,W+600,H-1000);S(`M-300 1000 H${W+300}`,INK,5);
+    for(let i=0;i<50;i++){const x=-260+rnd(i)*1460,y=1030+rnd(i+70)*860;S(`M${x} ${y} l-6 -18 M${x} ${y} l2 -22 M${x} ${y} l9 -16`,'#4E8A3A',4)}
+    [[250,1090],[300,1112],[760,1100],[820,1080],[600,1130]].forEach(([x,y],i)=>{E(x,y+10,16,5,'rgba(0,0,0,0.2)');C(x,y,13,i%2?'#B5523A':'#D63A2F',4);if(i%2){C(x-4,y+2,4,'#6B3A20',0);C(x+5,y-3,3,'#6B3A20',0)}});
+    R(880,1050,90,60,'#B07A45',4);S('M880 1070 H970 M880 1090 H970','rgba(30,30,36,0.4)',3);[[900,1046],[925,1040],[950,1046]].forEach(([x,y])=>C(x,y,13,'#D63A2F',3));
+    capa(0);vin(0.28)}
   if(tipo==='playaNome'){
     const P=1110,[sx,sy]=FXC.luz;
     capa(0.12);ctx.fillStyle=gV(0,960,['#7FB4DE','#CFE4F2','#F3F8FC']);ctx.fillRect(-300,0,W+600,980);
@@ -1114,6 +1191,49 @@ function dibIcono(ctx,tipo,x,y,tam,color,lf=0){
     [[27,46],[44,46],[61,46],[27,63],[44,63],[61,63],[44,27]].forEach(([a,b])=>sh(`M${a} ${b} h12 v12 h-12 Z`,'#FFE39A',3));sh('M43 96 V80 Q50 74 57 80 V96 Z','#4A2E1A',4);sh('M10 96 L90 96',null,6)}
   else if(tipo==='billete'){const o=Math.sin(lf/30*3)*2;ctx.translate(0,o-52);sh('M-6 22 L106 22 L106 80 L-6 80 Z','#CFE3B4',5);sh('M1 29 L99 29 L99 73 L1 73 Z',null,2);sh('M63 51 A13 15 0 1 1 37 51 A13 15 0 1 1 63 51 Z','#F4F1EA',2.5);sh('M43 47 L43 40 L47 44 L50 38 L53 44 L57 40 L57 47 Z','#E8C45A',2);sh('M45 51 h2 M53 51 h2 M45 58 q5 3 10 0',null,2.5);
     ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(13);ctx.fillText('50',17,41);ctx.fillText('50',83,64);ctx.font=font(8);ctx.fillText('NORTON I',19,62);sh('M70 40 h22 M70 46 h22 M10 70 h18',null,2)}
+  else if(tipo==='carro'){const t=lf/30,G=ICOG||{},anda=G.anda!==false,bo=anda?Math.sin(t*22)*0.8:0;
+    const S2=(d,f,w=4)=>{const p=new Path2D(d);if(f){ctx.fillStyle=f;ctx.fill(p)}ctx.lineWidth=w;ctx.strokeStyle=INK;ctx.stroke(p)};
+    if(anda)for(let i=0;i<4;i++){const k=((t*1.3+i/4)%1),x=140+k*26,y=86-k*16,r=6+k*12;ctx.fillStyle=`rgba(214,190,150,${0.7*(1-k)})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+    ctx.save();ctx.translate(0,bo);
+    // respaldo del asiento de atrás
+    S2('M84 54 L86 22 Q88 14 98 14 L128 14 Q138 14 138 24 L136 56 Z','#8E2C2C',4);for(const x of [96,110,124])S2(`M${x} 20 L${x} 50`,null,1.6);
+    // pasajeros (solo se ve de la cintura para arriba)
+    const pj=(c,x,alto)=>{if(typeof dibPersonaje!=='function')return;ctx.save();ctx.beginPath();ctx.rect(-60,-80,240,134);ctx.clip();const m=ctx.getTransform(),q=m.transformPoint(new DOMPoint(x,4+alto)),sc=Math.hypot(m.a,m.b);ctx.setTransform(1,0,0,1,0,0);
+      dibPersonaje(ctx,{pose:'parado',cara:'feliz',accesorio:'ninguno',tam:'grande',mirar:-1,...c,pose:c.pose&&c.pose!=='camina'&&c.pose!=='corre'&&c.pose!=='duerme'?c.pose:'parado'},q.x,q.y-(P.diseno==='plano'?26:0),alto*sc,lf);ctx.restore()};
+    if(G.chofer!==false)pj({ropa:'traje',colorRopa:'#6B4A32',accesorio:'gorra',cara:'serio',barba:'bigote',...(typeof G.chofer==='object'?G.chofer:{})},54,104);
+    if(G.pasajero)pj(typeof G.pasajero==='object'?G.pasajero:{ropa:'corredor',cara:'picaro'},108,104);
+    // carrocería
+    S2('M-34 58 Q-36 44 -22 42 L40 42 Q46 42 48 50 L60 50 L60 56 L140 56 Q146 56 146 62 L144 80 L-30 80 Z','#B3261E',5);
+    S2('M-34 58 L40 58',null,2.5);S2('M-30 44 L-30 78','#E8C45A',3);for(let i=0;i<4;i++)S2(`M${-24+i*14} 46 L${-24+i*14} 56`,null,1.8);
+    S2('M-40 46 L-32 44 L-32 80 L-40 78 Z','#E8C45A',3.5);for(let i=0;i<4;i++)S2(`M-39 ${50+i*7} L-33 ${50+i*7}`,null,1.4);
+    S2('M66 60 L134 60 L134 76 L66 76 Z','rgba(0,0,0,0.12)',2);
+    S2('M-46 52 A6 6 0 1 1 -46 51.9 Z','#F4F1EA',3);S2('M52 50 L44 28','#3A2A20',3.5);S2('M38 26 Q44 20 52 26 Q46 32 38 26 Z','#3A2A20',3);
+    S2('M-14 70 Q-14 58 0 56 Q14 58 14 70','rgba(0,0,0,0)',4);S2('M92 70 Q92 56 108 54 Q124 56 124 70','rgba(0,0,0,0)',4);
+    ctx.restore();
+    const rueda=(x,y,r)=>{S2(`M${x+r} ${y} A${r} ${r} 0 1 1 ${x-r} ${y} A${r} ${r} 0 1 1 ${x+r} ${y} Z`,'#2B2B33',5);S2(`M${x+r-5} ${y} A${r-5} ${r-5} 0 1 1 ${x-r+5} ${y} A${r-5} ${r-5} 0 1 1 ${x+r-5} ${y} Z`,'#E8D8B0',2.5);
+      ctx.save();ctx.translate(x,y);ctx.rotate(anda?-t*7:0);for(let a=0;a<10;a++){ctx.rotate(Math.PI/5);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r-5,0);ctx.stroke()}ctx.restore();S2(`M${x+5} ${y} A5 5 0 1 1 ${x-5} ${y} A5 5 0 1 1 ${x+5} ${y} Z`,'#C9923B',2.5)};
+    rueda(-8,80,20);rueda(116,80,22);
+    S2('M-34 66 Q-8 48 18 66','rgba(0,0,0,0)',5);S2('M88 64 Q116 44 142 64','rgba(0,0,0,0)',5)}
+  else if(tipo==='veneno'){const tt=lf/30;
+    sh('M34 26 L66 26 L66 36 Q84 44 84 62 L84 92 Q84 98 78 98 L22 98 Q16 98 16 92 L16 62 Q16 44 34 36 Z','#4A6B3A',6);
+    sh('M38 8 L62 8 L64 26 L36 26 Z','#C49A63',5);sh('M40 14 L60 14 M40 20 L60 20',null,1.5);
+    sh('M22 56 L78 56 L78 88 L22 88 Z','#F4E7C6',4);
+    ctx.fillStyle='#C0392B';ctx.font=font(11);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('VENENO',50,63);
+    sh('M34 80 Q36 70 48 70 Q60 70 64 78 L70 77 L66 80 Q60 84 46 84 Q36 84 34 80 Z','#8C8C96',2.5);sh('M34 80 Q26 82 24 76','rgba(0,0,0,0)',2);sh('M48 70 A4 4 0 1 1 48 69.9 Z','#8C8C96',2);ctx.fillStyle=INK;ctx.beginPath();ctx.arc(63,76,1.2,0,7);ctx.fill();
+    sh('M28 50 Q26 70 28 90','rgba(255,255,255,0.35)',4);
+    for(let i=0;i<3;i++){const k=(tt*0.5+i/3)%1;ctx.save();ctx.globalAlpha=1-k;sh(`M${40+i*10} ${6-k*22} q-4 -5 0 -10 q4 -5 0 -10`,null,3);ctx.restore()}}
+  else if(tipo==='manzana'){const tt=lf/30;
+    sh('M50 26 C30 14 8 26 10 54 C12 82 32 98 50 92 C68 98 88 82 90 54 C92 26 70 14 50 26 Z','#B5523A',6);
+    sh('M70 40 C86 46 86 70 76 78 C70 70 64 52 70 40 Z','#F1E2B8',4);
+    [[30,46,8],[40,74,6],[58,62,7],[26,66,5]].forEach(([x,y,r])=>sh(`M${x+r} ${y} A${r} ${r*0.8} 0 1 1 ${x-r} ${y} A${r} ${r*0.8} 0 1 1 ${x+r} ${y} Z`,'#5A3A22',2.5));
+    sh('M50 26 Q50 12 56 4',null,5);sh('M54 12 Q66 2 76 10 Q64 18 54 12 Z','#7A8A3A',3);
+    const w=Math.sin(tt*5)*4;sh(`M74 60 Q${80+w} 52 ${84} ${44+w} Q${90} ${38} ${86+w} ${34}`,'rgba(0,0,0,0)',9);ctx.lineWidth=5;ctx.strokeStyle='#F2A5B5';ctx.stroke(new Path2D(`M74 60 Q${80+w} 52 ${84} ${44+w} Q${90} ${38} ${86+w} ${34}`));ctx.fillStyle=INK;ctx.beginPath();ctx.arc(86+w,35,1.5,0,7);ctx.fill();
+    for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=0.5+0.5*Math.sin(tt*3+i);sh(`M${20+i*18} ${16-i*3} q-5 -5 0 -10 q5 -5 0 -10`,null,3);ctx.strokeStyle='#7A9A3A';ctx.lineWidth=3;ctx.stroke(new Path2D(`M${20+i*18} ${16-i*3} q-5 -5 0 -10 q5 -5 0 -10`));ctx.restore()}}
+  else if(tipo==='medalla'){const tt=lf/30;
+    sh('M30 4 L46 4 L58 46 L42 46 Z','#C0392B',4);sh('M70 4 L54 4 L42 46 L58 46 Z','#2C4A8C',4);
+    sh('M86 66 A34 34 0 1 1 18 66 A34 34 0 1 1 86 66 Z',ORO,6);sh('M74 66 A22 22 0 1 1 30 66 A22 22 0 1 1 74 66 Z','#F7D774',3);
+    sh('M52 50 L56 62 L69 62 L58 70 L62 82 L52 74 L42 82 L46 70 L35 62 L48 62 Z','#E0A92E',2.5);
+    const a=(Math.sin(tt*2)+1)/2;ctx.fillStyle=`rgba(255,255,255,${0.35+0.4*a})`;ctx.beginPath();ctx.ellipse(36,54,6,11,-0.6,0,7);ctx.fill()}
   else if(tipo==='nevera'||tipo==='neveraOro'){const ab=tipo==='neveraOro',tt=lf/30;
     sh('M14 10 L86 10 L86 90 L14 90 Z','#A8693A',6);for(let i=0;i<5;i++)sh(`M${22+i*14} 12 L${22+i*14} 88`,null,1.5);
     sh('M10 2 L90 2 L90 12 L10 12 Z','#7A4A28',5);sh('M18 90 L26 90 L26 98 L18 98 Z M74 90 L82 90 L82 98 L74 98 Z','#5A3820',4);
@@ -1427,7 +1547,7 @@ function dibContenido(ctx,s,lf,top){
   if(g.tipo==='lista'&&g.bosco){const t=270;sombraBosco(ctx,CX(),1128);dibIcono(ctx,'bosco',CX()-t/2,1132-t*0.9375,t,'#FF8C42',lf)}
   if(g.urna){const t=200;dibIcono(ctx,'urna',CX()-t/2,936-t*0.893,t,'#FF8C42',lf)}
   if(!items.length)return;
-  ICOG=g;if(icono&&['conejos','jaulas','carruaje'].includes(g.icono)){const it=items[items.length-1];if(g.icono==='carruaje'){it.w=Math.min(charArea.w,chars.length?charArea.w*0.55:charArea.w);it.h=Math.min(charArea.h,it.w/1.75)}else{it.h=Math.min(g.icono==='jaulas'?380:330,charArea.h);it.w=it.h*(g.icono==='jaulas'?1.25:1.15)}}
+  ICOG=g;if(icono&&['conejos','jaulas','carruaje','carro'].includes(g.icono)){const it=items[items.length-1];if(g.icono==='carruaje'||g.icono==='carro'){it.w=Math.min(charArea.w,chars.length?charArea.w*0.55:charArea.w);it.h=Math.min(charArea.h,it.w/1.75)}else{it.h=Math.min(g.icono==='jaulas'?380:330,charArea.h);it.w=it.h*(g.icono==='jaulas'?1.25:1.15)}}
   if(icono&&g.icono==='guerrero'){const it=items[items.length-1];it.h=Math.min(items.length>1?items[0].h:560,charArea.h);it.w=it.h*0.42}
   if(icono&&g.icono==='pedazos'){const it=items[items.length-1];it.h=Math.min(420,charArea.h);it.w=it.h*1.6}
   if(icono&&String(g.icono).startsWith('bosco')){const it=items[items.length-1];it.h=Math.min(270,charArea.h);if(chars.length>1){it.w=it.h*0.3;items.pop();items.splice(1,0,it)}}

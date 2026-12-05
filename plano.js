@@ -18,14 +18,14 @@ var PLANO = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // ../../tmp/tmp.Z77FxgC7X4/plano.ts
+  // ../../tmp/tmp.fSd0P6XhWS/plano.ts
   var plano_exports = {};
   __export(plano_exports, {
     dibujar: () => dibujar,
     soporta: () => soporta
   });
 
-  // ../../tmp/tmp.Z77FxgC7X4/toon.ts
+  // ../../tmp/tmp.fSd0P6XhWS/toon.ts
   var INK = "#241726";
   var SKIN = "#ffe2c2";
   var WHITE = "#ffffff";
@@ -1608,7 +1608,7 @@ var PLANO = (() => {
     p.rot = null;
   };
 
-  // ../../tmp/tmp.Z77FxgC7X4/sombra.ts
+  // ../../tmp/tmp.fSd0P6XhWS/sombra.ts
   var SOMBRA = (x) => {
     const c = x.canvas, W = c.width, H = c.height, m = x.getTransform(), u = Math.hypot(m.a, m.b);
     const mk = () => {
@@ -1651,7 +1651,7 @@ var PLANO = (() => {
     x.restore();
   };
 
-  // ../../tmp/tmp.Z77FxgC7X4/ropa2d.ts
+  // ../../tmp/tmp.fSd0P6XhWS/ropa2d.ts
   var ORO = "#e8c45a";
   var TELA = [0.64, 0.66, 0.74];
   var panel = (p, G, pts, col, w = 3.6) => {
@@ -1989,6 +1989,63 @@ var PLANO = (() => {
         for (const [x, y] of [[-38, -31], [38, -31], [-22, -43], [22, -43], [0, -46]]) disco(p, G, x, y, 15, 13, "#5a3e2b", 2.8);
       }
     }),
+    corredor: (c) => {
+      const col = c || "#f6f3ea", short = "#2b3a67";
+      return base({
+        jacket: col,
+        manga: col,
+        corta: true,
+        pants: SKINS[1],
+        boots: "#3a2a1e",
+        sinPanuelo: true,
+        limpio: true,
+        torso: (p, G) => {
+          const { tcx, ta, chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.78 : 1, x = X(G), cy = tb - 30 * u;
+          const q = (s, k, y) => [tcx + s * ta * k * w, y];
+          if (G.side) panel(p, G, [q(-1, 0.9, cy), q(1, 0.9, cy), q(1, 1.06, tb + 0.2 * HH), q(-1, 1.06, tb + 0.2 * HH)], short);
+          else {
+            panel(p, G, [q(-1, 0.9, cy), q(1, 0.9, cy), q(1, 1.16, tb + 0.2 * HH), q(0.12, 1, tb + 0.2 * HH), [tcx, tb + 0.06 * HH], q(-0.12, 1, tb + 0.2 * HH), q(-1, 1.16, tb + 0.2 * HH)], short);
+          }
+          p.band([q(-1, 0.9, cy), q(1, 0.9, cy)], ROJO, 6 * u, 2 * u);
+          const bw = G.side ? 15 : 22, by0 = chin + 22 * u;
+          p.poly([[x - bw * u, by0], [x + bw * u, by0], [x + bw * u, by0 + 26 * u], [x - bw * u, by0 + 26 * u]], "#ffffff", 2.2 * u);
+          p.stroke([[x - (bw - 6) * u, by0 + 9 * u], [x + (bw - 6) * u, by0 + 9 * u]], 3.2 * u, ROJO);
+          p.stroke([[x - (bw - 9) * u, by0 + 17 * u], [x + (bw - 9) * u, by0 + 17 * u]], 3.2 * u, ROJO);
+          for (const s of G.side ? [0] : [-1, 1]) p.stroke([[x + s * 13 * u, chin - 2 * u], [x + s * 16 * u, chin + 12 * u]], 2 * u, INK);
+        }
+      });
+    },
+    carvajal: (c) => {
+      const col = c || "#f4efe2", corto = "#3e3a46";
+      return base({
+        jacket: col,
+        manga: col,
+        pants: "#2f2b33",
+        boots: "#3a2a1e",
+        sinPanuelo: true,
+        limpio: true,
+        torso: (p, G) => {
+          const { tcx, ta, chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.78 : 1, x = X(G), cy = tb - 30 * u;
+          const q = (s, k, y) => [tcx + s * ta * k * w, y], L = 0.36;
+          if (G.side) panel(p, G, [q(-1, 0.92, cy), q(1, 0.92, cy), q(1, 1.04, tb + L * HH), q(-1, 1.04, tb + L * HH)], corto);
+          else panel(p, G, [q(-1, 0.92, cy), q(1, 0.92, cy), q(1, 1.14, tb + L * HH), q(0.16, 1, tb + L * HH), [tcx, tb + 0.08 * HH], q(-0.16, 1, tb + L * HH), q(-1, 1.14, tb + L * HH)], corto);
+          for (const s of G.side ? [1] : [-1, 1]) for (let i = 0; i < 4; i++) {
+            const xx = tcx + s * ta * (0.5 + 0.15 * i) * w, yy = tb + L * HH;
+            p.stroke([[xx, yy], [xx + s * 2 * u, yy + 6 * u]], 2 * u, INK);
+          }
+          cinto(p, G, "#5a3b2a");
+          cuello(p, G, col);
+          p.stroke([[x, chin + 10 * u], [x, cy - 4 * u]], 2 * u, INK);
+          botones(p, G, [22, 38], INK);
+        },
+        cabeza: (p, G) => {
+          const bc = "#2f2b38", dx = G.side ? 6 : 0;
+          forma(p, G, [[dx - 50, -36], ...arco(dx - 50, dx + 52, -40, 40, 14), [dx + 52, -36], [dx + 30, -30], [dx - 34, -30]], bc, 3.4);
+          disco(p, G, dx + 4, -80, 5, 5, bc, 2.4);
+          p.stroke([[G.hx + (dx - 40) * G.u, G.hc - 40 * G.u], [G.hx + (dx + 44) * G.u, G.hc - 42 * G.u]], 2 * G.u, "#4a4556");
+        }
+      });
+    },
     galo: (c) => base({
       jacket: c || "#4e8a3e",
       pants: "#a0522d",
@@ -2159,9 +2216,9 @@ var PLANO = (() => {
     };
   }
 
-  // ../../tmp/tmp.Z77FxgC7X4/plano.ts
+  // ../../tmp/tmp.fSd0P6XhWS/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
-  var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
+  var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed" };
   function traje(c) {
     const nueva = ROPA2D[c.ropa];
     const o = nueva ? nueva(c.colorRopa || "") : conSello({ ...EPOCA[ROPA[c.ropa]], skin: SKINS[1] });
@@ -2315,7 +2372,7 @@ var PLANO = (() => {
   function dibujar(ctx, c, cx, by, alto, lf, sombraPiso) {
     by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
-    const expr = CARA[c.cara] || "feliz", blink = lf % 90 < 4, o = traje(c);
+    const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || lf % 90 < 4, o = traje(c);
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
     if (!CARD) CARD = document.createElement("canvas");
     if (CARD.width !== w || CARD.height !== h) {
@@ -2333,9 +2390,18 @@ var PLANO = (() => {
     }
     const light = dir < 0 ? -60 * Math.PI / 180 : -120 * Math.PI / 180;
     const pen = new Pen(g);
-    if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
+    if (c.dormido && !o.palo && !o.dress) {
+      bodySide(pen, o, { mode: "march", phase: 0.25, expr, blink: true, light, lift: 60 });
+    } else if (pose === "corre" && !o.palo && !o.dress) {
+      g.save();
+      g.translate(300, 975);
+      g.rotate(8 * Math.PI / 180);
+      g.translate(-300, -975);
+      bodySide(pen, o, { mode: "march", phase: t * 1.7 % 1, expr, blink, light, stride: 1.15 });
+      g.restore();
+    } else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
     else {
-      const andando = pose === "carga" || pose === "escopeta" || pose === "camina";
+      const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
       bodyFront(pen, o, {
         mode: andando ? "stroll" : "stand",
         phase: andando ? t * 0.9 % 1 : 0,
@@ -2349,7 +2415,7 @@ var PLANO = (() => {
       });
     }
     SOMBRA(g);
-    const salto = pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : 0, s = alto / 300;
+    const salto = pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : pose === "corre" ? -Math.abs(Math.sin(t * Math.PI * 3.4)) * 10 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : c.cara === "mareado" ? Math.sin(t * 2.6) * 7 : 0, s = alto / 300;
     if (sombraPiso !== null) {
       const x = cx + sombraPiso * s, gr = ctx.createRadialGradient(x, by - 2 * s, 0, x, by - 2 * s, 85 * s);
       gr.addColorStop(0, "rgba(0,0,0,0.38)");
