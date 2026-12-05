@@ -105,6 +105,25 @@ export const ROPA2D: Record<string, (col: string) => any> = {
       for (const s of [-1, 1]) p.poly([[x, chin - 3 * u], [x + s * 27 * u, chin - 3 * u], [x + s * 30 * u, chin + 24 * u], [x + s * 15 * u, chin + 30 * u], [x, chin + 13 * u]], "#ffffff", 2.4 * u); },
     atras: (p: Pen, G: any) => { const pelo = "#5a3e2b"; for (const [x, y] of [[-46, -14], [-56, 6], [-52, 28], [-43, 47], [46, -14], [56, 6], [52, 28], [43, 47]]) disco(p, G, x, y, 17, 16, pelo); },
     cabeza: (p: Pen, G: any) => { for (const [x, y] of [[-38, -31], [38, -31], [-22, -43], [22, -43], [0, -46]]) disco(p, G, x, y, 15, 13, "#5a3e2b", 2.8); } }),
+  corredor: (c) => { const col = c || "#f6f3ea", short = "#2b3a67"; return base({ jacket: col, manga: col, corta: true, pants: SKINS[1], boots: "#3a2a1e", sinPanuelo: true, limpio: true,
+    torso: (p: Pen, G: any) => { const { tcx, ta, chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.78 : 1, x = X(G), cy = tb - 30 * u;
+      const q = (s: number, k: number, y: number): P2 => [tcx + s * ta * k * w, y];
+      if (G.side) panel(p, G, [q(-1, 0.9, cy), q(1, 0.9, cy), q(1, 1.06, tb + 0.2 * HH), q(-1, 1.06, tb + 0.2 * HH)], short);
+      else { panel(p, G, [q(-1, 0.9, cy), q(1, 0.9, cy), q(1, 1.16, tb + 0.2 * HH), q(0.12, 1, tb + 0.2 * HH), [tcx, tb + 0.06 * HH], q(-0.12, 1, tb + 0.2 * HH), q(-1, 1.16, tb + 0.2 * HH)], short); }
+      p.band([q(-1, 0.9, cy), q(1, 0.9, cy)], ROJO, 6 * u, 2 * u);
+      const bw = G.side ? 15 : 22, by0 = chin + 22 * u; p.poly([[x - bw * u, by0], [x + bw * u, by0], [x + bw * u, by0 + 26 * u], [x - bw * u, by0 + 26 * u]], "#ffffff", 2.2 * u);
+      p.stroke([[x - (bw - 6) * u, by0 + 9 * u], [x + (bw - 6) * u, by0 + 9 * u]], 3.2 * u, ROJO); p.stroke([[x - (bw - 9) * u, by0 + 17 * u], [x + (bw - 9) * u, by0 + 17 * u]], 3.2 * u, ROJO);
+      for (const s of G.side ? [0] : [-1, 1]) p.stroke([[x + s * 13 * u, chin - 2 * u], [x + s * 16 * u, chin + 12 * u]], 2 * u, INK); } }); },
+  carvajal: (c) => { const col = c || "#f4efe2", corto = "#3e3a46"; return base({ jacket: col, manga: col, pants: "#2f2b33", boots: "#3a2a1e", sinPanuelo: true, limpio: true,
+    torso: (p: Pen, G: any) => { const { tcx, ta, chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.78 : 1, x = X(G), cy = tb - 30 * u;
+      const q = (s: number, k: number, y: number): P2 => [tcx + s * ta * k * w, y], L = 0.36;
+      if (G.side) panel(p, G, [q(-1, 0.92, cy), q(1, 0.92, cy), q(1, 1.04, tb + L * HH), q(-1, 1.04, tb + L * HH)], corto);
+      else panel(p, G, [q(-1, 0.92, cy), q(1, 0.92, cy), q(1, 1.14, tb + L * HH), q(0.16, 1, tb + L * HH), [tcx, tb + 0.08 * HH], q(-0.16, 1, tb + L * HH), q(-1, 1.14, tb + L * HH)], corto);
+      for (const s of G.side ? [1] : [-1, 1]) for (let i = 0; i < 4; i++) { const xx = tcx + s * ta * (0.5 + 0.15 * i) * w, yy = tb + L * HH; p.stroke([[xx, yy], [xx + s * 2 * u, yy + 6 * u]], 2 * u, INK); }
+      cinto(p, G, "#5a3b2a"); cuello(p, G, col); p.stroke([[x, chin + 10 * u], [x, cy - 4 * u]], 2 * u, INK); botones(p, G, [22, 38], INK); },
+    cabeza: (p: Pen, G: any) => { const bc = "#2f2b38", dx = G.side ? 6 : 0;
+      forma(p, G, [[dx - 50, -36], ...arco(dx - 50, dx + 52, -40, 40, 14), [dx + 52, -36], [dx + 30, -30], [dx - 34, -30]], bc, 3.4);
+      disco(p, G, dx + 4, -80, 5, 5, bc, 2.4); p.stroke([[G.hx + (dx - 40) * G.u, G.hc - 40 * G.u], [G.hx + (dx + 44) * G.u, G.hc - 42 * G.u]], 2 * G.u, "#4a4556"); } }); },
   galo: (c) => base({ jacket: c || "#4e8a3e", pants: "#a0522d", boots: "#5a3b2a", sinPanuelo: true, brows: "#b5651d",
     torso: (p: Pen, G: any) => { const col = c || "#4e8a3e", { tcx, ta, chin, torsoBot: tb, HH, u } = G; falda(p, G, col, 0.2, 1.14);
       p.clip([[tcx - ta * 0.9, chin + 8 * u], [tcx + ta * 0.9, chin + 8 * u], [tcx + ta * 1.1, tb + 0.19 * HH], [tcx - ta * 1.1, tb + 0.19 * HH]], () => {
