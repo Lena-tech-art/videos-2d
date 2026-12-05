@@ -53,6 +53,16 @@ export const ROPA2D: Record<string, (col: string) => any> = {
     atras: (p: Pen, G: any) => { for (const s of G.side ? [-1] : [-1, 1]) forma(p, G, [[s * 40, -22], [s * 57, 22], [s * 38, 18], [s * 34, -20]], c || "#8c8a55"); },
     cabeza: (p: Pen, G: any) => { forma(p, G, [...arco(-52, 52, -25, 36), [52, -25]], c || "#8c8a55"); forma(p, G, [[-55, -28], [58, -27], [64, -19], [-55, -21]], "#5a5a3a", 3);
       forma(p, G, Array.from({ length: 10 }, (_, i): P2 => { const r = i % 2 ? 3.5 : 8.5, a = (i * Math.PI) / 5 - Math.PI / 2; return [(G.side ? 18 : 0) + r * Math.cos(a), -44 + r * Math.sin(a)]; }), ORO, 1.8); } }),
+  emperador: (c) => { const col = c || "#2c4a8c"; return base({ jacket: col, pants: "#3a3f55", boots: "#1e1e24", hat: "bicorne", bajar: 12, manga: col, sinPanuelo: true, caña: caña("#1e1e24", 0.2),
+    torso: (p: Pen, G: any) => { falda(p, G, col, 0.28, 1.18); const x = X(G), { chin, tcx, ta, u } = G;
+      cuello(p, G, ORO); for (const s of G.side ? [0] : [-1, 1]) botones(p, G, [22, 38, 54], ORO, s * 12);
+      p.band([[x - 22 * u, chin + 4 * u], [x + 22 * u, G.torsoBot - 30 * u]], ROJO, 9 * u, 2 * u); cinto(p, G, "#1e1e24");
+      for (const s of G.side ? [-1] : [-1, 1]) { const ex = tcx + s * ta * 0.82; p.ell(ex, chin + 10 * u, 17 * u, 9 * u, ORO, 2.4 * u); for (const k of [-10, -4, 2, 8]) p.stroke([[ex + k * u, chin + 16 * u], [ex + (k + s) * u, chin + 29 * u]], 3.4 * u, ORO); } },
+    cabeza: (p: Pen, G: any) => { forma(p, G, [[-34, -34], [-39, -86], [-12, -92], [14, -91], [39, -86], [34, -34]], "#4a3a30"); forma(p, G, [[-35, -48], [35, -48], [35, -37], [-35, -37]], ORO, 2.4); disco(p, G, 0, -33, 60, 8, "#4a3a30", 3.6);
+      forma(p, G, [[24, -52], [34, -84], [52, -112], [70, -116], [62, -92], [44, -66]], "#2f9a86", 3); disco(p, G, 56, -100, 8, 9, "#3b5ba9", 2); disco(p, G, 56, -100, 3.5, 4, ORO, 1.2); disco(p, G, 24, -50, 8, 8, ROJO, 2.4); } }); },
+  policia: (c) => { const col = c || "#26324f"; return base({ jacket: col, pants: col, boots: "#1e1e24", manga: col, sinPanuelo: true, hat: "bicorne", bajar: 11,
+    torso: (p: Pen, G: any) => { falda(p, G, col, 0.2, 1.08); botones(p, G, [20, 36, 52], ORO); cinto(p, G, "#1e1e24"); if (!G.side) { const x = X(G); p.ell(x - 20 * G.u, G.chin + 24 * G.u, 8 * G.u, 9 * G.u, ORO, 2 * G.u); } },
+    cabeza: (p: Pen, G: any) => { forma(p, G, [...arco(-46, 46, -32, 38), [46, -32]], col); forma(p, G, [[-50, -34], [54, -34], [62, -22], [-50, -26]], "#15151c", 3); disco(p, G, G.side ? 20 : 0, -50, 8, 9, ORO, 2); } }); },
   napoleon: (c) => napo(c, false),
   imperio: (c) => napo(c, true),
   holandes: (c) => base({ jacket: c || "#2f2f3d", pants: c || "#2f2f3d", boots: "#2b2830", sinPanuelo: true, manga: c || "#2f2f3d", caña: caña("#f4f1ea", 0.28),

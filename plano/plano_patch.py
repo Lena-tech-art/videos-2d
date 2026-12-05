@@ -74,4 +74,8 @@ rep("""    if (o.hat === "hair" && !side && (o as any).nucaPropia) {""","""    i
       for (let i = 1; i < 5; i++) pts.push([xin + ((xf - xin) * i) / 5, cut + (i % 2 ? 4 * u : 0)]);
       arc.push(...(y0 > y1 ? pts : pts.reverse()));
     } else if (o.hat === "hair" && !side && (o as any).nucaPropia) {""")
+# ojos redondos grandes (sorpresa, asustado): la barba y el bigote bajan para no pegarse a los ojos
+rep('if (X.beard) beardFront(p, mx, cy, u, X.beard, X.beardStyle ?? "full");','const ojon = X.sello && (expr === "shock" || expr === "scared") ? 1 : 0;\n  if (X.beard) beardFront(p, mx, cy + ojon * 5 * u, u, X.beard, X.beardStyle ?? "full");')
+rep('mouth(p, F.mouth, mx, my + baja * u, u,','mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u,')
+rep('bigote(p, mx, cy + (abierta ? 14 : 16.5) * u, u, moustache);','bigote(p, mx, cy + ((abierta ? 14 : 16.5) + ojon * 3) * u, u, moustache);')
 open(p,'w',encoding='utf-8').write(s); print('ok')
