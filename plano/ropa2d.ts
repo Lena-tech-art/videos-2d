@@ -131,7 +131,7 @@ export function extras(o: any, c: any) {
   if (fem) { o.fem = true; o.sinPanuelo = true; delete o.moustache; }
   let elegido = c.pelo && c.pelo !== "ninguno" ? c.pelo : null;
   if (!elegido && fem && (c.accesorio === "sombrerito" || c.accesorio === "cofia")) elegido = "melena";
-  if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra") elegido = "corto";
+  if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra" && c.accesorio !== "casco") elegido = "corto";
   const pelo = elegido, cp = c.colorPelo || "#5a3e2b", ca = c.colorAcc || (c.accesorio === "flor" ? "#ff7eb6" : ROJO), acc = c.accesorio;
   const prev = { atras: o.atras, cabeza: o.cabeza };
   if (pelo) {
@@ -139,6 +139,7 @@ export function extras(o: any, c: any) {
     if (!o.hat) { o.hat = "hair"; o.fringe = 0.3; }
     if (o.hat === "hair") { o.hairStyle = pelo === "mono" ? "bun" : "short"; o.sinMecha = true; o.nucaPropia = true; }
   }
+  if (acc === "casco") { o.bajar = 3; o.hat = "cap"; o.cap = c.colorAcc || "#ffc93c"; o.cabeza = undefined; prev.cabeza = undefined; }
   if (acc === "gorra") { o.bajar = 3; o.hat = "cap"; o.cap = c.colorAcc || "#3a3742"; o.cabeza = undefined; prev.cabeza = undefined; }
   o.atras = (p: Pen, G: any) => { prev.atras?.(p, G); if (fem && (pelo === "trenzas" || pelo === "colitas" || pelo === "mono")) disco(p, G, G.side ? -7 : 0, -3, 54, 48, cp, 3.6); if (pelo === "melena") forma(p, G, [...arco(-54, 54, -8, 50), [58, 22], [56, 40], [44, 50], [30, 43], [-30, 43], [-44, 50], [-56, 40], [-58, 22]], cp); if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) forma(p, G, [[s * 44, -22], [s * 70, -8], [s * 72, 16], [s * 60, 34], [s * 56, 8], [s * 40, -4]], cp); };
   o.cabeza = (p: Pen, G: any) => {
@@ -153,6 +154,7 @@ export function extras(o: any, c: any) {
     if (acc === "flor") { for (let a = 0; a < 5; a++) disco(p, G, 32 + 9 * Math.cos(a * 1.257), -38 + 9 * Math.sin(a * 1.257), 7, 7, ca, 2.2); disco(p, G, 32, -38, 5, 5, "#ffd93d", 2); }
     if (acc === "diadema") { p.arc(G.hx, G.hc - 4 * G.u, 48 * G.u, 43 * G.u, 215, 325, 11 * G.u); p.arc(G.hx, G.hc - 4 * G.u, 48 * G.u, 43 * G.u, 215, 325, 7 * G.u, ca); }
     if (acc === "sombrerito") { const G0 = G; G = { ...G0, hc: G0.hc + 7 * G0.u }; forma(p, G, [...arco(-34, 34, -42, 30), [34, -42]], "#f4e3b5"); forma(p, G, [[-33, -52], [33, -52], [34, -42], [-34, -42]], ca, 2.4); disco(p, G, 0, -38, 58, 9, "#f4e3b5", 3.4); disco(p, G, 30, -48, 7, 7, ca, 2.4); G = G0; }
+    if (acc === "casco") { const cc = c.colorAcc || "#ffc93c"; disco(p, G, G.side ? 8 : 0, -30, 56, 8, cc, 3); disco(p, G, G.side ? 30 : G.fx || 0, -42, 9, 9, "#fff3b0", 2.4); }
     if (acc === "cofia") { forma(p, G, [...arco(-46, 46, -24, 42), ...arco(40, -40, -26, 14)], "#ffffff", 3); for (let i = 0; i <= 6; i++) disco(p, G, -36 + i * 12, -27 - 12 * Math.sin((Math.PI * i) / 6), 6, 6, "#ffffff", 1.8); }
   };
   if (fem && (c.ropa === "moderno" || c.ropa === "traje")) mujer(o, c);
