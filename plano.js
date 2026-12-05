@@ -18,14 +18,14 @@ var PLANO = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // ../../tmp/tmp.9H2SdUMbjC/plano.ts
+  // ../../tmp/tmp.m6h4f5DHmP/plano.ts
   var plano_exports = {};
   __export(plano_exports, {
     dibujar: () => dibujar,
     soporta: () => soporta
   });
 
-  // ../../tmp/tmp.9H2SdUMbjC/toon.ts
+  // ../../tmp/tmp.m6h4f5DHmP/toon.ts
   var INK = "#241726";
   var SKIN = "#ffe2c2";
   var WHITE = "#ffffff";
@@ -1608,7 +1608,7 @@ var PLANO = (() => {
     p.rot = null;
   };
 
-  // ../../tmp/tmp.9H2SdUMbjC/sombra.ts
+  // ../../tmp/tmp.m6h4f5DHmP/sombra.ts
   var SOMBRA = (x) => {
     const c = x.canvas, W = c.width, H = c.height, m = x.getTransform(), u = Math.hypot(m.a, m.b);
     const mk = () => {
@@ -1651,7 +1651,7 @@ var PLANO = (() => {
     x.restore();
   };
 
-  // ../../tmp/tmp.9H2SdUMbjC/ropa2d.ts
+  // ../../tmp/tmp.m6h4f5DHmP/ropa2d.ts
   var ORO = "#e8c45a";
   var TELA = [0.64, 0.66, 0.74];
   var panel = (p, G, pts, col, w = 3.6) => {
@@ -1826,6 +1826,82 @@ var PLANO = (() => {
           forma(p, G, [...arco(-46, 46, -32, 38), [46, -32]], col);
           forma(p, G, [[-50, -34], [54, -34], [62, -22], [-50, -26]], "#15151c", 3);
           disco(p, G, G.side ? 20 : 0, -50, 8, 9, ORO, 2);
+        }
+      });
+    },
+    zar: (c) => {
+      const col = c || "#2f6b4f";
+      return base({
+        jacket: col,
+        pants: "#7a2530",
+        boots: "#1e1e24",
+        manga: col,
+        sinPanuelo: true,
+        hat: "bicorne",
+        bajar: 11,
+        caña: caña("#1e1e24", 0.32),
+        torso: (p, G) => {
+          falda(p, G, col, 0.3, 1.22);
+          const x = X(G), { chin, tcx, ta, u } = G;
+          pechera(p, G, "#f6f3ea", 7, 24, 1);
+          for (const s of G.side ? [0] : [-1, 1]) botones(p, G, [30, 46, 62], ORO, s * 14);
+          p.band([[x - 24 * u, chin + 6 * u], [x + 22 * u, G.torsoBot - 30 * u]], ROJO, 10 * u, 2 * u);
+          cinto(p, G, ORO);
+          for (const s of G.side ? [-1] : [-1, 1]) p.ell(tcx + s * ta * 0.82, chin + 10 * u, 15 * u, 8 * u, ORO, 2.4 * u);
+        },
+        cabeza: (p, G) => {
+          forma(p, G, [[-46, -36], [-30, -72], [0, -62], [30, -72], [46, -36]], "#23232b");
+          disco(p, G, 0, -36, 58, 7, "#23232b", 3.4);
+          disco(p, G, 24, -52, 8, 8, ORO, 2.2);
+        }
+      });
+    },
+    boyardo: (c) => {
+      const col = c || "#7b3f2a";
+      return base({
+        jacket: col,
+        pants: "#3a3340",
+        boots: "#4a2e1e",
+        manga: col,
+        sinPanuelo: true,
+        caña: caña("#4a2e1e", 0.22),
+        torso: (p, G) => {
+          falda(p, G, col, 0.44, 1.3);
+          const x = X(G), { chin, torsoBot: tb, HH, u } = G;
+          p.band([[x, chin + 8 * u], [x, tb + 0.42 * HH]], "#5a3b2a", 8 * u, 2 * u);
+          for (const y of [20, 38]) {
+            p.stroke([[x - 16 * u, chin + y * u], [x + 16 * u, chin + y * u]], 4 * u, ORO);
+          }
+          cinto(p, G, ORO, false);
+          p.band([[x - 24 * u, chin], [x, chin + 10 * u], [x + 24 * u, chin]], "#6a4a32", 11 * u, 2.4 * u, "round");
+        },
+        cabeza: (p, G) => {
+          forma(p, G, [[-36, -38], [-40, -84], [-20, -96], [20, -96], [40, -84], [36, -38]], mul(col, [0.85, 0.85, 0.85]));
+          forma(p, G, [[-50, -46], [50, -46], [52, -28], [-52, -28]], "#6a4a32");
+        }
+      });
+    },
+    guardiaRuso: (c) => {
+      const col = c || "#a8342c";
+      return base({
+        jacket: col,
+        pants: "#3a3340",
+        boots: "#c9962f",
+        manga: col,
+        sinPanuelo: true,
+        caña: caña("#c9962f", 0.24),
+        torso: (p, G) => {
+          falda(p, G, col, 0.36, 1.22);
+          const x = X(G), { chin, u } = G;
+          for (const y of [18, 34, 50]) {
+            p.stroke([[x - 19 * u, chin + y * u], [x + 19 * u, chin + y * u]], 4.4 * u, ORO);
+          }
+          cinto(p, G, "#2b2830");
+        },
+        cabeza: (p, G) => {
+          forma(p, G, [...arco(-42, 42, -40, 44), [42, -40]], col);
+          forma(p, G, [[-50, -46], [50, -46], [51, -29], [-51, -29]], "#4a3526");
+          disco(p, G, 0, -86, 7, 7, ORO, 2);
         }
       });
     },
@@ -2047,7 +2123,7 @@ var PLANO = (() => {
     };
   }
 
-  // ../../tmp/tmp.9H2SdUMbjC/plano.ts
+  // ../../tmp/tmp.m6h4f5DHmP/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
   var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
   function traje(c) {
@@ -2109,6 +2185,25 @@ var PLANO = (() => {
       if (pose === "triste") {
         const m = (s) => brazo(s, [tcx + s * (ta + 2 * u), chin + 0.62 * HH], [tcx + s * (ta - 4 * u), chin + 1.14 * HH]);
         return { arms: [m(-1), m(1)] };
+      }
+      if (pose === "tijeras") {
+        const h = [tcx + ta + 40 * u, chin + 0.3 * HH], a = 9 + 8 * Math.abs(Math.sin(t * 7));
+        return {
+          arms: [abajo(-1), brazo(1, [tcx + ta + 16 * u, chin + 0.56 * HH], h, true)],
+          despues: (p, _a, mano) => {
+            const x = h[0] + 8 * u, y = h[1] - 8 * u;
+            for (const s of [-1, 1]) {
+              const r = s * a * Math.PI / 180 - 0.5;
+              const e = [x + 52 * u * Math.cos(r), y + 52 * u * Math.sin(r)];
+              p.band([[x, y], e], "#c9d1d8", 6 * u, 2.4 * u, "round");
+              const q = [x - 15 * u * Math.cos(r), y - 15 * u * Math.sin(r) + s * 3 * u];
+              p.ell(q[0], q[1], 9 * u, 9 * u, null, 8 * u);
+              p.ell(q[0], q[1], 9 * u, 9 * u, null, 3.6 * u);
+            }
+            p.ell(x, y, 3 * u, 3 * u, "#5a5f66", 1.4 * u);
+            mano(h[0] - 4 * u, h[1] + 4 * u);
+          }
+        };
       }
       if (pose === "entrega") {
         const h = [tcx + ta + 34 * u, chin + 0.58 * HH + 1.5 * u * Math.sin(t * 3)];
@@ -2211,7 +2306,7 @@ var PLANO = (() => {
         expr,
         blink,
         light,
-        facing: pose === "señala" || pose === "entrega" ? 1 : 0,
+        facing: pose === "señala" || pose === "entrega" || pose === "tijeras" ? 1 : 0,
         headTilt: pose === "triste" ? 7 : pose === "piensa" ? -4 : 0,
         tilt: pose === "cava" ? 3 : 0,
         pose2d: poses(pose, t)
