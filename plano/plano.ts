@@ -5,7 +5,7 @@ import { ROPA2D, extras } from "./ropa2d";
 type P2 = [number, number];
 
 const ROPA: Record<string, string> = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
-const CARA: Record<string, string> = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
+const CARA: Record<string, string> = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed" };
 
 function traje(c: any): Outfit {
   const nueva = ROPA2D[c.ropa];
@@ -109,7 +109,7 @@ const MX = 250, MY = 150, CW = 1100, CH = 1200;
 function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, alto: number, lf: number, sombraPiso: number | null) {
   by += 26; // un poco más abajo, para que pise el piso del escenario
   const t = lf / 30, pose = c.pose, k = (alto / 300) * 0.34, dir = c.mirar === -1 ? -1 : 1;
-  const expr: any = CARA[c.cara] || "feliz", blink = lf % 90 < 4, o = traje(c);
+  const expr: any = CARA[c.cara] || "feliz", blink = !!c.dormido || lf % 90 < 4, o = traje(c);
   const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
   if (!CARD) CARD = document.createElement("canvas");
   if (CARD.width !== w || CARD.height !== h) { CARD.width = w; CARD.height = h; }
@@ -119,15 +119,21 @@ function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, 
   if (dir < 0) { g.translate(600, 0); g.scale(-1, 1); }
   const light = dir < 0 ? (-60 * Math.PI) / 180 : (-120 * Math.PI) / 180;
   const pen = new Pen(g);
-  if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: (t * 0.9) % 1, expr, blink, light, stride: 0.7 });
+  if (c.dormido && !o.palo && !o.dress) {
+    bodySide(pen, o, { mode: "march", phase: 0.25, expr, blink: true, light, lift: 60 });
+  } else if (pose === "corre" && !o.palo && !o.dress) {
+    g.save(); g.translate(300, 975); g.rotate((8 * Math.PI) / 180); g.translate(-300, -975);
+    bodySide(pen, o, { mode: "march", phase: (t * 1.7) % 1, expr, blink, light, stride: 1.15 });
+    g.restore();
+  } else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: (t * 0.9) % 1, expr, blink, light, stride: 0.7 });
   else {
-    const andando = pose === "carga" || pose === "escopeta" || pose === "camina";
+    const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
     bodyFront(pen, o, { mode: andando ? "stroll" : "stand", phase: andando ? (t * 0.9) % 1 : 0, expr, blink, light, facing: pose === "señala" || pose === "entrega" || pose === "tijeras" ? 1 : 0,
       headTilt: pose === "triste" ? 7 : pose === "piensa" ? -4 : 0, tilt: pose === "cava" ? 3 : 0,
       pose2d: poses(pose, t) });
   }
   SOMBRA(g);
-  const salto = pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : 0, s = alto / 300;
+  const salto = pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : pose === "corre" ? -Math.abs(Math.sin(t * Math.PI * 3.4)) * 10 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : c.cara === "mareado" ? Math.sin(t * 2.6) * 7 : 0, s = alto / 300;
   if (sombraPiso !== null) {
     const x = cx + sombraPiso * s, gr = ctx.createRadialGradient(x, by - 2 * s, 0, x, by - 2 * s, 85 * s);
     gr.addColorStop(0, "rgba(0,0,0,0.38)"); gr.addColorStop(0.55, "rgba(0,0,0,0.18)"); gr.addColorStop(1, "rgba(0,0,0,0)");
