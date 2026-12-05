@@ -3,7 +3,8 @@
 Uso: python3 portada.py datos.json salida.jpg
 datos.json:
 {
-  "estilo": "periodico" | "expediente" | "polaroid" | "subasta" | "postal",
+  "estilo": "periodico" | "expediente" | "polaroid" | "subasta" | "postal" | "pantalla",
+     # pantalla: imagen a pantalla completa (1080x1920, sin textos), letras gigantes con borde negro y cinta con el año (top y cintaTop opcionales)
      # postal: tarjeta postal con borde de correo aéreo, estampilla con el año y matasellos con el pie
   "lineas": [["VIVIÓ", 150, "n"], ["18 MESES", 190, "a"], ["SIN CABEZA", 140, "n"]],
      # n = color normal, a = color de acento; tamaño en px (bajar si no cabe en una línea)
@@ -34,6 +35,7 @@ if os.path.abspath(d["imagen"]) != os.path.join(work, img):
 est = d["estilo"]; anio = d.get("anio", ""); pie = d.get("pie", "")
 
 def lineas(fam, top, gap, normal, acento, extra=""):
+    gap = d.get("gap", gap)  # opcional en datos.json: más espacio entre líneas (p. ej. 1.15 si hay tildes o Ñ)
     h, y = "", top
     for txt, size, rol in d["lineas"]:
         col = acento if rol == "a" else normal
@@ -89,6 +91,14 @@ elif est == "postal":
 <div class="ab" style="left:110px;top:170px;width:270px;height:270px;border:8px solid #1E1E24aa;border-radius:50%;transform:rotate(-14deg);display:grid;place-items:center;text-align:center;font:34px SE;color:#1E1E24aa;line-height:1.2">{pie}</div>
 {lineas('A', 470, 1.0, '#1E1E24', ac)}
 <img class="ab" src="{img}" style="left:150px;top:1010px;width:780px;height:740px;object-fit:cover;border:18px solid #fff;box-shadow:10px 12px 0 #00000040;transform:rotate(2deg)"></body></html>"""
+elif est == "pantalla":
+    # imagen a pantalla completa (cuadro 1080x1920 del video sin textos), letras gigantes con borde negro grueso y cinta con el año
+    ac = d.get("acento", "#FFD93D"); cinta = d.get("fondo", "#D62828")
+    html = head + f"""body{{background:#000}}</style></head><body>
+<img class="ab" src="{img}" style="left:0;top:0;width:1080px;height:1920px;object-fit:cover">
+<div class="ab" style="left:0;right:0;top:0;height:760px;background:linear-gradient(#00000055,#00000000)"></div>
+<div class="ab" style="left:0;right:0;top:0;transform:rotate(-3deg)">{lineas('A', d.get("top", 150), 1.0, '#FFFFFF', ac, ';-webkit-text-stroke:22px #1E1E24;paint-order:stroke fill;text-shadow:0 14px 0 #1E1E24')}</div>
+<div class="ab" style="left:-20px;top:{d.get("cintaTop", 1560)}px;background:{cinta};color:#fff;font:84px A;padding:14px 60px 14px 80px;transform:rotate(-3deg);border:8px solid #1E1E24;box-shadow:10px 12px 0 #1E1E24">{anio}{(" · " + pie) if pie else ""}</div></body></html>"""
 else:
     sys.exit("estilo desconocido: " + est)
 
