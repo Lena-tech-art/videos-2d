@@ -18,14 +18,14 @@ var PLANO = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // ../../tmp/tmp.m6h4f5DHmP/plano.ts
+  // ../../tmp/tmp.Z77FxgC7X4/plano.ts
   var plano_exports = {};
   __export(plano_exports, {
     dibujar: () => dibujar,
     soporta: () => soporta
   });
 
-  // ../../tmp/tmp.m6h4f5DHmP/toon.ts
+  // ../../tmp/tmp.Z77FxgC7X4/toon.ts
   var INK = "#241726";
   var SKIN = "#ffe2c2";
   var WHITE = "#ffffff";
@@ -1608,7 +1608,7 @@ var PLANO = (() => {
     p.rot = null;
   };
 
-  // ../../tmp/tmp.m6h4f5DHmP/sombra.ts
+  // ../../tmp/tmp.Z77FxgC7X4/sombra.ts
   var SOMBRA = (x) => {
     const c = x.canvas, W = c.width, H = c.height, m = x.getTransform(), u = Math.hypot(m.a, m.b);
     const mk = () => {
@@ -1651,7 +1651,7 @@ var PLANO = (() => {
     x.restore();
   };
 
-  // ../../tmp/tmp.m6h4f5DHmP/ropa2d.ts
+  // ../../tmp/tmp.Z77FxgC7X4/ropa2d.ts
   var ORO = "#e8c45a";
   var TELA = [0.64, 0.66, 0.74];
   var panel = (p, G, pts, col, w = 3.6) => {
@@ -1712,6 +1712,30 @@ var PLANO = (() => {
         if (!G.side) p.poly([[x + 16 * u, tb - 14 * u], [x + 32 * u, tb - 16 * u], [x + 33 * u, tb + 1 * u], [x + 17 * u, tb + 3 * u]], "#c49a63", 2 * u);
       }
     }),
+    minero: (c) => {
+      const col = c || "#b8342c", raya = mul(col, [0.6, 0.6, 0.62]);
+      return base({
+        jacket: col,
+        pants: "#5a4632",
+        boots: "#3a2a1e",
+        sinPanuelo: true,
+        torso: (p, G) => {
+          const x = X(G), { chin, torsoBot: tb, tcx, ta, u } = G, w = G.side ? 0.7 : 0.92;
+          for (const k of [-0.5, 0, 0.5]) p.stroke([[tcx + k * ta * w, chin + 4 * u], [tcx + k * ta * w, tb - 28 * u]], 2.6 * u, raya);
+          for (const y of [18, 36, 54]) p.stroke([[tcx - ta * w, chin + y * u], [tcx + ta * w, chin + y * u]], 2.6 * u, raya);
+          cuello(p, G, col);
+          botones(p, G, [24, 40], INK);
+          for (const s of G.side ? [0] : [-1, 1]) p.band([[x + s * 19 * u, chin - 2 * u], [x + s * 15 * u, tb - 26 * u]], "#4a3426", 6 * u, 1.6 * u);
+          cinto(p, G, "#4a3426");
+        },
+        cabeza: (p, G) => {
+          const hc = "#6b5238";
+          forma(p, G, [[-38, -40], [-35, -88], [-13, -82], [0, -77], [13, -82], [35, -88], [38, -40]], hc);
+          forma(p, G, [[-38, -50], [38, -50], [38, -41], [-38, -41]], "#2b2830", 2.4);
+          forma(p, G, [[-66, -42], [66, -42], [72, -34], [-72, -34]], hc, 3);
+        }
+      });
+    },
     moderno: (c) => base({
       jacket: c || "#f08a2c",
       pants: "#3b5ba9",
@@ -2135,7 +2159,7 @@ var PLANO = (() => {
     };
   }
 
-  // ../../tmp/tmp.m6h4f5DHmP/plano.ts
+  // ../../tmp/tmp.Z77FxgC7X4/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
   var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado" };
   function traje(c) {
@@ -2341,6 +2365,6 @@ var PLANO = (() => {
     }
     ctx.drawImage(CARD, 0, 0, w, h, cx + tiembla * s - (MX + 300) * k, by + (salto + resp * 0.3) * s - (MY + 975) * k, w, h);
   }
-  var soporta = (c) => c.especie !== "oso" && (!!ROPA[c.ropa] || !!ROPA2D[c.ropa]);
+  var soporta = (c) => !/^oso/.test(c.especie || "") && (!!ROPA[c.ropa] || !!ROPA2D[c.ropa]);
   return __toCommonJS(plano_exports);
 })();
