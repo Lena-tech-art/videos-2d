@@ -2038,7 +2038,7 @@ var PLANO = (() => {
     }
     let elegido = c.pelo && c.pelo !== "ninguno" ? c.pelo : null;
     if (!elegido && fem && (c.accesorio === "sombrerito" || c.accesorio === "cofia")) elegido = "melena";
-    if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra") elegido = "corto";
+    if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra" && c.accesorio !== "casco") elegido = "corto";
     const pelo = elegido, cp = c.colorPelo || "#5a3e2b", ca = c.colorAcc || (c.accesorio === "flor" ? "#ff7eb6" : ROJO), acc = c.accesorio;
     const prev = { atras: o.atras, cabeza: o.cabeza };
     if (pelo) {
@@ -2052,6 +2052,13 @@ var PLANO = (() => {
         o.sinMecha = true;
         o.nucaPropia = true;
       }
+    }
+    if (acc === "casco") {
+      o.bajar = 3;
+      o.hat = "cap";
+      o.cap = c.colorAcc || "#ffc93c";
+      o.cabeza = void 0;
+      prev.cabeza = void 0;
     }
     if (acc === "gorra") {
       o.bajar = 3;
@@ -2096,6 +2103,11 @@ var PLANO = (() => {
         disco(p, G, 0, -38, 58, 9, "#f4e3b5", 3.4);
         disco(p, G, 30, -48, 7, 7, ca, 2.4);
         G = G0;
+      }
+      if (acc === "casco") {
+        const cc = c.colorAcc || "#ffc93c";
+        disco(p, G, G.side ? 8 : 0, -30, 56, 8, cc, 3);
+        disco(p, G, G.side ? 30 : G.fx || 0, -42, 9, 9, "#fff3b0", 2.4);
       }
       if (acc === "cofia") {
         forma(p, G, [...arco(-46, 46, -24, 42), ...arco(40, -40, -26, 14)], "#ffffff", 3);
