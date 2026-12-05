@@ -38,6 +38,15 @@ export const ROPA2D: Record<string, (col: string) => any> = {
       p.stroke([[x, chin + 4 * u], [x, tb + 0.15 * G.HH]], 2 * u, INK);
       for (const y of [14, 32, 50]) { p.stroke([[x - 9 * u, chin + y * u], [x + 9 * u, chin + y * u]], 3.4 * u, INK); botones(p, G, [y]); }
       if (!G.side) p.poly([[x + 16 * u, tb - 14 * u], [x + 32 * u, tb - 16 * u], [x + 33 * u, tb + 1 * u], [x + 17 * u, tb + 3 * u]], "#c49a63", 2 * u); } }),
+  minero: (c) => { const col = c || "#b8342c", raya = mul(col, [0.6, 0.6, 0.62]); return base({ jacket: col, pants: "#5a4632", boots: "#3a2a1e", sinPanuelo: true,
+    torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, tcx, ta, u } = G, w = G.side ? 0.7 : 0.92;
+      for (const k of [-0.5, 0, 0.5]) p.stroke([[tcx + k * ta * w, chin + 4 * u], [tcx + k * ta * w, tb - 28 * u]], 2.6 * u, raya);
+      for (const y of [18, 36, 54]) p.stroke([[tcx - ta * w, chin + y * u], [tcx + ta * w, chin + y * u]], 2.6 * u, raya);
+      cuello(p, G, col); botones(p, G, [24, 40], INK);
+      for (const s of G.side ? [0] : [-1, 1]) p.band([[x + s * 19 * u, chin - 2 * u], [x + s * 15 * u, tb - 26 * u]], "#4a3426", 6 * u, 1.6 * u);
+      cinto(p, G, "#4a3426"); },
+    cabeza: (p: Pen, G: any) => { const hc = "#6b5238"; forma(p, G, [[-38, -40], [-35, -88], [-13, -82], [0, -77], [13, -82], [35, -88], [38, -40]], hc);
+      forma(p, G, [[-38, -50], [38, -50], [38, -41], [-38, -41]], "#2b2830", 2.4); forma(p, G, [[-66, -42], [66, -42], [72, -34], [-72, -34]], hc, 3); } }); },
   moderno: (c) => base({ jacket: c || "#f08a2c", pants: "#3b5ba9", boots: "#f4f1ea", sinPanuelo: true,
     torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, u } = G; p.stroke([[x, chin + 10 * u], [x, tb - 28 * u]], 2 * u, INK); cuello(p, G, "#ffffff"); botones(p, G, [24, 40, 56]); cinto(p, G, "#5a3b2a", false); } }),
   traje: (c) => base({ jacket: c || "#5a6170", pants: c || "#5a6170", boots: "#2b2830", sinPanuelo: true,

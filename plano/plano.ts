@@ -135,5 +135,5 @@ function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, 
   }
   ctx.drawImage(CARD, 0, 0, w, h, cx + tiembla * s - (MX + 300) * k, by + (salto + resp * 0.3) * s - (MY + 975) * k, w, h);
 }
-export const soporta = (c: any) => c.especie !== "oso" && (!!ROPA[c.ropa] || !!ROPA2D[c.ropa]);
+export const soporta = (c: any) => !/^oso/.test(c.especie || "") && (!!ROPA[c.ropa] || !!ROPA2D[c.ropa]);
 export { dibujar };
