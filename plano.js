@@ -1989,6 +1989,24 @@ var PLANO = (() => {
         for (const [x, y] of [[-38, -31], [38, -31], [-22, -43], [22, -43], [0, -46]]) disco(p, G, x, y, 15, 13, "#5a3e2b", 2.8);
       }
     }),
+    jinete: (c) => {
+      const col = c || "#2f8f5b", cl = "#f6f3ea", bota = "#25212a";
+      return base({ jacket: col, manga: col, pants: cl, boots: bota, caña: caña(bota, 0.36), sinPanuelo: true, limpio: true,
+        torso: (p, G) => {
+          const { tcx, ta, chin, u } = G, w = G.side ? 0.8 : 0.96, y = chin + 36 * u;
+          p.band([[tcx - ta * w, y], [tcx + ta * w, y]], cl, 15 * u, 2.2 * u);
+          cinto(p, G, "#5a3b2a", false);
+        },
+        cabeza: (p, G) => {
+          const dx = G.side ? 6 : 0;
+          forma(p, G, [[dx - 52, -30], ...arco(dx - 52, dx + 52, -34, 50, 14), [dx + 52, -30]], cl, 3.4);
+          forma(p, G, [[dx - 8, -32], ...arco(dx - 8, dx + 8, -36, 47, 6), [dx + 8, -32]], col, 2.4);
+          if (G.side) forma(p, G, [[dx + 36, -36], [dx + 80, -32], [dx + 76, -24], [dx + 34, -27]], col, 3);
+          else forma(p, G, [[-46, -34], [46, -34], [36, -20], [-36, -20]], col, 3);
+          disco(p, G, dx, -84, 5, 4, col, 2.2);
+        }
+      });
+    },
     corredor: (c) => {
       const col = c || "#f6f3ea", short = "#2b3a67";
       return base({
