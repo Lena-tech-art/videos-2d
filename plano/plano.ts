@@ -47,6 +47,14 @@ function poses(pose: string, t: number) {
       const m = (s: number) => brazo(s, [tcx + s * (ta + 2 * u), chin + 0.62 * HH], [tcx + s * (ta - 4 * u), chin + 1.14 * HH]);
       return { arms: [m(-1), m(1)] };
     }
+    if (pose === "tijeras") {
+      const h: P2 = [tcx + ta + 40 * u, chin + 0.3 * HH], a = 9 + 8 * Math.abs(Math.sin(t * 7));
+      return { arms: [abajo(-1), brazo(1, [tcx + ta + 16 * u, chin + 0.56 * HH], h, true)],
+        despues: (p: any, _a: any, mano: any) => { const x = h[0] + 8 * u, y = h[1] - 8 * u;
+          for (const s of [-1, 1]) { const r = (s * a * Math.PI) / 180 - 0.5; const e: P2 = [x + 52 * u * Math.cos(r), y + 52 * u * Math.sin(r)];
+            p.band([[x, y], e], "#c9d1d8", 6 * u, 2.4 * u, "round"); const q: P2 = [x - 15 * u * Math.cos(r), y - 15 * u * Math.sin(r) + s * 3 * u]; p.ell(q[0], q[1], 9 * u, 9 * u, null as any, 8 * u); p.ell(q[0], q[1], 9 * u, 9 * u, null as any, 3.6 * u); }
+          p.ell(x, y, 3 * u, 3 * u, "#5a5f66", 1.4 * u); mano(h[0] - 4 * u, h[1] + 4 * u); } };
+    }
     if (pose === "entrega") {
       const h: P2 = [tcx + ta + 34 * u, chin + 0.58 * HH + 1.5 * u * Math.sin(t * 3)];
       return { arms: [abajo(-1), brazo(1, [tcx + ta + 12 * u, chin + 0.7 * HH], h, true)],
@@ -114,7 +122,7 @@ function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, 
   if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: (t * 0.9) % 1, expr, blink, light, stride: 0.7 });
   else {
     const andando = pose === "carga" || pose === "escopeta" || pose === "camina";
-    bodyFront(pen, o, { mode: andando ? "stroll" : "stand", phase: andando ? (t * 0.9) % 1 : 0, expr, blink, light, facing: pose === "señala" || pose === "entrega" ? 1 : 0,
+    bodyFront(pen, o, { mode: andando ? "stroll" : "stand", phase: andando ? (t * 0.9) % 1 : 0, expr, blink, light, facing: pose === "señala" || pose === "entrega" || pose === "tijeras" ? 1 : 0,
       headTilt: pose === "triste" ? 7 : pose === "piensa" ? -4 : 0, tilt: pose === "cava" ? 3 : 0,
       pose2d: poses(pose, t) });
   }
