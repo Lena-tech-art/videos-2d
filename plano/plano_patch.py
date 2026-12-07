@@ -79,3 +79,6 @@ rep('if (X.beard) beardFront(p, mx, cy, u, X.beard, X.beardStyle ?? "full");','c
 rep('mouth(p, F.mouth, mx, my + baja * u, u,','mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u,')
 rep('bigote(p, mx, cy + (abierta ? 14 : 16.5) * u, u, moustache);','bigote(p, mx, cy + ((abierta ? 14 : 16.5) + ojon * 3) * u, u, moustache);')
 open(p,'w',encoding='utf-8').write(s); print('ok')
+
+# sentado de verdad en el 2D (trono o banco): la cadera sube hasta el asiento
+rep('const torsoBot = mode === "sit" ? sole - 0.2 * HH','const torsoBot = mode === "sit" ? sole - (o.asiento ?? 0.2) * HH')

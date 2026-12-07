@@ -32,6 +32,24 @@ const base = (extra: any) => conSello({ jacket: "#888888", pants: "#38363f", boo
 
 /** ropa del 2D -> traje con el diseño 3D. col = colorRopa del proyecto (vacío = el del 2D) */
 export const ROPA2D: Record<string, (col: string) => any> = {
+    papa: (c: string) => { const col = c || "#f6f3ea", capa = "#b3263a";
+      return base({ jacket: col, dress: col, style: "robe", trim: ORO, sleeve: 1.6, pants: col, boots: capa, sinPanuelo: true, cape: capa,
+        torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.6 : 1;
+          p.poly([[x - 30 * w * u, chin - 2 * u], [x + 30 * w * u, chin - 2 * u], [x + 34 * w * u, chin + 26 * u], [x, chin + 34 * u], [x - 34 * w * u, chin + 26 * u]], capa, 2.6 * u);
+          p.band([[x - 26 * w * u, chin + 8 * u], [x, chin + 30 * u], [x + 26 * w * u, chin + 8 * u]], "#ffffff", 9 * u, 2 * u);
+          p.band([[x, chin + 30 * u], [x, tb + 0.32 * HH]], "#ffffff", 10 * u, 2 * u);
+          for (const y of [48, 78]) { p.stroke([[x - 4 * u, chin + y * u], [x + 4 * u, chin + y * u]], 2.6 * u, INK); p.stroke([[x, chin + (y - 4) * u], [x, chin + (y + 4) * u]], 2.6 * u, INK); }
+          p.band([[tcx - ta * 0.9 * w, tb - 24 * u], [tcx + ta * 0.9 * w, tb - 24 * u]], ORO, 7 * u, 1.8 * u); },
+        cabeza: (p: Pen, G: any) => { const dx = G.side ? 6 : 0;
+          forma(p, G, [[dx - 38, -34], [dx - 34, -96], [dx, -126], [dx + 34, -96], [dx + 38, -34]], "#f8f6f0");
+          forma(p, G, [[dx - 38, -46], [dx + 38, -46], [dx + 38, -34], [dx - 38, -34]], ORO, 2.4);
+          forma(p, G, [[dx - 6, -46], [dx + 6, -46], [dx + 5, -118], [dx - 5, -118]], ORO, 2.2);
+          forma(p, G, [[dx - 14, -84], [dx + 14, -84], [dx + 14, -76], [dx - 14, -76]], ORO, 2); } }); },
+    diacono: (c: string) => { const col = c || "#f4f1ea", est = "#c8322e";
+      return base({ jacket: col, dress: col, style: "robe", trim: mul(col, [0.85, 0.85, 0.85]), sleeve: 1.5, pants: col, boots: "#5a3b2a", sinPanuelo: true,
+        torso: (p: Pen, G: any) => { const { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.6 : 1;
+          p.band([[tcx - ta * 0.8 * w, chin + 4 * u], [tcx + ta * 0.85 * w, tb + 0.1 * HH]], est, 11 * u, 2.2 * u);
+          p.band([[tcx + ta * 0.85 * w, tb + 0.1 * HH], [tcx + ta * 0.95 * w, tb + 0.36 * HH]], est, 10 * u, 2.2 * u); } }); },
   campesino74: (c) => base({ jacket: c || "#4f6f8f", pants: "#5a4a38", boots: "#2b2830", hat: "straw", sinPanuelo: true,
     torso: (p: Pen, G: any) => { falda(p, G, c || "#4f6f8f", 0.16, 1.08); const x = X(G), { chin, torsoBot: tb, u } = G;
       p.band([[x - 15 * u, chin + 1 * u], [x + 15 * u, chin + 1 * u]], mul(c || "#4f6f8f", TELA), 7 * u, 2 * u, "round");

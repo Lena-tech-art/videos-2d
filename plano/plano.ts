@@ -5,7 +5,7 @@ import { ROPA2D, extras } from "./ropa2d";
 type P2 = [number, number];
 
 const ROPA: Record<string, string> = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
-const CARA: Record<string, string> = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed" };
+const CARA: Record<string, string> = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed", dormido: "serio" };
 
 function traje(c: any): Outfit {
   const nueva = ROPA2D[c.ropa];
@@ -134,7 +134,8 @@ const MX = 250, MY = 150, CW = 1100, CH = 1200;
 function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, alto: number, lf: number, sombraPiso: number | null) {
   by += 26; // un poco más abajo, para que pise el piso del escenario
   const t = lf / 30, pose = c.pose, k = (alto / 300) * 0.34, dir = c.mirar === -1 ? -1 : 1;
-  const expr: any = CARA[c.cara] || "feliz", blink = !!c.dormido || lf % 90 < 4, o = traje(c);
+  const expr: any = CARA[c.cara] || "feliz", blink = !!c.dormido || c.cara === "dormido" || lf % 90 < 4, o = traje(c);
+  if (pose === "sentado") o.asiento = 1.05;
   const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
   if (!CARD) CARD = document.createElement("canvas");
   if (CARD.width !== w || CARD.height !== h) { CARD.width = w; CARD.height = h; }
@@ -153,7 +154,7 @@ function dibujar(ctx: CanvasRenderingContext2D, c: any, cx: number, by: number, 
   } else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: (t * 0.9) % 1, expr, blink, light, stride: 0.7 });
   else {
     const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
-    bodyFront(pen, o, { mode: andando ? "stroll" : "stand", phase: andando ? (t * 0.9) % 1 : 0, expr, blink, light, facing: pose === "señala" || pose === "entrega" || pose === "tijeras" ? 1 : 0,
+    bodyFront(pen, o, { mode: pose === "sentado" ? "sit" : andando ? "stroll" : "stand", phase: andando ? (t * 0.9) % 1 : 0, expr, blink, light, facing: pose === "señala" || pose === "entrega" || pose === "tijeras" ? 1 : 0,
       headTilt: pose === "triste" ? 7 : pose === "piensa" ? -4 : 0, tilt: pose === "cava" ? 3 : 0,
       pose2d: poses(pose, t) });
   }
