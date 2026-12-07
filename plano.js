@@ -1845,6 +1845,17 @@ var PLANO = (() => {
         }
       });
     },
+  oficialAleman: (c) => { const col = c || "#6b7563", osc = "#3f4a3c", PL = "#cfd4da"; return base({ jacket: col, pants: col, boots: "#1b1b20", manga: col, sinPanuelo: true, hat: "bicorne", bajar: 11, caña: caña("#1b1b20", 0.34),
+    torso: (p, G) => { falda(p, G, col, 0.18, 1.08); const x = X(G), { chin, u } = G; cuello(p, G, osc);
+      if (!G.side) { for (const s of [-1, 1]) { p.poly([[x + s * 6 * u, chin - 2 * u], [x + s * 20 * u, chin - 2 * u], [x + s * 20 * u, chin + 9 * u], [x + s * 6 * u, chin + 9 * u]], osc, 1.6 * u); p.stroke([[x + s * 9 * u, chin + 3.5 * u], [x + s * 17 * u, chin + 3.5 * u]], 2.2 * u, PL);
+        p.poly([[x + s * 12 * u, chin + 24 * u], [x + s * 30 * u, chin + 24 * u], [x + s * 30 * u, chin + 38 * u], [x + s * 12 * u, chin + 38 * u]], mul(col, [0.88, 0.88, 0.88]), 2 * u); p.ell(x + s * 21 * u, chin + 27 * u, 2 * u, 2 * u, PL, u); } }
+      botones(p, G, [24, 40, 56], PL); cinto(p, G, "#1b1b20"); },
+    cabeza: (p, G) => { const dx = G.side ? 8 : 0;
+      forma(p, G, [[-48, -30], [-60, -62], [-30, -76], [30, -76], [60, -62], [48, -30]], col);
+      forma(p, G, [[-48, -42], [48, -42], [48, -30], [-48, -30]], osc, 2.6);
+      p.stroke([[G.hx - 40 * G.u, G.hc - 44 * G.u], [G.hx + 40 * G.u, G.hc - 44 * G.u]], 2.6 * G.u, PL);
+      forma(p, G, G.side ? [[30, -32], [66, -26], [62, -20], [26, -26]] : [[-42, -32], [42, -32], [34, -20], [-34, -20]], "#141418", 3);
+      disco(p, G, dx, -36, 6, 6, PL, 1.6); } }); },
     policia: (c) => {
       const col = c || "#26324f";
       return base({
