@@ -2362,6 +2362,31 @@ var PLANO = (() => {
           }
         };
       }
+      if (pose === "cerdo") {
+        const cxp = tcx, cyp = chin + 0.4 * HH + 26 * u, rx = 68 * u, ry = 38 * u, sw = Math.sin(t * 9) * 3 * u;
+        const h1 = [cxp - rx + 12 * u, cyp + 8 * u], h2 = [cxp + rx - 30 * u, cyp + 14 * u];
+        return {
+          arms: [brazo(-1, [tcx - ta - 20 * u, chin + 0.4 * HH + 20 * u], h1, true), brazo(1, [tcx + ta + 20 * u, chin + 0.4 * HH + 20 * u], h2, true)],
+          despues: (p, _a, mano) => {
+            const R = "#F2A3B3", O = "#E07F95";
+            for (const [lx, d] of [[-42, 1], [-20, -1], [16, -1], [38, 1]]) {
+              const x = cxp + lx * u + d * sw;
+              p.poly([[x - 7 * u, cyp + 24 * u], [x + 7 * u, cyp + 24 * u], [x + 6 * u, cyp + 52 * u], [x - 6 * u, cyp + 52 * u]], O, 2.6 * u);
+            }
+            p.stroke([[cxp - rx + 4 * u, cyp - 8 * u], [cxp - rx - 10 * u, cyp - 14 * u + sw], [cxp - rx - 6 * u, cyp - 26 * u + sw], [cxp - rx - 16 * u, cyp - 28 * u + sw]], 3 * u);
+            p.ell(cxp, cyp, rx, ry, R, 3.2 * u);
+            const hx = cxp + rx - 4 * u, hy = cyp - 16 * u;
+            p.poly([[hx - 8 * u, hy - 20 * u], [hx - 2 * u, hy - 46 * u], [hx + 14 * u, hy - 24 * u]], O, 2.6 * u);
+            p.ell(hx, hy, 29 * u, 26 * u, R, 3.2 * u);
+            p.ell(hx + 26 * u, hy + 6 * u, 12 * u, 10 * u, O, 2.6 * u);
+            p.ell(hx + 22 * u, hy + 6 * u, 2.2 * u, 3.4 * u, INK, 0);
+            p.ell(hx + 30 * u, hy + 6 * u, 2.2 * u, 3.4 * u, INK, 0);
+            p.ell(hx + 8 * u, hy - 6 * u, 3.6 * u, 5 * u, INK, 0);
+            mano(h1[0], h1[1]);
+            mano(h2[0], h2[1]);
+          }
+        };
+      }
       if (pose === "carga") {
         const x0 = tcx - 46 * u, x1 = tcx + 46 * u, y0 = chin + 0.4 * HH, y1 = y0 + 50 * u;
         const h1 = [x0 + 1 * u, y1 - 14 * u], h2 = [x1 - 1 * u, y1 - 14 * u];
