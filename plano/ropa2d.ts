@@ -87,6 +87,17 @@ export const ROPA2D: Record<string, (col: string) => any> = {
       for (const s of G.side ? [-1] : [-1, 1]) { const ex = tcx + s * ta * 0.82; p.ell(ex, chin + 10 * u, 17 * u, 9 * u, ORO, 2.4 * u); for (const k of [-10, -4, 2, 8]) p.stroke([[ex + k * u, chin + 16 * u], [ex + (k + s) * u, chin + 29 * u]], 3.4 * u, ORO); } },
     cabeza: (p: Pen, G: any) => { forma(p, G, [[-34, -34], [-39, -86], [-12, -92], [14, -91], [39, -86], [34, -34]], "#4a3a30"); forma(p, G, [[-35, -48], [35, -48], [35, -37], [-35, -37]], ORO, 2.4); disco(p, G, 0, -33, 60, 8, "#4a3a30", 3.6);
       forma(p, G, [[24, -52], [34, -84], [52, -112], [70, -116], [62, -92], [44, -66]], "#2f9a86", 3); disco(p, G, 56, -100, 8, 9, "#3b5ba9", 2); disco(p, G, 56, -100, 3.5, 4, ORO, 1.2); disco(p, G, 24, -50, 8, 8, ROJO, 2.4); } }); },
+  oficialAleman: (c) => { const col = c || "#6b7563", osc = "#3f4a3c", PL = "#cfd4da"; return base({ jacket: col, pants: col, boots: "#1b1b20", manga: col, sinPanuelo: true, hat: "bicorne", bajar: 11, caña: caña("#1b1b20", 0.34),
+    torso: (p: Pen, G: any) => { falda(p, G, col, 0.18, 1.08); const x = X(G), { chin, u } = G; cuello(p, G, osc);
+      if (!G.side) { for (const s of [-1, 1]) { p.poly([[x + s * 6 * u, chin - 2 * u], [x + s * 20 * u, chin - 2 * u], [x + s * 20 * u, chin + 9 * u], [x + s * 6 * u, chin + 9 * u]], osc, 1.6 * u); p.stroke([[x + s * 9 * u, chin + 3.5 * u], [x + s * 17 * u, chin + 3.5 * u]], 2.2 * u, PL);
+        p.poly([[x + s * 12 * u, chin + 24 * u], [x + s * 30 * u, chin + 24 * u], [x + s * 30 * u, chin + 38 * u], [x + s * 12 * u, chin + 38 * u]], mul(col, [0.88, 0.88, 0.88]), 2 * u); p.ell(x + s * 21 * u, chin + 27 * u, 2 * u, 2 * u, PL, u); } }
+      botones(p, G, [24, 40, 56], PL); cinto(p, G, "#1b1b20"); },
+    cabeza: (p: Pen, G: any) => { const dx = G.side ? 8 : 0;
+      forma(p, G, [[-48, -30], [-60, -62], [-30, -76], [30, -76], [60, -62], [48, -30]], col);
+      forma(p, G, [[-48, -42], [48, -42], [48, -30], [-48, -30]], osc, 2.6);
+      p.stroke([[G.hx - 40 * G.u, G.hc - 44 * G.u], [G.hx + 40 * G.u, G.hc - 44 * G.u]], 2.6 * G.u, PL);
+      forma(p, G, G.side ? [[30, -32], [66, -26], [62, -20], [26, -26]] : [[-42, -32], [42, -32], [34, -20], [-34, -20]], "#141418", 3);
+      disco(p, G, dx, -36, 6, 6, PL, 1.6); } }); },
   policia: (c) => { const col = c || "#26324f"; return base({ jacket: col, pants: col, boots: "#1e1e24", manga: col, sinPanuelo: true, hat: "bicorne", bajar: 11,
     torso: (p: Pen, G: any) => { falda(p, G, col, 0.2, 1.08); botones(p, G, [20, 36, 52], ORO); cinto(p, G, "#1e1e24"); if (!G.side) { const x = X(G); p.ell(x - 20 * G.u, G.chin + 24 * G.u, 8 * G.u, 9 * G.u, ORO, 2 * G.u); } },
     cabeza: (p: Pen, G: any) => { forma(p, G, [...arco(-46, 46, -32, 38), [46, -32]], col); forma(p, G, [[-50, -34], [54, -34], [62, -22], [-50, -26]], "#15151c", 3); disco(p, G, G.side ? 20 : 0, -50, 8, 9, ORO, 2); } }); },
