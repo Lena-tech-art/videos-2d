@@ -1100,7 +1100,7 @@ var PLANO = (() => {
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
     const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
     const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-    const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+    const torsoBot = mode === "sit" ? sole - (o.asiento ?? 0.2) * HH : sole - Bd.legs * HH + bob;
     const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
     const thick = thickAngle(light), ow = 5 * u;
     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -1694,6 +1694,24 @@ var PLANO = (() => {
   };
   var base = (extra) => conSello({ jacket: "#888888", pants: "#38363f", boots: "#5a3b2a", skin: SKINS[1], limpio: true, ...extra });
   var ROPA2D = {
+    papa: (c) => { const col = c || "#f6f3ea", capa = "#b3263a";
+      return base({ jacket: col, dress: col, style: "robe", trim: ORO, sleeve: 1.6, pants: col, boots: capa, sinPanuelo: true, cape: capa,
+        torso: (p, G) => { const x = X(G), { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.6 : 1;
+          p.poly([[x - 30 * w * u, chin - 2 * u], [x + 30 * w * u, chin - 2 * u], [x + 34 * w * u, chin + 26 * u], [x, chin + 34 * u], [x - 34 * w * u, chin + 26 * u]], capa, 2.6 * u);
+          p.band([[x - 26 * w * u, chin + 8 * u], [x, chin + 30 * u], [x + 26 * w * u, chin + 8 * u]], "#ffffff", 9 * u, 2 * u);
+          p.band([[x, chin + 30 * u], [x, tb + 0.32 * HH]], "#ffffff", 10 * u, 2 * u);
+          for (const y of [48, 78]) { p.stroke([[x - 4 * u, chin + y * u], [x + 4 * u, chin + y * u]], 2.6 * u, INK); p.stroke([[x, chin + (y - 4) * u], [x, chin + (y + 4) * u]], 2.6 * u, INK); }
+          p.band([[tcx - ta * 0.9 * w, tb - 24 * u], [tcx + ta * 0.9 * w, tb - 24 * u]], ORO, 7 * u, 1.8 * u); },
+        cabeza: (p, G) => { const dx = G.side ? 6 : 0;
+          forma(p, G, [[dx - 38, -34], [dx - 34, -96], [dx, -126], [dx + 34, -96], [dx + 38, -34]], "#f8f6f0");
+          forma(p, G, [[dx - 38, -46], [dx + 38, -46], [dx + 38, -34], [dx - 38, -34]], ORO, 2.4);
+          forma(p, G, [[dx - 6, -46], [dx + 6, -46], [dx + 5, -118], [dx - 5, -118]], ORO, 2.2);
+          forma(p, G, [[dx - 14, -84], [dx + 14, -84], [dx + 14, -76], [dx - 14, -76]], ORO, 2); } }); },
+    diacono: (c) => { const col = c || "#f4f1ea", est = "#c8322e";
+      return base({ jacket: col, dress: col, style: "robe", trim: mul(col, [0.85, 0.85, 0.85]), sleeve: 1.5, pants: col, boots: "#5a3b2a", sinPanuelo: true,
+        torso: (p, G) => { const { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.6 : 1;
+          p.band([[tcx - ta * 0.8 * w, chin + 4 * u], [tcx + ta * 0.85 * w, tb + 0.1 * HH]], est, 11 * u, 2.2 * u);
+          p.band([[tcx + ta * 0.85 * w, tb + 0.1 * HH], [tcx + ta * 0.95 * w, tb + 0.36 * HH]], est, 10 * u, 2.2 * u); } }); },
     campesino74: (c) => base({
       jacket: c || "#4f6f8f",
       pants: "#5a4a38",
@@ -2250,7 +2268,7 @@ var PLANO = (() => {
 
   // ../../tmp/tmp.fSd0P6XhWS/plano.ts
   var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
-  var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed" };
+  var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed", dormido: "serio" };
   function traje(c) {
     const nueva = ROPA2D[c.ropa];
     const o = nueva ? nueva(c.colorRopa || "") : conSello({ ...EPOCA[ROPA[c.ropa]], skin: SKINS[1] });
@@ -2429,7 +2447,8 @@ var PLANO = (() => {
   function dibujar(ctx, c, cx, by, alto, lf, sombraPiso) {
     by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
-    const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || lf % 90 < 4, o = traje(c);
+    const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || c.cara === "dormido" || lf % 90 < 4, o = traje(c);
+    if (pose === "sentado") o.asiento = 1.05;
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
     if (!CARD) CARD = document.createElement("canvas");
     if (CARD.width !== w || CARD.height !== h) {
@@ -2460,7 +2479,7 @@ var PLANO = (() => {
     else {
       const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
       bodyFront(pen, o, {
-        mode: andando ? "stroll" : "stand",
+        mode: pose === "sentado" ? "sit" : andando ? "stroll" : "stand",
         phase: andando ? t * 0.9 % 1 : 0,
         expr,
         blink,
