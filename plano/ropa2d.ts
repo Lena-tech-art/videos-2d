@@ -65,6 +65,34 @@ export const ROPA2D: Record<string, (col: string) => any> = {
       cinto(p, G, "#4a3426"); },
     cabeza: (p: Pen, G: any) => { const hc = "#6b5238"; forma(p, G, [[-38, -40], [-35, -88], [-13, -82], [0, -77], [13, -82], [35, -88], [38, -40]], hc);
       forma(p, G, [[-38, -50], [38, -50], [38, -41], [-38, -41]], "#2b2830", 2.4); forma(p, G, [[-66, -42], [66, -42], [72, -34], [-72, -34]], hc, 3); } }); },
+  explorador: (c) => { const col = c || "#8b2e2e", osc = mul(col, [0.66, 0.66, 0.7]), calza = "#3a3f55", bota = "#4a2f20";
+    return base({ jacket: col, manga: col, pants: calza, boots: bota, sinPanuelo: true, caña: caña(bota, 0.3),
+    torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, tcx, ta, u } = G, w = G.side ? 0.7 : 0.92;
+      falda(p, G, col, 0.14, 1.12);
+      for (const k of [-0.6, -0.2, 0.2, 0.6]) p.stroke([[tcx + k * ta * w, chin + 8 * u], [tcx + k * ta * w, tb - 28 * u]], 2.4 * u, osc);
+      p.band([[x - 16 * u, chin + 1 * u], [x + 16 * u, chin + 1 * u]], BLANCO, 8 * u, 2 * u, "round");
+      botones(p, G, [16, 30, 44], ORO);
+      cinto(p, G, "#4a3426"); },
+    cabeza: (p: Pen, G: any) => { const bc = "#2b2830", dx = G.side ? 8 : 0;
+      forma(p, G, [[dx - 48, -30], ...arco(dx - 48, dx + 48, -34, 30, 14), [dx + 48, -30]], bc, 3.2);
+      disco(p, G, dx, -29, 66, 11, bc, 3.2);
+      forma(p, G, [[dx + 26, -44], [dx + 52, -82], [dx + 62, -80], [dx + 36, -42]], BLANCO, 2.4);
+      disco(p, G, dx + 30, -44, 7, 6, ORO, 2); } }); },
+  indigena: (c) => { const col = c || "#efe3c8", piel = "#b8794b", fr = "#c8322e";
+    return base({ jacket: col, manga: piel, corta: true, pants: piel, boots: "#7a4f32", skin: piel, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "short",
+    torso: (p: Pen, G: any) => { const { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.75 : 1;
+      falda(p, G, col, 0.34, 1.16);
+      const zig = (y: number, a: number) => { const pts: P2[] = []; for (let i = 0; i <= 10; i++) pts.push([tcx - ta * a * w + (2 * ta * a * w) * i / 10, y + (i % 2 ? -7 : 7) * u]); p.stroke(pts, 4 * u, fr); };
+      p.band([[tcx - ta * 0.92 * w, chin + 26 * u], [tcx + ta * 0.92 * w, chin + 26 * u]], "#2b2830", 16 * u, 1.6 * u);
+      zig(chin + 26 * u, 0.88);
+      zig(tb + 0.27 * HH, 1.1);
+      const x = X(G); for (let i = -3; i <= 3; i++) p.ell(x + i * 7 * u, chin + 4 * u + Math.abs(i) * -1.2 * u, 3.4 * u, 3.4 * u, i % 2 ? "#e8c45a" : "#3a8fd0", 1.2 * u); },
+    cabeza: (p: Pen, G: any) => { p.band([[G.hx - 52 * G.u, G.hc - 30 * G.u], [G.hx + 52 * G.u, G.hc - 30 * G.u]], fr, 9 * G.u, 2 * G.u); } }); },
+  indigenaMujer: (c) => { const col = c || "#d9573f", piel = "#b8794b";
+    return base({ jacket: col, dress: col, style: "robe", trim: "#f0c94f", sleeve: 1.5, manga: col, pants: col, boots: "#7a4f32", skin: piel, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "long",
+    torso: (p: Pen, G: any) => { const { chin, tcx, ta, u } = G, w = G.side ? 0.7 : 1;
+      for (const y of [30, 44]) { const pts: P2[] = []; for (let i = 0; i <= 10; i++) pts.push([tcx - ta * 0.85 * w + (1.7 * ta * w) * i / 10, chin + (y + (i % 2 ? -5 : 5)) * u]); p.stroke(pts, 3.6 * u, y === 30 ? "#f0c94f" : "#2b2830"); }
+      const x = X(G); for (let i = -3; i <= 3; i++) p.ell(x + i * 7 * u, chin + 4 * u, 3.4 * u, 3.4 * u, i % 2 ? "#3a8fd0" : "#f6f3ea", 1.2 * u); } }); },
   moderno: (c) => base({ jacket: c || "#f08a2c", pants: "#3b5ba9", boots: "#f4f1ea", sinPanuelo: true,
     torso: (p: Pen, G: any) => { const x = X(G), { chin, torsoBot: tb, u } = G; p.stroke([[x, chin + 10 * u], [x, tb - 28 * u]], 2 * u, INK); cuello(p, G, "#ffffff"); botones(p, G, [24, 40, 56]); cinto(p, G, "#5a3b2a", false); } }),
   traje: (c) => base({ jacket: c || "#5a6170", pants: c || "#5a6170", boots: "#2b2830", sinPanuelo: true,
