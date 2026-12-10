@@ -88,6 +88,18 @@ export const ROPA2D: Record<string, (col: string) => any> = {
       zig(tb + 0.27 * HH, 1.1);
       const x = X(G); for (let i = -3; i <= 3; i++) p.ell(x + i * 7 * u, chin + 4 * u + Math.abs(i) * -1.2 * u, 3.4 * u, 3.4 * u, i % 2 ? "#e8c45a" : "#3a8fd0", 1.2 * u); },
     cabeza: (p: Pen, G: any) => { p.band([[G.hx - 52 * G.u, G.hc - 30 * G.u], [G.hx + 52 * G.u, G.hc - 30 * G.u]], fr, 9 * G.u, 2 * G.u); } }); },
+  caciqueDorado: (c) => { const oro = c || "#e8b52e", osc = "#b8861c", br = "#fff6c8";
+    return base({ jacket: oro, manga: oro, corta: true, pants: oro, boots: osc, skin: oro, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "short",
+    torso: (p: Pen, G: any) => { const { chin, tcx, ta, u } = G, w = G.side ? 0.75 : 1, x = X(G);
+      falda(p, G, osc, 0.22, 1.1);
+      p.poly([[x - 32 * u * w, chin + 12 * u], [x + 32 * u * w, chin + 12 * u], [x + 22 * u * w, chin + 34 * u], [x, chin + 42 * u], [x - 22 * u * w, chin + 34 * u]], "#f6cf3a", 2.4 * u);
+      p.ell(x, chin + 26 * u, 6 * u, 6 * u, "#2f8f5b", 1.6 * u);
+      for (const [a, b] of [[-0.55, 58], [0.45, 80], [-0.15, 104], [0.6, 40]]) p.ell(tcx + a * ta * w, chin + b * u, 3.4 * u, 3.4 * u, br, 0.8 * u); },
+    cabeza: (p: Pen, G: any) => { const dx = G.side ? 8 : 0, cols = ["#d93a34", "#2f8f5b", "#3a6fd0", "#f0c94f", "#3a6fd0", "#2f8f5b", "#d93a34"];
+      cols.forEach((col, i) => { const a = (i - 3) * 0.3, bx = dx + Math.sin(a) * 38, by = -46 + (1 - Math.cos(a)) * 18;
+        forma(p, G, [[bx - 9, by], [bx + Math.sin(a) * 70 - 10, by - Math.cos(a) * 70], [bx + Math.sin(a) * 74 + 5, by - Math.cos(a) * 70], [bx + 9, by]], col, 2.4); });
+      forma(p, G, [[dx - 52, -40], ...arco(dx - 52, dx + 52, -44, 12, 10), [dx + 52, -40], [dx + 50, -28], [dx - 50, -28]], "#f6cf3a", 3);
+      disco(p, G, dx, -35, 8, 6, "#2f8f5b", 2); } }); },
   indigenaMujer: (c) => { const col = c || "#d9573f", piel = "#b8794b";
     return base({ jacket: col, dress: col, style: "robe", trim: "#f0c94f", sleeve: 1.5, manga: col, pants: col, boots: "#7a4f32", skin: piel, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "long",
     torso: (p: Pen, G: any) => { const { chin, tcx, ta, u } = G, w = G.side ? 0.7 : 1;
