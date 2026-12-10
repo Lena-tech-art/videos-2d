@@ -1115,7 +1115,7 @@ var PLANO = (() => {
     };
     p.rot = null;
     const conPantalon = !!o.sello && !o.dress && mode !== "sit" && mode !== "fall";
-    const palo = !!o.palo;
+    const palo = !!o.palo, palo1 = !!o.palo1;
     const piesP = [];
     if (o.sello && o.cape && mode !== "sit") capaAtras(p, o, 300 + 3 * u * facing, chin, torsoBot, sole, W, HH, u, light);
     if (mode === "sit") {
@@ -1145,9 +1145,9 @@ var PLANO = (() => {
         const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
         const hx = 300 + side * 15 * u, fx = 300 + side * (o.sello ? 24 : 22) * u, fy = sole - 4 * u - up;
         const k = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
-        if (conPantalon) piesP.push([fx, palo ? fy - 0.36 * HH : fy]);
+        if (conPantalon) piesP.push([fx, (palo || (palo1 && side < 0)) ? fy - 0.36 * HH : fy]);
         else p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
-        if (palo) {
+        if (palo || (palo1 && side < 0)) {
           p.band([[fx - side * 4 * u, fy - 0.42 * HH], [fx, fy + 2 * u]], "#a0703f", 6 * u, 2.4 * u, "round");
         } else pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);
       }
@@ -1292,6 +1292,7 @@ var PLANO = (() => {
         p.rot = null;
         pantalon(p, o, tcx, torsoBot, T.a * 0.96, piesP, u);
         if (!palo) piesP.forEach((q, i) => {
+          if (palo1 && !i) return;
           const s = i ? 1 : -1;
           if (o.caña) o.caña(p, q, s, u, HH);
           pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]);
@@ -2249,6 +2250,12 @@ var PLANO = (() => {
       if (pelo === "trenzas") for (const s of G.side ? [-1] : [-1, 1]) trenza(p, G, s, cp, ca);
       if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) disco(p, G, s * 47, -18, 6.5, 6.5, ca, 2.4);
       if (pelo === "mono") p.stroke([[G.hx - 13 * G.u, G.hc - 46 * G.u], [G.hx + 13 * G.u, G.hc - 46 * G.u]], 4 * G.u, ca);
+      if (acc === "parche") {
+        const dx = G.side ? 19 : G.fx, ex = dx + 14;
+        p.stroke([[G.hx + (ex - 14) * G.u, G.hc - 12 * G.u], [G.hx - 50 * G.u, G.hc - 26 * G.u]], 3.2 * G.u, INK);
+        p.stroke([[G.hx + (ex + 12) * G.u, G.hc - 10 * G.u], [G.hx + 52 * G.u, G.hc - 16 * G.u]], 3.2 * G.u, INK);
+        disco(p, G, ex, 0, 12, 10.5, INK, 2);
+      }
       if (acc === "lentes") {
         const dx = G.side ? 19 : G.fx, grande = c.cara === "sorpresa" || c.cara === "asustado", r = grande ? 14.5 : 12.5, sep = grande ? 15 : 14;
         for (const s of [-1, 1]) disco(p, G, dx + s * sep, 0, r, r, grande ? "rgba(255,255,255,0)" : "rgba(255,255,255,0.28)", grande ? 2.4 : 3);
@@ -2286,7 +2293,7 @@ var PLANO = (() => {
       }
     };
     if (fem && (c.ropa === "moderno" || c.ropa === "traje")) mujer(o, c);
-    if (c.piernas === "palo") o.palo = true;
+    if (c.piernas === "palo") o.palo = true; if (c.piernas === "palo1") o.palo1 = true;
     return o;
   }
   function mujer(o, c) {
