@@ -12,6 +12,7 @@ datos.json:
   "imagen": "img.png",          # cuadro del video SIN textos (recortar con ffmpeg)
   "pie": "el pollo Mike · Colorado, EE. UU.",   # periodico: línea de abajo; polaroid: texto escrito en la foto
   "titular": "SUBASTA", "etiqueta": "PRECIO",   # solo subasta (cartel): cabecera y rótulo con el dato tapado
+  "sello": "REAL O LEYENDA",    # solo expediente: texto del sello (por defecto HISTORIA REAL)
   "acento": "#D62828",          # opcional
   "fondo": "#F2E6CC"            # opcional
 }
@@ -64,7 +65,7 @@ elif est == "expediente":
 {lineas('A', 250, 1.0, '#1E1E24', ac)}
 <img class="ab" src="{img}" style="left:140px;top:860px;width:800px;height:800px;object-fit:cover;border:22px solid #fff;box-shadow:12px 14px 0 #00000055;transform:rotate(3deg)">
 <div class="ab" style="left:420px;top:830px;width:260px;height:70px;background:#ffffffaa;transform:rotate(-8deg)"></div>
-<div class="ab" style="left:110px;top:1660px;font:70px SE;color:{ac};border:8px solid {ac};padding:6px 26px;transform:rotate(-7deg)">HISTORIA REAL</div></body></html>"""
+<div class="ab" style="left:110px;top:1660px;font:70px SE;color:{ac};border:8px solid {ac};padding:6px 26px;transform:rotate(-7deg)">{d.get("sello","HISTORIA REAL")}</div></body></html>"""
 elif est == "subasta":
     ac = d.get("acento", "#9E1B1B"); bg = d.get("fondo", "#F4E6C4")
     html = head + f"""body{{background:#4A2E1C;background-image:repeating-linear-gradient(90deg,#00000030 0 4px,transparent 4px 180px)}}</style></head><body>

@@ -47,8 +47,38 @@ async def main(proy, salida):
             else:
                 os.replace(tmp, salida)
             print(f"Listo: {salida} ({r['frames']} cuadros, audio: {'aac' if r['audio'] else 'sin audio'})")
+            esc = json.loads(txt).get('proyecto', {}).get('escenas', [])
+            if any(x.get('ambiente') for x in esc):
+                mezclar_ambiente(salida, info, esc)
         if errores:
             print('ERRORES EN LA PÁGINA:', errores)
         await b.close()
+
+def mezclar_ambiente(salida, info, esc):
+    # sonido de ambiente por escena ("ambiente" en la escena), siempre por debajo de la voz (-18 dB)
+    import numpy as np
+    tiempos = [{'ini': e['inicio'] / 30, 'dur': e['frames'] / 30, 'amb': x.get('ambiente'),
+                'golpes': x.get('sacudon') if isinstance(x.get('sacudon'), list) else []} for e, x in zip(info['escenas'], esc)]
+    json.dump(tiempos, open('ambiente_tiempos.json', 'w'))
+    subprocess.run([sys.executable, os.path.join(AQUI, 'ambiente.py'), 'ambiente_tiempos.json', 'ambiente.wav'], check=True)
+    def rms(f, args=[]):
+        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, *args, '-f', 's16le', '-ac', '1', '-ar', '22050', '-'], capture_output=True).stdout
+        a = np.frombuffer(raw, np.int16).astype(float)
+        if len(a) == 0: return 0
+        a = a[np.abs(a) > 300] if np.any(np.abs(a) > 300) else a
+        return float(np.sqrt(np.mean(a ** 2)))
+    rv, ra = rms(salida), rms('ambiente.wav')
+    g = 0.12 * rv / ra if rv and ra else 0.05
+    tmp = salida + '.amb.mp4'
+    tiene = rv > 0
+    if tiene:
+        fc = f'[1:a]volume={g:.4f}[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[o]'
+    else:
+        fc = '[1:a]volume=0.25[o]'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', salida, '-i', 'ambiente.wav', '-filter_complex', fc,
+                    '-map', '0:v', '-map', '[o]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, salida)
+    print(f'Ambiente mezclado (volumen {g:.3f})')
+
 
 asyncio.run(main(sys.argv[1], sys.argv[2]))
