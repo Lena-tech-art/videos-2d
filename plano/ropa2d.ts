@@ -264,6 +264,7 @@ export function extras(o: any, c: any) {
     if (pelo === "trenzas") for (const s of G.side ? [-1] : [-1, 1]) trenza(p, G, s, cp, ca);
     if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) disco(p, G, s * 47, -18, 6.5, 6.5, ca, 2.4);
     if (pelo === "mono") p.stroke([[G.hx - 13 * G.u, G.hc - 46 * G.u], [G.hx + 13 * G.u, G.hc - 46 * G.u]], 4 * G.u, ca);
+    if (acc === "parche") { const dx = G.side ? 19 : G.fx, ex = dx + 14; p.stroke([[G.hx + (ex - 14) * G.u, G.hc - 12 * G.u], [G.hx - 50 * G.u, G.hc - 26 * G.u]], 3.2 * G.u, INK); p.stroke([[G.hx + (ex + 12) * G.u, G.hc - 10 * G.u], [G.hx + 52 * G.u, G.hc - 16 * G.u]], 3.2 * G.u, INK); disco(p, G, ex, 0, 12, 10.5, INK, 2); }
     if (acc === "lentes") { const dx = G.side ? 19 : G.fx, grande = c.cara === "sorpresa" || c.cara === "asustado", r = grande ? 14.5 : 12.5, sep = grande ? 15 : 14;
       for (const s of [-1, 1]) disco(p, G, dx + s * sep, 0, r, r, grande ? "rgba(255,255,255,0)" : "rgba(255,255,255,0.28)", grande ? 2.4 : 3);
       p.stroke([[G.hx + (dx - 2) * G.u, G.hc - 2 * G.u], [G.hx + (dx + 2) * G.u, G.hc - 2 * G.u]], 3 * G.u, INK); }
@@ -275,7 +276,7 @@ export function extras(o: any, c: any) {
     if (acc === "cofia") { forma(p, G, [...arco(-46, 46, -24, 42), ...arco(40, -40, -26, 14)], "#ffffff", 3); for (let i = 0; i <= 6; i++) disco(p, G, -36 + i * 12, -27 - 12 * Math.sin((Math.PI * i) / 6), 6, 6, "#ffffff", 1.8); }
   };
   if (fem && (c.ropa === "moderno" || c.ropa === "traje")) mujer(o, c);
-  if (c.piernas === "palo") o.palo = true;
+  if (c.piernas === "palo") o.palo = true; if (c.piernas === "palo1") o.palo1 = true;
   return o;
 }
 export const BASE3D = EPOCA;

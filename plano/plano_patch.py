@@ -26,11 +26,11 @@ HK='const G2 = (hx: number, side: boolean): any => ({ tcx, ta: T.a, chin, torsoB
 rep('const panueloVa = (o: Outfit) => !o.ermine','const panueloVa = (o: Outfit) => !(o as any).sinPanuelo && !o.ermine')
 # frente
 a='  p.rot = null;\n  const conPantalon = !!o.sello && !o.dress && mode !== "sit" && mode !== "fall";\n'
-rep(a,a+'  const palo = !!(o as any).palo;\n')
+rep(a,a+'  const palo = !!(o as any).palo, palo1 = !!(o as any).palo1;\n')
 rep('      if (conPantalon) piesP.push([fx, fy]); else p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);\n      pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);',
-    '      if (conPantalon) piesP.push([fx, palo ? fy - 0.36 * HH : fy]); else p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);\n      if (palo) { p.band([[fx - side * 4 * u, fy - 0.42 * HH], [fx, fy + 2 * u]], "#a0703f", 6 * u, 2.4 * u, "round"); } else pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);')
+    '      if (conPantalon) piesP.push([fx, (palo || (palo1 && side < 0)) ? fy - 0.36 * HH : fy]); else p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);\n      if (palo || (palo1 && side < 0)) { p.band([[fx - side * 4 * u, fy - 0.42 * HH], [fx, fy + 2 * u]], "#a0703f", 6 * u, 2.4 * u, "round"); } else pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);')
 rep('      piesP.forEach((q, i) => { const s = i ? 1 : -1; pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]); });\n      p.rot = r;',
-    '      if (!palo) piesP.forEach((q, i) => { const s = i ? 1 : -1; if ((o as any).caña) (o as any).caña(p, q, s, u, HH); pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]); });\n      p.rot = r;')
+    '      if (!palo) piesP.forEach((q, i) => { if (palo1 && !i) return; const s = i ? 1 : -1; if ((o as any).caña) (o as any).caña(p, q, s, u, HH); pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]); });\n      p.rot = r;')
 rep('  if (o.sello && panueloVa(o)) panuelo(p, tcx + 2 * u * facing, chin, u);\n','  '+HK+'  if ((o as any).torso) (o as any).torso(p, G2(tcx, false));\n  if (o.sello && panueloVa(o)) panuelo(p, tcx + 2 * u * facing, chin, u);\n')
 rep('  for (const a of arms) if (!a.front) drawArm(a);\n','  if ((o as any).fondo) (o as any).fondo(p, { tcx, ta: T.a, chin, torsoBot, sole, W, HH, u, hc, side: false, skin, light, ow });\n  for (const a of arms) if (!a.front) drawArm(a);\n')
 rep('  hatBehind(p, o, H, 300, hc, light, thick, ow, false);\n','  if ((o as any).atras) (o as any).atras(p, G2(300, false));\n  hatBehind(p, o, H, 300, hc, light, thick, ow, false);\n')
