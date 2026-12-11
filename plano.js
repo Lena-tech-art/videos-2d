@@ -1100,7 +1100,7 @@ var PLANO = (() => {
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
     const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
     const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-    const torsoBot = mode === "sit" ? sole - (o.asiento ?? 0.2) * HH : sole - Bd.legs * HH + bob;
+    const torsoBot = mode === "sit" ? (o.asientoY ?? sole - (o.asiento ?? 0.2) * HH) : sole - Bd.legs * HH + bob;
     const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
     const thick = thickAngle(light), ow = 5 * u;
     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -1118,11 +1118,33 @@ var PLANO = (() => {
     const palo = !!o.palo, palo1 = !!o.palo1;
     const piesP = [];
     if (o.sello && o.cape && mode !== "sit") capaAtras(p, o, 300 + 3 * u * facing, chin, torsoBot, sole, W, HH, u, light);
+    const soleS = mode === "sit" && o.pieY != null ? o.pieY : sole, kDrop = o.kneeDrop ?? 0.1 * HH;
+    let lapDraw = null;
     if (mode === "sit") {
+      // sentado de frente, como en un trono: muslos que salen hacia los lados, rodillas abiertas y canillas rectas al piso
+      const kY = torsoBot + kDrop, kX = (o.sello ? 32 : 29) * u, tw = (o.sello ? 16 : 13) * u;
+      if (o.dress) {
+        // mujer con vestido sentada: falda larga sobre las rodillas hasta los tobillos, se asoman los zapatos
+        for (const side of [-1, 1]) pie([300 + side * 14 * u, soleS - 6 * u], [300 + side * 26 * u, soleS - 5 * u]);
+        lapDraw = () => {
+          const t0 = torsoBot - 0.12 * HH, hem = soleS - 12 * u;
+          const pts = [[300 - 30 * u, t0], [300 + 30 * u, t0], [300 + 44 * u, kY], [300 + 47 * u, hem], [300 - 47 * u, hem], [300 - 44 * u, kY]];
+          p.poly(pts, o.dress, 2.6 * u);
+          p.stroke([[300 - 40 * u, kY + 0.02 * HH], [300 - 20 * u, kY - 0.02 * HH], [300, kY + 0.01 * HH], [300 + 20 * u, kY - 0.02 * HH], [300 + 40 * u, kY + 0.02 * HH]], 1.8 * u, "rgba(0,0,0,0.28)");
+          p.stroke([[300 - 8 * u, kY + 0.04 * HH], [300 - 10 * u, hem - 2 * u]], 1.8 * u, "rgba(0,0,0,0.22)");
+          p.stroke([[300 + 8 * u, kY + 0.04 * HH], [300 + 10 * u, hem - 2 * u]], 1.8 * u, "rgba(0,0,0,0.22)");
+          if (o.trim) p.band([[300 - 46 * u, hem - 3 * u], [300 + 46 * u, hem - 3 * u]], o.trim, 5 * u, 1.6 * u, "round");
+        };
+      } else {
       for (const side of [-1, 1]) {
-        const h = [300 + side * 15 * u, hipY], k = [300 + side * 36 * u, hipY + 0.2 * HH], f = [300 + side * 44 * u, sole - 8 * u];
-        p.stroke(curve(h, k, f), legW, legCol);
-        pie([f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u]);
+        const fx = 300 + side * (kX + 2 * u), fy = soleS - 6 * u;
+        p.stroke([[300 + side * kX, kY], [fx, fy]], legW, legCol);
+        pie([fx - side * 2 * u, fy], [fx + side * 12 * u, fy + u]);
+      }
+      lapDraw = () => {
+        const col = o.dress ? o.jacket : o.pants;
+        for (const side of [-1, 1]) p.band([[300 + side * 8 * u, torsoBot - 0.03 * HH], [300 + side * kX, kY]], col, tw, 2.6 * u, "round");
+      };
       }
     } else if (mode === "fall") {
       const legs = [
@@ -1178,7 +1200,7 @@ var PLANO = (() => {
     const R0 = [300 + 47 * u, torsoBot + 0.12 * HH], R1 = [300 + 64 * u, crown - 0.32 * HH];
     const rifle = !!(o.rifle || o.spear) && (mode === "march" || mode === "stand" || mode === "stroll");
     const arms = [];
-    if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+    if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.08 * T.a + 2 * u), sh(side)[1] + 0.42 * HH], [tcx + side * (o.dress ? 22 : 29) * u, (o.dress ? torsoBot + 0.1 * HH : torsoBot + kDrop - 0.03 * HH)]], front: true });
     else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
     else {
       arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -1353,6 +1375,7 @@ var PLANO = (() => {
       }
     }
     if (P2D && P2D.objeto) P2D.objeto(p);
+    if (lapDraw) lapDraw();
     for (const a of arms) if (a.front) {
       drawArm(a);
       const [hx, hy] = a.pts[2];
@@ -2326,7 +2349,7 @@ var PLANO = (() => {
   }
 
   // ../../tmp/tmp.fSd0P6XhWS/plano.ts
-  var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", campesino: "campesino", formal: "caballero1800" };
+  var ROPA = { china: "chino", kimono: "kimono", samurai: "samurai", rey: "rey", romano: "romano", medieval: "medieval", vestido: "dama1800", reina: "reina", campesino: "campesino", formal: "caballero1800" };
   var CARA = { feliz: "feliz", sorpresa: "shock", serio: "serio", triste: "triste", enojado: "angry", picaro: "sly", asustado: "scared", preocupado: "preocupado", mareado: "dazed", dormido: "serio" };
   function traje(c) {
     const nueva = ROPA2D[c.ropa];
@@ -2507,7 +2530,7 @@ var PLANO = (() => {
     by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
     const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || c.cara === "dormido" || lf % 90 < 4, o = traje(c);
-    if (pose === "sentado") o.asiento = 1.05;
+    if (pose === "sentado") { o.asiento = 1.05; const as = c.asiento || "trono", sa = { trono: [0.49, 0.105, 0.185], banco: [0.206, 0.04, 0] }[as]; o.asientoY = sa ? 975 + (-26 - sa[0] * alto) / k : undefined; o.kneeDrop = sa ? sa[1] * alto / k : undefined; o.pieY = sa && sa[2] ? 975 - sa[2] * alto / k : undefined; }
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
     if (!CARD) CARD = document.createElement("canvas");
     if (CARD.width !== w || CARD.height !== h) {

@@ -2,7 +2,10 @@
 # Uso: python3 ambiente.py tiempos.json salida.wav
 # tiempos.json = [{"ini": seg, "dur": seg, "amb": "lagoNoche", "golpes": [seg, ...]}, ...]
 # Tipos: lagoNoche (agua + grillos + ranas), lagoDia (agua + pájaros), lagoTarde (agua + pájaros + grillos),
-#        barco (olas + crujidos de madera), fuego (fuego crepitando + olas), viento, lluvia, gente, campo (pájaros e insectos)
+#        barco (olas + crujidos de madera), fuego (fuego crepitando + olas), viento, lluvia, gente, campo (pájaros e insectos),
+#        palacio (corte murmurando bajito), salon (público murmurando con aplausos de vez en cuando), aplausos,
+#        velas (cuarto callado con velas que chisporrotean), tictac (reloj o cuerda que hace tic tac), caballos (cascos y ruedas),
+#        incendio (fuego fuerte, sin agua)
 # "golpes" = segundos con un trueno/golpe suave (los sacudones de la escena).
 import json, sys
 import numpy as np
@@ -94,6 +97,51 @@ def gente(n):
         out += lp(np.sin(2 * np.pi * f * tt + 3 * np.sin(2 * np.pi * 4 * tt)) * sil, 0.1) * 0.06
     return out + lp(ruido(n), 0.05) * 0.3
 
+def aplausos(n, cada=None):
+    out = np.zeros(n)
+    rng2 = rng
+    for _ in range(int(n / SR * 90)):
+        i = int(rng2.uniform(0, n)); L = int(0.02 * SR)
+        if i + L >= n: continue
+        out[i:i + L] += hp(ruido(L), 0.3) * np.exp(-np.arange(L) / (0.004 * SR)) * rng2.uniform(0.4, 1)
+    t = np.arange(n) / SR
+    return out * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * t))
+
+def rafagas_aplausos(n):
+    out = np.zeros(n); L = int(2.2 * SR)
+    for s in np.arange(1.5, n / SR, 7.0):
+        i = int(s * SR)
+        if i + L >= n: break
+        env = np.sin(np.linspace(0, np.pi, L)) ** 1.5
+        out[i:i + L] += aplausos(L) * env * 1.6
+    return out
+
+def velas(n):
+    cr = np.zeros(n); idx = rng.integers(0, n, int(n / SR * 6))
+    cr[idx] = rng.uniform(-1, 1, len(idx))
+    return lp(ruido(n), 0.004) * 1.2 + hp(lp(cr, 0.4), 0.1) * 0.8
+
+def tictac(n):
+    out = np.zeros(n); L = int(0.03 * SR)
+    for k, s in enumerate(np.arange(0.2, n / SR, 0.5)):
+        i = int(s * SR)
+        if i + L >= n: break
+        tt = np.arange(L) / SR; f = 2600 if k % 2 else 2000
+        out[i:i + L] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 180) * 0.9
+    return out + velas(n) * 0.3
+
+def caballos(n):
+    out = np.zeros(n); L = int(0.06 * SR)
+    for s in np.arange(0.1, n / SR, 0.42):
+        for d in (0, 0.11):
+            i = int((s + d + rng.uniform(-0.01, 0.01)) * SR)
+            if i + L >= n: continue
+            tt = np.arange(L) / SR
+            out[i:i + L] += lp(ruido(L), 0.2) * np.exp(-tt * 60) * 1.4
+    t = np.arange(n) / SR
+    ruedas = lp(ruido(n), 0.01) * (0.8 + 0.2 * np.sin(2 * np.pi * 3 * t))
+    return out + ruedas * 0.9
+
 def trueno(n, i):
     L = int(1.6 * SR); out = np.zeros(n)
     if i >= n: return out
@@ -110,6 +158,11 @@ TIPOS = {
     'fuego': lambda n: fuego(n) + agua(n, 0.6),
     'viento': viento, 'lluvia': lluvia, 'gente': gente,
     'campo': lambda n: pajaros(n) + grillos(n) * 0.4 + viento(n) * 0.3,
+    'palacio': lambda n: gente(n) * 0.6 + velas(n) * 0.4,
+    'salon': lambda n: gente(n) + rafagas_aplausos(n) * 0.25,
+    'aplausos': lambda n: aplausos(n) + gente(n) * 0.3,
+    'velas': velas, 'tictac': tictac, 'caballos': caballos,
+    'incendio': lambda n: fuego(n) * 1.3,
 }
 
 def main(entrada, salida):
