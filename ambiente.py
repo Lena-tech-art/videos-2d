@@ -150,6 +150,155 @@ def trueno(n, i):
     out[i:i + L] = lp(ruido(L), 0.012) * env * 9
     return out
 
+# ---------- efectos de sonido (cortos, en segundos fijos) ----------
+def _env(L, ataque=0.004, caida=8.0):
+    tt = np.arange(L) / SR
+    return (1 - np.exp(-tt / max(ataque, 1e-4))) * np.exp(-tt * caida), tt
+
+def fx_whoosh(L=None, fuerte=1.0):
+    L = int(0.45 * SR); tt = np.arange(L) / SR
+    env = np.sin(np.pi * tt / tt[-1]) ** 2
+    x = ruido(L); y = np.zeros(L); B = 512
+    for k in range(0, L, B):  # pasa bajos que se abre y se cierra (barrido)
+        aa = 0.02 + 0.22 * np.sin(np.pi * k / L) ** 2
+        y[k:k + B] = lp(x[k:k + B], aa)
+    return hp(y, 0.02) * env * 2.2 * fuerte
+
+def fx_golpe():
+    L = int(0.9 * SR); env, tt = _env(L, 0.002, 5.5)
+    f = 55 + 90 * np.exp(-tt * 18)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * env * 1.6
+    click = lp(ruido(L), 0.3) * np.exp(-tt * 60) * 0.8
+    return boom + click
+
+def fx_pieza():  # pieza de madera que se apoya en el tablero
+    L = int(0.12 * SR); env, tt = _env(L, 0.0008, 55)
+    return (np.sin(2 * np.pi * 900 * tt) * 0.6 + np.sin(2 * np.pi * 1730 * tt) * 0.35 + lp(ruido(L), 0.4) * 0.4) * env * 1.3
+
+def fx_piezas():  # muchas piezas que caen y ruedan
+    L = int(1.4 * SR); out = np.zeros(L)
+    w = fx_whoosh(); out[:len(w)] += w * 0.6
+    for k in range(14):
+        i = int(rng.uniform(0.15, 1.1) * SR); p = fx_pieza() * rng.uniform(0.5, 1.0)
+        out[i:i + len(p)] += p[:L - i]
+    return out
+
+def fx_puerta():  # puerta de madera que cruje
+    L = int(1.1 * SR); tt = np.arange(L) / SR
+    f = 180 + 120 * np.sin(np.pi * tt / tt[-1]) + 25 * np.sin(2 * np.pi * 7 * tt)
+    saw = ((np.cumsum(f) / SR) % 1) * 2 - 1
+    gr = (np.sin(2 * np.pi * 38 * tt) > 0.6).astype(float)
+    return lp(saw * (0.5 + 0.5 * lp(gr, 0.05)), 0.18) * np.sin(np.pi * tt / tt[-1]) * 0.9
+
+def fx_cuerda(dur=1.6):  # llave dando cuerda: tric-tric-tric
+    L = int(dur * SR); out = np.zeros(L); M = int(0.02 * SR)
+    for s in np.arange(0.05, dur - 0.05, 0.085):
+        i = int(s * SR); env, tt = _env(M, 0.0005, 160)
+        out[i:i + M] += (np.sin(2 * np.pi * 3100 * tt) + lp(ruido(M), 0.5)) * env * 0.5
+    return out
+
+def fx_engranajes(dur=1.2):
+    L = int(dur * SR); tt = np.arange(L) / SR
+    zumbido = np.sin(2 * np.pi * 110 * tt) * 0.15 + lp(ruido(L), 0.03) * 0.4
+    return (zumbido + fx_cuerda(dur) * 0.5) * np.sin(np.pi * tt / tt[-1])
+
+def fx_pop():
+    L = int(0.1 * SR); env, tt = _env(L, 0.001, 40)
+    f = 500 + 700 * np.exp(-tt * 50)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env * 0.8
+
+def fx_ding():
+    L = int(1.2 * SR); env, tt = _env(L, 0.001, 3.2)
+    return (np.sin(2 * np.pi * 1320 * tt) + 0.5 * np.sin(2 * np.pi * 2640 * tt) + 0.25 * np.sin(2 * np.pi * 3960 * tt)) * env * 0.6
+
+def fx_aplausos():
+    L = int(2.6 * SR); tt = np.arange(L) / SR
+    return aplausos(L) * np.sin(np.pi * tt / tt[-1]) ** 0.7 * 2.0
+
+def fx_llamarada():
+    L = int(1.0 * SR); tt = np.arange(L) / SR
+    return lp(ruido(L), 0.05) * np.sin(np.pi * tt / tt[-1]) ** 0.5 * np.exp(-tt * 1.5) * 3 + fuego(L)[:L] * 0.4
+
+EFX = {'whoosh': fx_whoosh, 'golpe': fx_golpe, 'pieza': fx_pieza, 'piezas': fx_piezas, 'puerta': fx_puerta,
+       'cuerda': fx_cuerda, 'engranajes': fx_engranajes, 'pop': fx_pop, 'ding': fx_ding, 'aplausos': fx_aplausos,
+       'llamarada': fx_llamarada}
+
+def fx_sorpresa():
+    L = int(0.4 * SR); tt = np.arange(L) / SR
+    f = 380 + 900 * (tt / tt[-1]) ** 1.5 + 25 * np.sin(2 * np.pi * 18 * tt)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / tt[-1]) * 0.9
+
+def fx_duda():
+    out = []
+    for f0, d in [(720, 0.14), (520, 0.22)]:
+        L = int(d * SR); tt = np.arange(L) / SR
+        out.append((np.sin(2 * np.pi * f0 * tt) + 0.3 * np.sin(2 * np.pi * f0 * 2 * tt)) * np.sin(np.pi * tt / tt[-1]) * 0.8)
+    return np.concatenate(out)
+
+def fx_enojo():
+    L = int(0.45 * SR); tt = np.arange(L) / SR
+    saw = ((110 * tt) % 1) * 2 - 1
+    return lp(saw, 0.2) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * tt)) * np.sin(np.pi * tt / tt[-1]) * 1.4
+
+def fx_brillo():
+    L = int(0.9 * SR); out = np.zeros(L)
+    for k in range(7):
+        i = int(k * 0.06 * SR); M = L - i; tt = np.arange(M) / SR
+        out[i:] += np.sin(2 * np.pi * rng.uniform(2200, 4200) * tt) * np.exp(-tt * 7) * 0.25
+    return out
+
+def fx_papel():
+    L = int(0.35 * SR); tt = np.arange(L) / SR
+    return hp(lp(ruido(L), 0.45), 0.08) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 22 * tt))) * np.sin(np.pi * tt / tt[-1]) ** 0.6 * 1.5
+
+def fx_swish():
+    w = fx_whoosh(); return w[: int(0.28 * SR)] * np.linspace(1, 0.2, int(0.28 * SR))
+
+def fx_redoble(dur=2.6):
+    L = int(dur * SR); out = np.zeros(L); M = int(0.05 * SR); s = 0.0
+    while s < dur - 0.06:
+        i = int(s * SR); tt = np.arange(M) / SR
+        out[i:i + M] += lp(ruido(M), 0.25) * np.exp(-tt * 70) * (0.35 + 0.65 * s / dur)
+        s += 0.045 + rng.uniform(-0.005, 0.005)
+    return out * 1.6
+
+def fx_tun():
+    L = int(1.3 * SR); env, tt = _env(L, 0.003, 2.6)
+    return (np.sin(2 * np.pi * 58 * tt) + 0.5 * np.sin(2 * np.pi * 116 * tt)) * env * 1.4
+
+def fx_tictacRapido(dur=3.0):
+    L = int(dur * SR); out = np.zeros(L); M = int(0.03 * SR); s = 0.05; k = 0; paso = 0.5
+    while s < dur - 0.05:
+        i = int(s * SR); tt = np.arange(M) / SR
+        out[i:i + M] += np.sin(2 * np.pi * (2600 if k % 2 else 2000) * tt) * np.exp(-tt * 180)
+        s += paso; paso = max(0.12, paso * 0.86); k += 1
+    return out
+
+def fx_salpica():
+    L = int(0.5 * SR); env, tt = _env(L, 0.004, 7)
+    return hp(lp(ruido(L), 0.5), 0.15) * env * 1.3
+
+def fx_asiento():
+    L = int(0.25 * SR); env, tt = _env(L, 0.002, 22)
+    return (lp(ruido(L), 0.03) * 2 + np.sin(2 * np.pi * 90 * tt)) * env
+
+EFX.update({'sorpresa': fx_sorpresa, 'duda': fx_duda, 'enojo': fx_enojo, 'brillo': fx_brillo, 'papel': fx_papel,
+            'swish': fx_swish, 'redoble': fx_redoble, 'tun': fx_tun, 'tictacRapido': fx_tictacRapido,
+            'salpica': fx_salpica, 'asiento': fx_asiento})
+
+def efectos(entrada, salida):
+    lista = json.load(open(entrada))  # [[segundo, nombre, volumen], ...]
+    total = max([t for t, *_ in lista] + [1]) + 3
+    N = int(total * SR); mix = np.zeros(N)
+    for t, nom, *v in lista:
+        x = EFX[nom](); x = x / (np.sqrt(np.mean(x[np.abs(x) > 1e-3] ** 2)) + 1e-9) if np.any(np.abs(x) > 1e-3) else x
+        x = x * (v[0] if v else 1.0); i = int(t * SR)
+        if i >= N: continue
+        mix[i:i + len(x)] += x[:N - i]
+    import wave
+    w = wave.open(salida, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((np.clip(mix / (np.max(np.abs(mix)) + 1e-9) * 0.9, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+
 TIPOS = {
     'lagoNoche': lambda n: agua(n) + grillos(n) + ranas(n),
     'lagoDia': lambda n: agua(n) + pajaros(n),
@@ -186,4 +335,5 @@ def main(entrada, salida):
     w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) > 3 and sys.argv[3] == '--efectos': efectos(sys.argv[1], sys.argv[2])
+    else: main(sys.argv[1], sys.argv[2])
