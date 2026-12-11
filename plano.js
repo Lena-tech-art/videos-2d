@@ -1498,6 +1498,15 @@ var PLANO = (() => {
         const knee = [300 + l1 * 0.98 + dx * u, hipY + 6 * u];
         legs.push({ ank: [knee[0] + l2 * Math.sin(a), knee[1] + l2 * Math.cos(a)], pitch: -a * 0.5, near: near2 });
       }
+    } else if (mode === "sitSide") {
+      hipY = ankY - l2 * 0.97;
+      legs.push({ ank: [300 + l1 * 0.92 - 7 * u, ankY], pitch: 0, near: false }, { ank: [300 + l1 * 0.92, ankY], pitch: 0, near: true });
+      lean = 7;
+      const st = (pts, w, col) => { p.stroke(pts, w + 4 * u, INK); p.stroke(pts, w, col); };
+      const sy = hipY + 0.13 * HH;
+      st([[300 - 30 * u, sy + 6 * u], [300 - 34 * u, sole]], 7 * u, "#5a3a22");
+      st([[300 + 26 * u, sy + 6 * u], [300 + 30 * u, sole]], 7 * u, "#6b4528");
+      st([[300 - 44 * u, sy], [300 + 40 * u, sy]], 11 * u, "#8a5a32");
     } else {
       legs.push({ ank: [300 - 4 * u, ankY], pitch: 0, near: false }, { ank: [300 + 4 * u, ankY], pitch: 0, near: true });
     }
@@ -1554,9 +1563,9 @@ var PLANO = (() => {
     if (mode === "swing") {
       near = [S, [S[0] + 12 * u, S[1] - 0.16 * HH], [300 + 6 * u, chin - 0.3 * HH]];
       far = [S, [S[0] + 8 * u, S[1] - 0.18 * HH], [300 + 2 * u, chin - 0.36 * HH]];
-    } else if (mode === "push") {
+    } else if (mode === "push" || mode === "sitSide") {
       const reach = 0.55 * HH + 0.45 * HH * pose;
-      let hN = [S[0] + reach, S[1] + 0.06 * HH];
+      let hN = [S[0] + reach, S[1] + (mode === "sitSide" ? -0.1 : 0.06) * HH];
       if (opts.hand) {
         const th = -rad(lean), dx = opts.hand[0] - 300, dy = opts.hand[1] - hipY;
         const tg = [300 + dx * Math.cos(th) - dy * Math.sin(th), hipY + dx * Math.sin(th) + dy * Math.cos(th)];
@@ -2557,7 +2566,8 @@ var PLANO = (() => {
       g.translate(-300, -975);
       bodySide(pen, o, { mode: "march", phase: t * 1.7 % 1, expr, blink, light, stride: 1.15 });
       g.restore();
-    } else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
+    } else if (pose === "juega" && !o.palo && !o.dress) bodySide(pen, o, { mode: "sitSide", pose: 0.95 + 0.3 * Math.max(0, Math.sin(t * 1.3)), expr, blink, light });
+    else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
     else {
       const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
       bodyFront(pen, o, {

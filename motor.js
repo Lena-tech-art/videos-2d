@@ -6,7 +6,7 @@ const zonaAncha=()=>P.zona&&P.zona!=='normal',CX=()=>(SAFE.left+W-SAFE.right)/2;
 const COL={amarillo:'#FFD93D',verde:'#6BCB77',azul:'#4D96FF',coral:'#FF6B6B',crema:'#F4F1EA',naranja:'#FF8C42',blanco:'#FFFFFF',tinta:'#1E1E24'};
 const FONDOS=['#FFD93D','#6BCB77','#4D96FF','#FF6B6B','#F4F1EA','#FF8C42'];
 const CABEZAS=['#4D96FF','#FF6B6B','#6BCB77','#FFD93D','#FF8C42','#B37BFF','#F4F1EA'];
-const POSES={sentado:'Sentado (trono o banco)',cerdo:'Carga un cerdo',corre:'Corre',duerme:'Duerme (acostado)',tijeras:'Con tijeras',cava:'Cava con pala',escopeta:'Con escopeta (camina)',entrega:'Entrega un papel',parado:'Parado',saluda:'Saluda',piensa:'Piensa',celebra:'Celebra','señala':'Señala',camina:'Camina',triste:'Triste',carga:'Carga una caja'};
+const POSES={sentado:'Sentado (trono o banco)',juega:'Juega ajedrez (sentado de lado)',cerdo:'Carga un cerdo',corre:'Corre',duerme:'Duerme (acostado)',tijeras:'Con tijeras',cava:'Cava con pala',escopeta:'Con escopeta (camina)',entrega:'Entrega un papel',parado:'Parado',saluda:'Saluda',piensa:'Piensa',celebra:'Celebra','señala':'Señala',camina:'Camina',triste:'Triste',carga:'Carga una caja'};
 const ESPECIES={persona:'Persona',oso:'Oso pardo',osoPolar:'Oso polar'};
 const CARAS={feliz:'Feliz',dormido:'Ojos cerrados (como dormido)',sorpresa:'Sorpresa',serio:'Serio',triste:'Triste',enojado:'Enojado',picaro:'Pícaro',asustado:'Asustado',preocupado:'Preocupado',mareado:'Mareado (ojos en espiral)'};
 const ACCS={ninguno:'Ninguno',gorra:'Gorra',lazo:'Lazo',lentes:'Lentes',flor:'Flor',diadema:'Diadema',sombrerito:'Sombrerito de dama',cofia:'Cofia blanca',casco:'Casco de minero',parche:'Parche en el ojo'};
@@ -1695,7 +1695,58 @@ function dibTrono(ctx,cx,by,h,tipo='trono',tachado=false){const k=h/100;ctx.save
 // el Turco: muñeco jugador de ajedrez con su mueble. Base en (cx,by), alto h. Opciones en el gráfico de la escena:
 // puertas:'abiertas' (o abre:true, se abren poco a poco), brazo:'mueve'|'come'|'barre'|'quieto', corte:true (por dentro, con el maestro escondido),
 // desliza:true (el maestro se corre en su asiento), llave:true (llave de cuerda girando), polvo:true (viejo y empolvado), ojos:false (sin mover los ojos)
+// el Turco de perfil (G.lado: -1 mira a la izquierda, 1 a la derecha), jugando contra alguien sentado al otro lado del tablero
+function dibTurcoLado(ctx,cx,by,h,lf,G){const t=lf/30,s=h/250,WD='#8A5A2E',WO='#5E3A1A',GOLD='#E9C46A',SK='#F2C9A0';
+  ctx.save();ctx.translate(cx,by);ctx.scale(s,s);if(G.lado===1)ctx.scale(-1,1);ctx.lineJoin='round';ctx.lineCap='round';
+  const P=(d,f,w=3)=>{const p=new Path2D(d);if(f){ctx.fillStyle=f;ctx.fill(p)}if(w){ctx.lineWidth=w;ctx.strokeStyle=INK;ctx.stroke(p)}};
+  const L=(d,c,w)=>{ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke(new Path2D(d))};
+  const O=(x,y,r,f,w=3)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);if(f){ctx.fillStyle=f;ctx.fill()}if(w){ctx.lineWidth=w;ctx.strokeStyle=INK;ctx.stroke()}};
+  const E=(x,y,rx,ry,f,w=3,r=0)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,r,0,7);if(f){ctx.fillStyle=f;ctx.fill()}if(w){ctx.lineWidth=w;ctx.strokeStyle=INK;ctx.stroke()}};
+  const pieza=(x,y,neg,k=1,rot=0)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(k,k);P('M-5 0 L5 0 L3 -7 L-3 -7 Z',neg?'#2A2430':'#F4EFE2',1.6);O(0,-10,3.6,neg?'#2A2430':'#F4EFE2',1.6);ctx.restore()};
+  const BX0=-82,BX1=34,BY=-112,col=i=>BX0+(i+0.5)*(BX1-BX0)/8;
+  let piezas=[[0,0],[1,0],[3,1],[4,0],[6,1],[7,1],[2,1],[5,0]];
+  const tb=G.brazo||'mueve',T0=0.35,vuelan=tb==='barre'&&t>T0+0.25;
+  // brazo de atrás con la pipa
+  L('M66 -160 Q92 -140 84 -118','#7A1F1B',13);L('M66 -160 Q92 -140 84 -118',INK,3);L('M84 -120 L122 -152','#5A3E2B',5);P('M116 -160 L128 -160 L130 -148 L116 -148 Z','#7A4A2C',2.4);O(84,-118,6,SK,2.4);
+  // cuerpo de lado: capa de piel y túnica
+  P('M40 -108 Q30 -150 46 -176 L84 -176 Q100 -150 96 -108 Z','#D9CBB0',3);
+  P('M44 -108 Q36 -150 52 -170 L78 -170 Q92 -150 88 -108 Z','#B3302A',3);L('M50 -150 L48 -112','#E9C46A',4);[-146,-132,-118].forEach(y=>O(49,y,2.4,GOLD,1.3));
+  P('M46 -170 Q64 -160 86 -172 Q84 -180 64 -179 Q46 -180 46 -170 Z','#EFE6D2',2.6);
+  // cabeza de perfil mirando a la izquierda
+  const gi=G.ojos===false?0:Math.sin(t*1.4)*1.6;
+  ctx.save();ctx.translate(64,-200);
+  O(0,0,24,SK,3);P('M-23 -2 Q-31 2 -24 8',SK,2.6);// nariz
+  P('M-22 8 Q-26 34 -6 42 Q12 36 10 14 Q0 18 -10 14 Q-16 12 -22 8 Z','#1E1A1E',2.6);
+  P('M-24 9 Q-14 5 -6 10 Q-14 13 -24 9 Z','#1E1A1E',0);
+  if(G.habla){const ab=2+Math.abs(Math.sin(t*7))*4;E(-14,16,5,ab,'#C0393F',2)}
+  E(-11,-4,5,6.2,'#FFF',2);O(-13+gi*0.5,-3,2.7,INK,0);L('M-19 -13 L-5 -11',INK,4);
+  E(-2,-24,29,16,'#F5F1E6',3);L('M-26 -30 Q-2 -17 24 -29 M-29 -20 Q-2 -9 26 -21','rgba(0,0,0,0.25)',2.5);
+  P('M4 -36 Q4 -70 20 -80 Q14 -58 10 -36 Z','#2E7D6B',2.4);O(-22,-28,5,'#D7263D',2);
+  ctx.restore();
+  // mueble de lado (debajo del tablero)
+  P('M-90 -105 L100 -105 L100 -8 L-90 -8 Z',WD,3.5);L('M-90 -100 L100 -100 M-90 -12 L100 -12',GOLD,3);
+  P('M-80 -96 L0 -96 L0 -34 L-80 -34 Z','#7A4C24',2.6);L('M-75 -91 L-5 -91 L-5 -39 L-75 -39 Z',GOLD,2);
+  P('M10 -96 L90 -96 L90 -34 L10 -34 Z','#7A4C24',2.6);L('M15 -91 L85 -91 L85 -39 L15 -39 Z',GOLD,2);
+  P('M-80 -30 L90 -30 L90 -15 L-80 -15 Z','#7A4C24',2.6);O(5,-22,2.6,GOLD,1.4);
+  [-80,90].forEach(x=>{P(`M${x-8} -8 L${x+8} -8 L${x+6} 0 L${x-6} 0 Z`,WO,2.4);O(x,2,4,'#3A3A42',2)});
+  // tablero de canto con sus casillas
+  P(`M${BX0-6} -105 L${BX1+6} -105 L${BX1+6} ${BY} L${BX0-6} ${BY} Z`,'#A06A36',2.6);
+  for(let i=0;i<8;i++)if(i%2===0){const x0=BX0+i*(BX1-BX0)/8;P(`M${x0} ${BY+1.5} L${x0+(BX1-BX0)/8} ${BY+1.5} L${x0+(BX1-BX0)/8} ${BY+4.5} L${x0} ${BY+4.5} Z`,'#3A2A22',0)}
+  // brazo de adelante hacia el tablero
+  let hand=[20,-130],carry=null;
+  if(tb==='mueve'){const ph=(t*0.5)%1,u=Math.min(1,Math.max(0,(ph-0.15)/0.7)),A=col(5),B=col(3),up=Math.sin(u*Math.PI)*18;hand=[A+(B-A)*u,BY-14-up];if(ph>0.15&&ph<0.85)carry=[hand[0],hand[1]+12];piezas=piezas.filter(p=>p[0]!==5);if(ph>=0.85)piezas.push([3,1]);else if(ph<=0.15)piezas.push([5,0])}
+  else if(tb==='come'){const A=col(2),d=Math.min(1,t/0.18),up=t<0.3?0:Math.min(1,(t-0.3)/0.4);hand=[20+(A-20)*d,-140+(BY-14+140)*d-up*40];piezas=piezas.filter(p=>p[0]!==2);if(t>=0.3)carry=[hand[0],hand[1]+12]}
+  else if(tb==='barre'){const u=Math.min(1,Math.max(0,(t-T0)/0.25));hand=[24-86*u,BY-12-Math.sin(u*Math.PI)*8];if(vuelan)piezas=[]}
+  else hand=[24,BY-10];
+  const sh=[56,-162],el=[sh[0]+(hand[0]-sh[0])*0.5+4,sh[1]+(hand[1]-sh[1])*0.5+16];
+  for(const [i,n] of piezas)pieza(col(i),BY,n);
+  if(carry)pieza(carry[0],carry[1],1);
+  if(vuelan){const tt=t-T0-0.25;[[-1.2,-2.2,0],[-1.6,-1.6,1],[-0.8,-2.6,0],[-2,-1.2,1],[-1.4,-2.9,1],[-2.3,-2,0],[-0.6,-1.8,1]].forEach(([vx,vy,n],i)=>{const x=-20+vx*60*tt*3,y=BY+vy*60*tt*3+0.5*900*tt*tt*0.9;if(y<40)pieza(x,y,n,1.15,tt*6*(i%2?1:-1))})}
+  L(`M${sh[0]} ${sh[1]} Q${el[0]} ${el[1]} ${hand[0]} ${hand[1]}`,'#8E2420',13);L(`M${sh[0]} ${sh[1]} Q${el[0]} ${el[1]} ${hand[0]} ${hand[1]}`,INK,3);
+  O(hand[0],hand[1],6.5,SK,2.6);
+  ctx.restore()}
 function dibTurco(ctx,cx,by,h,lf,G){G=G||{};const t=lf/30,s=h/250,WD='#8A5A2E',WO='#5E3A1A',GOLD='#E9C46A',SK='#F2C9A0';
+  if(G.lado){dibTurcoLado(ctx,cx,by,h,lf,G);return}
   ctx.save();ctx.translate(cx,by);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineCap='round';
   const P=(d,f,w=3)=>{const p=new Path2D(d);if(f){ctx.fillStyle=f;ctx.fill(p)}if(w){ctx.lineWidth=w;ctx.strokeStyle=INK;ctx.stroke(p)}};
   const L=(d,c,w)=>{ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke(new Path2D(d))};
