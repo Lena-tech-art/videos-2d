@@ -474,7 +474,7 @@ var PLANO = (() => {
     const top = torsoBot - 26 * u, cr = torsoBot + 17 * u, [L, R] = pies, w = 12.5 * u;
     const lado = (f, s) => {
       const alto = Math.max(0, 971 - f[1]), ky = (cr + f[1]) / 2 - alto * 0.1, kx = (f[0] + tcx + s * 22 * u) / 2 + s * alto * 0.16;
-      return {
+      return { k: [kx, ky], alto,
         fuera: curve([tcx + s * hw, torsoBot + 2 * u], [kx + s * 17 * u, ky - 12 * u], [f[0] + s * w, f[1] - 4 * u], 12),
         dentro: curve([f[0] - s * w * 0.9, f[1] - 4 * u], [tcx + s * 8 * u, ky], [tcx + s * 6.5 * u, cr + 11 * u], 12)
       };
@@ -492,7 +492,11 @@ var PLANO = (() => {
     ];
     p.poly(pts, o.pants, 3.6 * u);
     p.stroke([[tcx - hw * 0.98, top + 7.5 * u], [tcx + hw * 0.98, top + 7.5 * u]], 1.6 * u);
-    p.stroke([[tcx, top + 8 * u], [tcx, top + 22 * u]], 1.3 * u);
+    if (o.espalda) for (const [q, s] of [[a, -1], [b, 1]]) { const [kx, ky] = q.k, kx2 = kx - s * 3 * u, dobla = Math.min(1, q.alto / (40 * u));
+      if (dobla > 0.2) p.ell(kx2, ky + 3 * u, 9 * u, (4 + 5 * dobla) * u, mul(o.pants, 0.72), 0);
+      p.stroke(curve([kx2 - 8 * u, ky], [kx2, ky + (3 + 5 * dobla) * u], [kx2 + 8 * u, ky], 8), 1.5 * u, "rgba(30,30,36,0.55)"); }
+    if (o.espalda) { for (const s of [-1, 1]) p.poly([[tcx + s * 0.18 * hw, top + 13 * u], [tcx + s * 0.78 * hw, top + 13 * u], [tcx + s * 0.74 * hw, top + 30 * u], [tcx + s * 0.22 * hw, top + 30 * u]], null, 1.4 * u); p.stroke([[tcx, top + 8 * u], [tcx, cr + 6 * u]], 1.3 * u); }
+    else p.stroke([[tcx, top + 8 * u], [tcx, top + 22 * u]], 1.3 * u);
   };
   var capaAtras = (p, o, tcx, chin, torsoBot, sole, W, HH, u, light) => {
     const short = o.style === "roman", cy0 = chin + 0.04 * HH, cyb = short ? torsoBot + 0.5 * HH : sole - 0.1 * HH, cw = short ? 0.5 * W : 0.72 * W;
@@ -1162,7 +1166,7 @@ var PLANO = (() => {
         pie([fx - side * 3 * u, fy], [fx + side * 12 * u, fy + u]);
       }
     } else {
-      const L = mode === "march" ? lift * 1.25 : mode === "stroll" ? lift * 0.55 : 0;
+      const L = mode === "march" ? lift * 1.25 : mode === "stroll" ? lift * (o.espalda ? 2.1 : 0.55) : 0;
       for (const [side, ph] of [[-1, 0], [1, 0.5]]) {
         const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
         const hx = 300 + side * 15 * u, fx = 300 + side * (o.sello ? 24 : 22) * u, fy = sole - 4 * u - up;
@@ -1171,7 +1175,7 @@ var PLANO = (() => {
         else p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
         if (palo || (palo1 && side < 0)) {
           p.band([[fx - side * 4 * u, fy - 0.42 * HH], [fx, fy + 2 * u]], "#a0703f", 6 * u, 2.4 * u, "round");
-        } else pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);
+        } else if (o.espalda) pie([fx - side * 5 * u, fy], [fx + side * 5 * u, fy]); else pie([fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]);
       }
     }
     const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1 * Math.sin(two * phase) : 0;
@@ -1203,6 +1207,10 @@ var PLANO = (() => {
     if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.08 * T.a + 2 * u), sh(side)[1] + 0.42 * HH], [tcx + side * (o.dress ? 22 : 29) * u, (o.dress ? torsoBot + 0.1 * HH : torsoBot + kDrop - 0.03 * HH)]], front: true });
     else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
     else {
+      const hangE = (side, fwd) => { const S = sh(side), ex = tcx + side * (1.12 * T.a + 4 * u), f = Math.max(0, fwd), bk = Math.max(0, -fwd);
+        return [S, [ex + side * 3 * u * bk, S[1] + 0.46 * HH - f * 0.05 * HH], [ex - side * 7 * u * f + side * 5 * u * bk, chin + 1.04 * HH - f * 0.24 * HH + bk * 0.04 * HH]]; };
+      if (o.espalda && !rifle && wave === void 0 && !prop) { arms.push({ pts: hangE(-1, -sw), front: false }); arms.push({ pts: hangE(1, sw), front: false }); }
+      else {
       arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
       if (rifle) {
         const G = lerp2(R0, R1, 0.1);
@@ -1219,6 +1227,7 @@ var PLANO = (() => {
         const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
         arms.push({ pts: [S, E, Hd], front: true });
       } else arms.push({ pts: hang(1, sw), front: false });
+      }
     }
     const P2D = opts.pose2d ? opts.pose2d({ sh, hang, tcx, ta: T.a, chin, HH, u, torsoBot, sole, skin }) : null;
     if (P2D && P2D.arms) {
@@ -1238,12 +1247,12 @@ var PLANO = (() => {
         }
       } else if (o.sello) brazoSello(p, o, c, armW, o.manga ?? armCol, skin, u);
       else p.stroke(c, armW, armCol);
-      if (o.cuff) {
+      if (o.cuff && !(o.espalda && conPantalon)) {
         const q0 = lerp2(a.pts[1], a.pts[2], 0.7), q1 = lerp2(a.pts[1], a.pts[2], 0.9);
         p.stroke([q0, q1], o.sello ? 15.5 * u : 9.5 * u, INK);
         p.stroke([q0, q1], o.sello ? 12.5 * u : 7 * u, o.cuff);
       }
-      mano(a.pts[2][0], a.pts[2][1]);
+      if (!(o.espalda && conPantalon)) mano(a.pts[2][0], a.pts[2][1]);
     };
     if (rifle && o.spear) {
       const T0 = lerp2(R0, R1, 0.86);
@@ -1290,7 +1299,7 @@ var PLANO = (() => {
           const xc = tcx + 0.025 * T.a, yc = chin - 0.05 * HH + (torsoBot - 0.1 * HH - (chin - 0.05 * HH)) * (0.75 / 1.55);
           p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
         }
-        if (o.style) torsoStyle(p, o, tcx, chin, torsoBot, T.a, W, HH, u, facing);
+        if (o.style && !o.espalda) torsoStyle(p, o, tcx, chin, torsoBot, T.a, W, HH, u, facing);
         if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
         if (o.camisa) {
           const cam = [[tcx - 17 * u, chin - 8 * u], [tcx + 17 * u, chin - 8 * u], [tcx + 10 * u, torsoBot + 4 * u], [tcx - 10 * u, torsoBot + 4 * u]];
@@ -1317,20 +1326,25 @@ var PLANO = (() => {
           if (palo1 && !i) return;
           const s = i ? 1 : -1;
           if (o.caña) o.caña(p, q, s, u, HH);
-          pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]);
+          if (o.espalda) pie([q[0] - s * 5 * u, q[1]], [q[0] + s * 5 * u, q[1]]); else pie([q[0] - s * 3 * u, q[1]], [q[0] + s * 13 * u, q[1] + 0.5 * u]);
         });
         p.rot = r;
         if (o.real) tunicaReal(p, o, tcx, torsoBot, T.a * 0.96, u, light);
         if (o.sash) p.band([[tcx - T.a, torsoBot - 24 * u], [tcx + T.a, torsoBot - 24 * u]], o.sash, 0.11 * HH, 1.8 * u);
       }
-      if (o.style) torsoOver(p, o, tcx, chin, torsoBot, T.a, W, HH, u, light, ow);
+      if (o.style && !o.espalda) torsoOver(p, o, tcx, chin, torsoBot, T.a, W, HH, u, light, ow);
     }
     const G2 = (hx, side) => ({ tcx, ta: T.a, chin, torsoBot, sole, W, HH, u, hx, hc, side, skin, light, ow, fx: 7 * facing });
-    if (o.torso) o.torso(p, G2(tcx, false));
-    if (o.sello && panueloVa(o)) panuelo(p, tcx + 2 * u * facing, chin, u);
+    if (o.torso && !o.espalda) o.torso(p, G2(tcx, false));
+    if (o.espalda) { p.stroke([[tcx, chin + 0.06 * HH], [tcx, torsoBot - 0.06 * HH]], 1.4 * u, "rgba(30,30,36,0.35)"); p.stroke([[tcx - 0.7 * T.a, chin + 0.2 * HH], [tcx, chin + 0.26 * HH], [tcx + 0.7 * T.a, chin + 0.2 * HH]], 1.4 * u, "rgba(30,30,36,0.35)"); }
+    if (o.sello && panueloVa(o) && !o.espalda) panuelo(p, tcx + 2 * u * facing, chin, u);
     if (conPantalon) {
       for (const a of arms) if (!a.front) {
         const [, e, h] = a.pts, q0 = lerp2(e, h, 0.7), q1 = lerp2(e, h, 0.9);
+        if (o.espalda) { const sd = h[0] < tcx ? -1 : 1, hx = h[0] - sd * 1.5 * u, hy = h[1] + 3 * u;
+          p.ell(hx, hy, 5.2 * u, 8.6 * u, mul(skin, 0.9), 3.2 * u);
+          p.stroke(curve([hx - 4 * u, hy + 2 * u], [hx, hy + 3.5 * u], [hx + 4 * u, hy + 2 * u], 6), 1.1 * u, "rgba(30,30,36,0.4)");
+          continue; }
         if (o.cuff) {
           p.stroke([q0, q1], 15.5 * u, INK);
           p.stroke([q0, q1], 12.5 * u, o.cuff);
@@ -1433,8 +1447,9 @@ var PLANO = (() => {
     hatBehind(p, o, H, 300, hc, light, thick, ow, false);
     const hp = blobPts(300, hc, H);
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+    if (o.espalda) { const hcol = o.hair || "#3b2a1e"; p.shadedFill(hp, hcol, mul(hcol, SH_SKIN), light, H.a); }
     p.inkRing(hp, ow, thick);
-    if (o.sello) {
+    if (o.sello && !o.espalda) {
       const g = p.g, [bx, by] = p.P(300 - 27 * u, hc - 13 * u), r = 17 * u, gr = g.createRadialGradient(bx, by, 0, bx, by, r);
       gr.addColorStop(0, "rgba(255,255,255,0.85)");
       gr.addColorStop(0.35, "rgba(255,255,255,0.5)");
@@ -1444,7 +1459,7 @@ var PLANO = (() => {
     }
     sombrero(p, o, hp, H, 300, hc, light, seed, facing, false, u);
     const brim = !!o.hat && !["hair", "bonnet", "cap", "crown", "tiara", "conical", "straw"].includes(o.hat);
-    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { beard: o.beard, beardStyle: o.beardStyle, brows: o.brows, sello: o.sello, cejaCol: cejaDe(o), fem: o.fem });
+    if (!o.espalda) faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", { beard: o.beard, beardStyle: o.beardStyle, brows: o.brows, sello: o.sello, cejaCol: cejaDe(o), fem: o.fem });
     if (o.cabeza) o.cabeza(p, G2(300, false));
     if (P2D) {
       p.rot = A ? [rad(A), 300, hipY] : null;
@@ -1857,6 +1872,16 @@ var PLANO = (() => {
         forma(p, G, [[bx - 9, by], [bx + Math.sin(a) * 70 - 10, by - Math.cos(a) * 70], [bx + Math.sin(a) * 74 + 5, by - Math.cos(a) * 70], [bx + 9, by]], col, 2.4); });
       forma(p, G, [[dx - 52, -40], ...arco(dx - 52, dx + 52, -44, 12, 10), [dx + 52, -40], [dx + 50, -28], [dx - 50, -28]], "#f6cf3a", 3);
       disco(p, G, dx, -35, 8, 6, "#2f8f5b", 2); } }); },
+  kogui: (c) => { const col = c || "#f4f2ea", piel = "#b8794b";
+    return base({ jacket: col, manga: col, pants: col, boots: "#7a4f32", skin: piel, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "long",
+    torso: (p, G) => { const { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.75 : 1;
+      falda(p, G, col, 0.42, 1.12);
+      p.stroke([[tcx - ta * 0.85 * w, chin + 4 * u], [tcx + ta * 0.75 * w, tb + 0.12 * HH]], 6 * u, "#7a4f32");
+      const bx = tcx + ta * 0.55 * w, by = tb + 0.06 * HH, bw = ta * 0.62 * w, bh = 0.42 * HH;
+      p.poly([[bx, by], [bx + bw, by], [bx + bw * 0.95, by + bh], [bx + bw * 0.05, by + bh]], "#c9a272", 2 * u);
+      for (const f of [0.3, 0.55, 0.8]) p.stroke([[bx + bw * 0.03, by + bh * f], [bx + bw * 0.97, by + bh * f]], 3 * u, f === 0.55 ? "#7a4f32" : "#2b2830"); },
+    cabeza: (p, G) => { const dx = G.side ? 8 : 0;
+      forma(p, G, [[dx - 50, -36], [dx - 24, -82], [dx - 6, -104], [dx + 6, -104], [dx + 24, -82], [dx + 50, -36], [dx, -30]], "#f7f5ee", 3); } }); },
   indigenaMujer: (c) => { const col = c || "#d9573f", piel = "#b8794b";
     return base({ jacket: col, dress: col, style: "robe", trim: "#f0c94f", sleeve: 1.5, manga: col, pants: col, boots: "#7a4f32", skin: piel, sinPanuelo: true, hat: "hair", hair: "#1f1b24", hairStyle: "long",
     torso: (p, G) => { const { chin, tcx, ta, u } = G, w = G.side ? 0.7 : 1;
@@ -2622,6 +2647,7 @@ var PLANO = (() => {
     by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
     const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || c.cara === "dormido" || lf % 90 < 4, o = traje(c);
+    if (c.espalda) { o.espalda = true; o.limpio = true; }
     if (pose === "sentado") { o.asiento = 1.05; const as = c.asiento || "trono", sa = { trono: [0.49, 0.105, 0.185], banco: [0.206, 0.04, 0], cama: [0.3, 0.02, 0.1] }[as]; o.asientoY = sa ? 975 + (-26 - sa[0] * alto) / k : undefined; o.kneeDrop = sa ? sa[1] * alto / k : undefined; o.pieY = sa && sa[2] ? 975 - sa[2] * alto / k : undefined; }
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
     if (!CARD) CARD = document.createElement("canvas");
@@ -2650,7 +2676,7 @@ var PLANO = (() => {
       bodySide(pen, o, { mode: "march", phase: t * 1.7 % 1, expr, blink, light, stride: 1.15 });
       g.restore();
     } else if (pose === "juega" && !o.palo && !o.dress) bodySide(pen, o, { mode: "sitSide", pose: 0.95 + 0.3 * Math.max(0, Math.sin(t * 1.3)), expr, blink, light });
-    else if (pose === "camina" && !o.palo && !o.dress) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
+    else if (pose === "camina" && !o.palo && !o.dress && !c.espalda) bodySide(pen, o, { mode: "march", phase: t * 0.9 % 1, expr, blink, light, stride: 0.7 });
     else {
       const andando = pose === "carga" || pose === "escopeta" || pose === "camina" || pose === "corre";
       bodyFront(pen, o, {
@@ -2666,7 +2692,7 @@ var PLANO = (() => {
       });
     }
     SOMBRA(g);
-    const salto = pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : pose === "corre" ? -Math.abs(Math.sin(t * Math.PI * 3.4)) * 10 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : c.cara === "mareado" ? Math.sin(t * 2.6) * 7 : 0, s = alto / 300;
+    const salto = c.espalda && pose === "camina" ? -Math.abs(Math.sin(t * Math.PI * 1.8)) * 14 : pose === "celebra" ? -Math.abs(Math.sin(t * 6)) * 20 : pose === "corre" ? -Math.abs(Math.sin(t * Math.PI * 3.4)) * 10 : 0, resp = Math.sin(t * 3) * 4, tiembla = c.cara === "asustado" ? Math.sin(t * 45) * 1.5 : c.cara === "mareado" ? Math.sin(t * 2.6) * 7 : 0, s = alto / 300;
     if (sombraPiso !== null) {
       const x = cx + sombraPiso * s, gr = ctx.createRadialGradient(x, by - 2 * s, 0, x, by - 2 * s, 85 * s);
       gr.addColorStop(0, "rgba(0,0,0,0.38)");

@@ -219,9 +219,22 @@ def fx_llamarada():
     L = int(1.0 * SR); tt = np.arange(L) / SR
     return lp(ruido(L), 0.05) * np.sin(np.pi * tt / tt[-1]) ** 0.5 * np.exp(-tt * 1.5) * 3 + fuego(L)[:L] * 0.4
 
+
+def fx_disparo():  # escopeta a lo lejos en la selva: estallido seco y eco
+    L = int(1.6 * SR); env, tt = _env(L, 0.0005, 30)
+    crack = hp(ruido(L), 0.15) * np.exp(-tt * 45) * 1.6
+    boom = lp(ruido(L), 0.04) * np.exp(-tt * 9) * 2.4
+    eco = np.zeros(L); d = int(0.32 * SR); eco[d:] = (crack + boom)[:L - d] * 0.35
+    return crack + boom + eco
+
+def fx_aleteo():  # pájaro grande que pasa aleteando
+    L = int(1.1 * SR); tt = np.arange(L) / SR
+    alas = (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 9 * tt))) * np.exp(-((tt - 0.5) / 0.32) ** 2)
+    return lp(ruido(L), 0.12) * alas * 2.2
+
 EFX = {'whoosh': fx_whoosh, 'golpe': fx_golpe, 'pieza': fx_pieza, 'piezas': fx_piezas, 'puerta': fx_puerta,
        'cuerda': fx_cuerda, 'engranajes': fx_engranajes, 'pop': fx_pop, 'ding': fx_ding, 'aplausos': fx_aplausos,
-       'llamarada': fx_llamarada}
+       'llamarada': fx_llamarada, 'disparo': fx_disparo, 'aleteo': fx_aleteo}
 
 def fx_sorpresa():
     L = int(0.4 * SR); tt = np.arange(L) / SR
