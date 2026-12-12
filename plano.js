@@ -1741,6 +1741,20 @@ var PLANO = (() => {
           forma(p, G, [[dx - 38, -46], [dx + 38, -46], [dx + 38, -34], [dx - 38, -34]], ORO, 2.4);
           forma(p, G, [[dx - 6, -46], [dx + 6, -46], [dx + 5, -118], [dx - 5, -118]], ORO, 2.2);
           forma(p, G, [[dx - 14, -84], [dx + 14, -84], [dx + 14, -76], [dx - 14, -76]], ORO, 2); } }); },
+    sotana: (c) => { const col = c || "#1f1d24";
+      return base({ jacket: col, dress: col, style: "robe", trim: mul(col, [1.6, 1.6, 1.6]), sleeve: 1.45, pants: col, boots: "#1e1e24", sinPanuelo: true,
+        torso: (p, G) => { const x = X(G), { chin, torsoBot: tb, HH, u } = G, w = G.side ? 0.6 : 1;
+          p.band([[x - 15 * w * u, chin + 1 * u], [x + 15 * w * u, chin + 1 * u]], "#1f1d24", 9 * u, 2 * u, "round");
+          p.poly([[x - 6 * u, chin - 3 * u], [x + 6 * u, chin - 3 * u], [x + 6 * u, chin + 6 * u], [x - 6 * u, chin + 6 * u]], "#ffffff", 1.8 * u);
+          for (let i = 0; i < 9; i++) p.ell(x, chin + (16 + i * 12) * u, 2.4 * u, 2.4 * u, "#4a4652", 1 * u);
+          p.band([[G.tcx - G.ta * 0.95 * w, tb - 24 * u], [G.tcx + G.ta * 0.95 * w, tb - 24 * u]], "#3a3644", 8 * u, 2 * u); } }); },
+    mangasCamisa: (c) => { const col = c || "#f6f3ea";
+      return base({ jacket: col, pants: "#2f3340", boots: "#1e1e24", sinPanuelo: true,
+        torso: (p, G) => { const x = X(G), { chin, torsoBot: tb, u } = G, k = G.side ? 0.55 : 1;
+          for (const s of [-1, 1]) p.poly([[x, chin + 12 * u], [x + s * 22 * k * u, chin - 4 * u], [x + s * 16 * k * u, chin + 16 * u]], mul(col, [0.9, 0.9, 0.9]), 2.2 * u);
+          p.poly([[x - 5 * u, chin + 2 * u], [x + 5 * u, chin + 2 * u], [x, chin + 16 * u]], "#e2b48e", 1.4 * u);
+          for (const y of [26, 44, 62]) p.ell(x, chin + y * u, 2.4 * u, 2.4 * u, "#c9c2b4", 1.2 * u);
+          p.band([[G.tcx - G.ta * 0.97 * (G.side ? 0.7 : 1), tb - 22 * u], [G.tcx + G.ta * 0.97 * (G.side ? 0.7 : 1), tb - 22 * u]], "#2b2b33", 9 * u, 2 * u); } }); },
     diacono: (c) => { const col = c || "#f4f1ea", est = "#c8322e";
       return base({ jacket: col, dress: col, style: "robe", trim: mul(col, [0.85, 0.85, 0.85]), sleeve: 1.5, pants: col, boots: "#5a3b2a", sinPanuelo: true,
         torso: (p, G) => { const { chin, torsoBot: tb, tcx, ta, HH, u } = G, w = G.side ? 0.6 : 1;
