@@ -1103,7 +1103,7 @@ var PLANO = (() => {
     const torsoBot = mode === "sit" ? (o.asientoY ?? sole - (o.asiento ?? 0.2) * HH) : sole - Bd.legs * HH + bob;
     const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
     const thick = thickAngle(light), ow = 5 * u;
-    const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+    const legCol = mix(o.pants, INK, 0.55), armCol = o.armCol || mix(o.jacket, INK, 0.5), footCol = o.boots;
     const legW = (o.sello ? 12 : 5.8) * u, footW = (o.sello ? 13 : 7.5) * u, armW = (o.sello ? 11 : 5.2) * u;
     const mano = (x, y) => {
       if (o.sello) p.ell(x, y, 7.6 * u, 7.6 * u, skin, 3.6 * u);
@@ -1540,7 +1540,7 @@ var PLANO = (() => {
       seed: seed + 7
     };
     const tcx = 300 + 2 * u, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
-    const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);
+    const armCol = o.armCol || mix(o.jacket, INK, 0.5), farArm = o.armCol ? mix(o.armCol, INK, 0.2) : mix(o.jacket, INK, 0.68);
     const S = [tcx + 0.05 * T.a, chin + 0.14 * HH], aLen = 0.95 * HH;
     const swingArm = (ang) => {
       const e = [S[0] + Math.sin(ang) * aLen * 0.5, S[1] + Math.cos(ang) * aLen * 0.5], a2 = ang + rad(16) * Math.sign(ang || 1);
@@ -1867,6 +1867,23 @@ var PLANO = (() => {
         p.poly([[x - 4.5 * u, chin + 2 * u], [x + 4.5 * u, chin + 2 * u], [x + 7 * u, chin + 35 * u], [x, chin + 45 * u], [x - 7 * u, chin + 35 * u]], ROJO, 2.2 * u);
         for (const s of [-1, 1]) p.poly([[x + s * 17 * u, chin - 4 * u], [x + s * 29 * u, chin + 6 * u], [x + s * 20 * u, chin + 20 * u], [x + s * 23 * u, chin + 25 * u], [x + s * 3 * u, chin + 52 * u]], mul(c || "#5a6170", [0.85, 0.85, 0.88]), 2.4 * u);
         botones(p, G, [62], INK);
+      }
+    }),
+    bata: (c) => base({
+      jacket: c || "#f7f7f2",
+      armCol: "#e4e7ea",
+      manga: "#eceef0",
+      pants: "#2b2b33",
+      boots: "#2b2830",
+      sinPanuelo: true,
+      torso: (p, G) => {
+        { const { torsoBot: tb, HH, u, tcx, ta, chin } = G, xx = X(G), ww = G.side ? 0.75 : 1, col = c || "#f7f7f2", Q = [[tcx - ta * 0.98 * ww, chin + 16 * u], [tcx + ta * 0.98 * ww, chin + 16 * u], [tcx + ta * 1.12 * ww, tb + 0.85 * HH], [tcx - ta * 1.12 * ww, tb + 0.85 * HH]]; p.gradFill(Q, col, mul(col, TELA), G.light); p.stroke([Q[0], Q[3], Q[2], Q[1]], 3.6 * u, INK); p.stroke([[xx, tb - 60 * u], [xx, tb + 0.85 * HH]], 2 * u, "#b9bec4"); for (const k of [0.15, 0.4]) p.ell(xx, tb + k * HH, 2.8 * u, 2.8 * u, INK, 1.4 * u); p.poly([[xx - 34 * u, tb + 0.1 * HH], [xx - 18 * u, tb + 0.1 * HH], [xx - 18 * u, tb + 0.24 * HH], [xx - 34 * u, tb + 0.24 * HH]], "#eef0f1", 2 * u); }
+        const x = X(G), { chin, u } = G;
+        pechera(p, G, "#ffffff", 17, 50, 2);
+        p.poly([[x - 4.5 * u, chin + 2 * u], [x + 4.5 * u, chin + 2 * u], [x + 7 * u, chin + 35 * u], [x, chin + 45 * u], [x - 7 * u, chin + 35 * u]], "#2b2b33", 2.2 * u);
+        for (const s of [-1, 1]) p.poly([[x + s * 17 * u, chin - 4 * u], [x + s * 29 * u, chin + 6 * u], [x + s * 20 * u, chin + 20 * u], [x + s * 23 * u, chin + 25 * u], [x + s * 3 * u, chin + 52 * u]], "#dfe3e6", 2.4 * u);
+        p.poly([[x + 16 * u, chin + 30 * u], [x + 30 * u, chin + 30 * u], [x + 30 * u, chin + 42 * u], [x + 16 * u, chin + 42 * u]], "#eef0f1", 2 * u);
+        botones(p, G, [62, 78], INK);
       }
     }),
     soldado: (c) => base({
@@ -2268,7 +2285,7 @@ var PLANO = (() => {
     }
     let elegido = c.pelo && c.pelo !== "ninguno" ? c.pelo : null;
     if (!elegido && fem && (c.accesorio === "sombrerito" || c.accesorio === "cofia")) elegido = "melena";
-    if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje") && c.accesorio !== "gorra" && c.accesorio !== "casco") elegido = "corto";
+    if (!elegido && !fem && (c.ropa === "moderno" || c.ropa === "traje" || c.ropa === "bata") && c.accesorio !== "gorra" && c.accesorio !== "casco") elegido = "corto";
     const pelo = elegido, cp = c.colorPelo || "#5a3e2b", ca = c.colorAcc || (c.accesorio === "flor" ? "#ff7eb6" : ROJO), acc = c.accesorio;
     const prev = { atras: o.atras, cabeza: o.cabeza };
     if (pelo) {
@@ -2553,7 +2570,7 @@ var PLANO = (() => {
     by += 26;
     const t = lf / 30, pose = c.pose, k = alto / 300 * 0.34, dir = c.mirar === -1 ? -1 : 1;
     const expr = CARA[c.cara] || "feliz", blink = !!c.dormido || c.cara === "dormido" || lf % 90 < 4, o = traje(c);
-    if (pose === "sentado") { o.asiento = 1.05; const as = c.asiento || "trono", sa = { trono: [0.49, 0.105, 0.185], banco: [0.206, 0.04, 0] }[as]; o.asientoY = sa ? 975 + (-26 - sa[0] * alto) / k : undefined; o.kneeDrop = sa ? sa[1] * alto / k : undefined; o.pieY = sa && sa[2] ? 975 - sa[2] * alto / k : undefined; }
+    if (pose === "sentado") { o.asiento = 1.05; const as = c.asiento || "trono", sa = { trono: [0.49, 0.105, 0.185], banco: [0.206, 0.04, 0], cama: [0.3, 0.02, 0.1] }[as]; o.asientoY = sa ? 975 + (-26 - sa[0] * alto) / k : undefined; o.kneeDrop = sa ? sa[1] * alto / k : undefined; o.pieY = sa && sa[2] ? 975 - sa[2] * alto / k : undefined; }
     const w = Math.ceil(CW * k), h = Math.ceil(CH * k);
     if (!CARD) CARD = document.createElement("canvas");
     if (CARD.width !== w || CARD.height !== h) {
