@@ -303,6 +303,41 @@ def fx_magia():  # hechizo: notas que suben con brillo
 
 EFX.update({'vidrio': fx_vidrio, 'magia': fx_magia})
 
+
+def trafico(n):  # ciudad: rumor de motores y un pito de vez en cuando
+    tt = np.arange(n) / SR
+    out = lp(ruido(n), 0.004) * 4 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.1 * tt))
+    for i in range(int(n / SR / 3.5) + 1):
+        a = int((1.2 + i * 3.5 + rng.uniform(-0.8, 0.8)) * SR); L = int(rng.uniform(0.18, 0.35) * SR)
+        if a + L >= n: break
+        t2 = np.arange(L) / SR; f = rng.choice([380, 440, 520])
+        out[a:a + L] += (np.sign(np.sin(2 * np.pi * f * t2)) * 0.5 + np.sin(2 * np.pi * f * 1.26 * t2)) * np.sin(np.pi * t2 / t2[-1]) ** 0.3 * 0.05
+    return out
+
+def fx_frenazo():  # llantas que chillan al frenar
+    L = int(0.9 * SR); tt = np.arange(L) / SR
+    f = 1500 + 300 * np.sin(2 * np.pi * 9 * tt) - 400 * tt
+    chillido = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - np.exp(-tt * 40)) * np.exp(-tt * 2.2)
+    return (chillido * 0.8 + hp(lp(ruido(L), 0.4), 0.1) * np.exp(-tt * 3) * 0.5) * 1.2
+
+def fx_motor():  # carro que llega acelerando
+    L = int(0.7 * SR); tt = np.arange(L) / SR
+    f = 70 + 60 * tt / tt[-1]
+    m = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.4 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.3
+    return lp(m, 0.08) * np.sin(np.pi * tt / tt[-1]) ** 0.5 * 2
+
+def fx_risas():  # risitas de vecinos
+    out = np.zeros(int(1.8 * SR))
+    for v in range(3):
+        f0 = rng.uniform(220, 380); a0 = int(rng.uniform(0, 0.4) * SR)
+        for k in range(5):
+            a = a0 + int(k * 0.18 * SR); L = int(0.12 * SR); env, tt = _env(L, 0.01, 18)
+            if a + L >= len(out): break
+            out[a:a + L] += lp(np.sin(2 * np.pi * f0 * (1 - 0.05 * k) * tt) + 0.3 * ruido(L), 0.2) * env * 0.4
+    return out
+
+EFX.update({'frenazo': fx_frenazo, 'motor': fx_motor, 'risas': fx_risas})
+
 def efectos(entrada, salida):
     lista = json.load(open(entrada))  # [[segundo, nombre, volumen], ...]
     total = max([t for t, *_ in lista] + [1]) + 3
@@ -329,6 +364,7 @@ TIPOS = {
     'aplausos': lambda n: aplausos(n) + gente(n) * 0.3,
     'velas': velas, 'tictac': tictac, 'caballos': caballos,
     'incendio': lambda n: fuego(n) * 1.3,
+    'ciudad': lambda n: trafico(n) + gente(n) * 0.4,
 }
 
 def main(entrada, salida):
