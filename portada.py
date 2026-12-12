@@ -12,7 +12,7 @@ datos.json:
   "imagen": "img.png",          # cuadro del video SIN textos (recortar con ffmpeg)
   "pie": "el pollo Mike · Colorado, EE. UU.",   # periodico: línea de abajo; polaroid: texto escrito en la foto
   "titular": "SUBASTA", "etiqueta": "PRECIO",   # solo subasta (cartel): cabecera y rótulo con el dato tapado
-  "sello": "REAL O LEYENDA",    # solo expediente: texto del sello (por defecto HISTORIA REAL)
+  "sello": "REAL O LEYENDA",    # expediente (por defecto HISTORIA REAL) y periodico (por defecto REAL); en leyendas, p. ej. LEYENDA
   "acento": "#D62828",          # opcional
   "fondo": "#F2E6CC"            # opcional
 }
@@ -54,7 +54,7 @@ if est == "periodico":
 <div class="ab" style="left:60px;right:60px;top:90px;border-top:8px solid #1E1E24;border-bottom:3px solid #1E1E24;padding:18px 0;text-align:center;font:52px SE;color:#1E1E24">LAS HISTORIAS DE LENA · {anio}</div>
 {lineas('PF', 270, 1.05, '#1E1E24', ac)}
 <img class="ab" src="{img}" style="left:90px;top:1000px;width:900px;height:760px;object-fit:cover;border:14px solid #1E1E24;transform:rotate(-2deg)">
-<div class="ab" style="right:70px;top:860px;font:120px PF;color:{ac};border:12px solid {ac};padding:0 30px;transform:rotate(10deg);opacity:.92;border-radius:14px">REAL</div>
+<div class="ab" style="right:70px;top:860px;font:120px PF;color:{ac};border:12px solid {ac};padding:0 30px;transform:rotate(10deg);opacity:.92;border-radius:14px">{d.get("sello","REAL")}</div>
 <div class="ab" style="left:0;right:0;bottom:60px;text-align:center;font:44px SE;color:#1E1E24">{pie}</div></body></html>"""
 elif est == "expediente":
     ac = d.get("acento", "#C1121F"); bg = d.get("fondo", "#E9C77B")

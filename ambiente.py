@@ -286,6 +286,23 @@ EFX.update({'sorpresa': fx_sorpresa, 'duda': fx_duda, 'enojo': fx_enojo, 'brillo
             'swish': fx_swish, 'redoble': fx_redoble, 'tun': fx_tun, 'tictacRapido': fx_tictacRapido,
             'salpica': fx_salpica, 'asiento': fx_asiento})
 
+def fx_vidrio():  # botella de vidrio que se rompe
+    L = int(0.7 * SR); out = np.zeros(L); tt0 = np.arange(L) / SR
+    out += hp(ruido(L), 0.6) * np.exp(-tt0 * 14) * 1.2
+    for i in range(14):
+        a = int(rng.uniform(0, 0.35) * SR); M = int(0.06 * SR); tt = np.arange(M) / SR
+        f = rng.uniform(2500, 6000); out[a:a + M] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 70) * rng.uniform(0.3, 0.8)
+    return out
+
+def fx_magia():  # hechizo: notas que suben con brillo
+    out = np.zeros(int(1.1 * SR))
+    for k, f0 in enumerate([880, 1109, 1319, 1760, 2217]):
+        a = int(k * 0.08 * SR); L = int(0.6 * SR); env, tt = _env(L, 0.003, 6)
+        out[a:a + L] += (np.sin(2 * np.pi * f0 * tt) + 0.3 * np.sin(2 * np.pi * f0 * 2 * tt)) * env * 0.45
+    return out
+
+EFX.update({'vidrio': fx_vidrio, 'magia': fx_magia})
+
 def efectos(entrada, salida):
     lista = json.load(open(entrada))  # [[segundo, nombre, volumen], ...]
     total = max([t for t, *_ in lista] + [1]) + 3
