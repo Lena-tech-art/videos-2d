@@ -2942,8 +2942,44 @@ function fxEscena(ctx,s,lf,dur){if(P.efectos===false)return;const t=lf/FPS;ctx.s
   // hojas de papel que vuelan (escenas con libro)
   if((s.grafico||{}).icono==='libro'){for(let i=0;i<3;i++){const u=((t*0.22+i*0.33)%1),x=W*1.1-u*W*1.3,y=SAFE.top+260+i*230+Math.sin(t*2+i)*50,r=t*1.5+i;ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(1,0.6+0.4*Math.abs(Math.cos(t*3+i)));ctx.fillStyle='#FBF7EE';ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.fillRect(-40,-52,80,104);ctx.strokeRect(-40,-52,80,104);ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=3;for(let j=0;j<5;j++){ctx.beginPath();ctx.moveTo(-28,-34+j*16);ctx.lineTo(28,-34+j*16);ctx.stroke()}ctx.restore()}}
   ctx.restore()}
-// transiciones al entrar a una escena (s.transicion o, si no, una distinta cada vez): iris, cortina, destello, pagina
-function transicion(ctx,s,lf){if(P.efectos===false)return;const i=P.escenas.indexOf(s);if(i<=0)return;const tr=s.transicion||['iris','cortina','destello','pagina'][i%4],N=10;if(tr==='ninguna'||lf>=N)return;
+// transiciones nuevas (14 dic. 2026): rasgado, quemado, humo, barrido, tinta, onda. Mezclan el último cuadro de la escena anterior (A) con la nueva (B)
+const TR_NUEVAS=['rasgado','quemado','humo','barrido','tinta','onda'],TR_ORDEN=['iris','rasgado','cortina','quemado','destello','humo','pagina','barrido','tinta','onda'];
+const _trC=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};let _trA,_trB,_trS,_trR,_trM,_trBo;
+function _trRuido(){if(_trR)return _trR;const NW=270,NH=480,r=new Float32Array(NW*NH),rn=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},ez=u=>u*u*(3-2*u),g=(x,y)=>rn(x*57+y*131),lp=(a,b,t)=>a+(b-a)*t;
+  for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){let v=0,a=1,s=0;for(let o=0;o<4;o++){const f=8*(1<<o),fx=x/NW*f,fy=y/NH*f*1.78,ix=Math.floor(fx),iy=Math.floor(fy),tx=ez(fx-ix),ty=ez(fy-iy);
+    v+=a*lp(lp(g(ix+o*91,iy),g(ix+1+o*91,iy),tx),lp(g(ix+o*91,iy+1),g(ix+1+o*91,iy+1),tx),ty);s+=a;a*=0.5}r[y*NW+x]=v/s}
+  _trM=document.createElement('canvas');_trM.width=NW;_trM.height=NH;_trBo=document.createElement('canvas');_trBo.width=NW;_trBo.height=NH;return _trR=r}
+function transicionNueva(ctx,tr,i,u){const rn=k=>{const x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x)},ez=x=>x*x*(3-2*x),e=ez(u);
+  if(!_trA){_trA=_trC();_trB=_trC();_trS=_trC()}
+  const prev=P.escenas[i-1],dp=framesEsc(prev),ca=_trA.getContext('2d');ca.setTransform(1,0,0,1,0,0);ca.filter='none';ca.globalAlpha=1;ca.globalCompositeOperation='source-over';ca.clearRect(0,0,W,H);const safe=SAFE;dibEscena(ca,prev,dp-1,dp);SAFE=safe;
+  const cb=_trB.getContext('2d');cb.setTransform(1,0,0,1,0,0);cb.clearRect(0,0,W,H);cb.drawImage(ctx.canvas,0,0,W,H);const A=_trA,B=_trB;
+  ctx.save();ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  if(tr==='rasgado'){const pts=[];for(let y=-40,k=0;y<=H+40;y+=60,k++)pts.push([W/2+(rn(k)-0.5)*90,y]);
+    for(const l of [-1,1]){ctx.save();ctx.translate(l*e*W*0.75,e*e*140);ctx.rotate(l*e*0.12);ctx.beginPath();const bx=l<0?-200:W+200;ctx.moveTo(bx,-40);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(bx,H+40);ctx.closePath();
+      ctx.shadowColor='rgba(0,0,0,0.45)';ctx.shadowBlur=40;ctx.fillStyle='#F4EBD8';ctx.fill();ctx.shadowBlur=0;ctx.clip();ctx.drawImage(A,0,0);
+      ctx.strokeStyle='#F4EBD8';ctx.lineWidth=18;ctx.beginPath();pts.forEach((p,k)=>k?ctx.lineTo(p[0]+(rn(k+9)-0.5)*14,p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore()}}
+  else if(tr==='quemado'){const R=_trRuido(),NW=270,NH=480,mx=_trM.getContext('2d'),bx=_trBo.getContext('2d'),m=mx.createImageData(NW,NH),md=m.data,b=bx.createImageData(NW,NH),bd=b.data,th=u*1.3-0.12;
+    for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){const k=y*NW+x,j=k*4,q=R[k]*0.6+Math.hypot(x/NW-0.5,(y/NH-0.5)*1.2)*0.75-th;
+      if(q>=0.06)md[j+3]=255;else if(q>=0){if(q<0.025){bd[j]=255;bd[j+1]=150+q*3000;bd[j+2]=30}else{bd[j]=45;bd[j+1]=25;bd[j+2]=12}bd[j+3]=255}}
+    mx.putImageData(m,0,0);bx.putImageData(b,0,0);const s=_trS.getContext('2d');s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,W,H);s.drawImage(A,0,0);
+    s.globalCompositeOperation='destination-in';s.filter='blur(4px)';s.drawImage(_trM,0,0,W,H);s.filter='none';s.globalCompositeOperation='source-over';
+    ctx.filter='blur(3px)';ctx.drawImage(_trBo,0,0,W,H);ctx.filter='none';ctx.drawImage(_trS,0,0);
+    ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.6*Math.sin(Math.PI*u);ctx.filter='blur(24px)';ctx.drawImage(_trBo,0,0,W,H);ctx.filter='none'}
+  else if(tr==='humo'){ctx.drawImage(u<0.5?A:B,0,0);const k=Math.sin(Math.PI*u);
+    for(let n=0;n<46;n++){const r=(180+rn(n+90)*260)*(0.4+k),x=rn(n)*W+(rn(n+7)-0.5)*300*u,y=H*0.15+rn(n+50)*H*0.8-200*u,c=200+rn(n+3)*40|0,g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,`rgba(${c},${c},${c+8},${0.95*k})`);g.addColorStop(1,`rgba(${c},${c},${c},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}}
+  else if(tr==='barrido'){const off=-e*W,v=Math.sin(Math.PI*u),n=9;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    for(let k=0;k<n;k++){const d=(k/(n-1)-0.5)*v*260;ctx.globalAlpha=1.6/n;ctx.drawImage(A,off+d,0);ctx.drawImage(B,off+W+d,0)}ctx.globalAlpha=v*0.45;ctx.drawImage(A,off,0);ctx.drawImage(B,off+W,0)}
+  else if(tr==='tinta'){ctx.drawImage(A,0,0);const cs=[[W*0.3,H*0.35,0],[W*0.75,H*0.55,0.12],[W*0.4,H*0.8,0.22],[W*0.8,H*0.18,0.3]],rad=c=>Math.max(0,(u-c[2])/(1-c[2]))**1.3*1900,
+      forma=(cx,cy,r,s)=>{ctx.moveTo(cx+r,cy);for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,w=1+0.18*Math.sin(t*5+s)+0.1*Math.sin(t*11+s*2)+0.06*Math.sin(t*19+s*3);ctx.lineTo(cx+Math.cos(t)*r*w,cy+Math.sin(t)*r*w)}};
+    ctx.beginPath();cs.forEach((c,k)=>{const r=rad(c);if(r>0)forma(c[0],c[1],r*1.08+55,k*2)});ctx.fillStyle=INK;ctx.fill();
+    ctx.save();ctx.beginPath();cs.forEach((c,k)=>{const r=rad(c);if(r>0)forma(c[0],c[1],r,k*2)});ctx.clip();ctx.drawImage(B,0,0);ctx.restore();
+    for(let k=0;k<14;k++){const c=cs[k%4],r=rad(c);if(r<=0)continue;const a=rn(k)*6.28,d=r*1.15+40+rn(k+5)*120;ctx.fillStyle=INK;ctx.beginPath();ctx.arc(c[0]+Math.cos(a)*d,c[1]+Math.sin(a)*d,10+rn(k+8)*22,0,7);ctx.fill()}}
+  else if(tr==='onda'){const k=Math.sin(Math.PI*u),st=12;for(const img of [A,B]){ctx.globalAlpha=img===A?1:e;
+      for(let y=0;y<H;y+=st){const dx=Math.sin(y*0.012+u*14)*70*k+Math.sin(y*0.031-u*9)*25*k;ctx.drawImage(img,0,y,W,st,dx-110,y,W+220,st)}}}
+  ctx.restore()}
+// transiciones al entrar a una escena (s.transicion o, si no, una distinta cada vez, en el orden de TR_ORDEN)
+function transicion(ctx,s,lf){if(P.efectos===false)return;const i=P.escenas.indexOf(s);if(i<=0)return;const tr=s.transicion||TR_ORDEN[i%TR_ORDEN.length],N=10;if(tr==='ninguna')return;if(TR_NUEVAS.includes(tr)){if(lf<16)transicionNueva(ctx,tr,i,lf/16);return}if(lf>=N)return;
   const u=lf/N,e=u*u*(3-2*u);ctx.save();ctx.setTransform(1,0,0,1,0,0);
   if(tr==='iris'){ctx.fillStyle='#1E1E24';ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(W/2,H*0.52,Math.max(1,e*1250),0,7,true);ctx.fill('evenodd');ctx.strokeStyle='#FFD93D';ctx.lineWidth=10;ctx.beginPath();ctx.arc(W/2,H*0.52,Math.max(1,e*1250),0,7);ctx.stroke()}
   else if(tr==='cortina'){const x=e*(W+300)-150;ctx.fillStyle='#1E1E24';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(x-260,H);ctx.closePath();ctx.fill();ctx.strokeStyle='#FF8C42';ctx.lineWidth=22;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-260,H);ctx.stroke()}

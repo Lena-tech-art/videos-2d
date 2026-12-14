@@ -67,8 +67,8 @@ def lista_efectos(info, esc):
         t0 = e['inicio'] / 30; dur = e['frames'] / 30
         add = lambda t, n, v=1.0: L.append([round(t0 + t, 3), n, v]) if 0 <= t < dur else None
         if i > 0:
-            tr = x.get('transicion') or ['iris', 'cortina', 'destello', 'pagina'][i % 4]
-            add(0, {'iris': 'whoosh', 'cortina': 'swish', 'destello': 'brillo', 'pagina': 'papel'}.get(tr, 'whoosh'), 0.45)
+            tr = x.get('transicion') or ['iris', 'rasgado', 'cortina', 'quemado', 'destello', 'humo', 'pagina', 'barrido', 'tinta', 'onda'][i % 10]
+            add(0, {'iris': 'whoosh', 'cortina': 'swish', 'destello': 'brillo', 'pagina': 'papel', 'rasgado': 'papel', 'quemado': 'llamarada', 'humo': 'whoosh', 'barrido': 'swish', 'tinta': 'pop', 'onda': 'magia'}.get(tr, 'whoosh'), 0.45)
         import re as _re
         if _re.search(r'\b1[0-9]{3}\b', x.get('titulo', '')): add(0.15, 'ding', 0.4)
         for c in x.get('personajes', []) or []:
