@@ -94,6 +94,21 @@ rep('  mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X.sello && F.mouth =
     else dmouth(p, mx, y0, 10.5 * u, 11 * u, u, true);
   } else if (hb != null) { if (hb < 0.08) mouth(p, "smile", mx, my + (moustache && X.sello ? 6 : 0) * u, u, 0.9); else dmouth(p, mx, my + (moustache && X.sello ? 5 : 1) * u, (8 + 6 * hb) * u, (3.5 + 14 * hb) * u, u, hb > 0.4); }
   else mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X.sello && F.mouth === "O" ? 0.68 : X.sello && F.mouth === "laugh" ? 0.82 : 1);""")
+# boca de perfil que habla (14 dic. 2026)
+rep('  mouth(p, F.mouth, hx + 33 * u, hy + (X.sello && moustache ? 25 : 21) * u, u, 0.62);',"""  const hbS: any = (globalThis as any).BOCA_HABLA ?? null; // boca de perfil que habla (14 dic. 2026)
+  if (hbS != null) {
+    const mx = hx + 33 * u, y0 = hy + (X.sello && moustache ? 24 : 20) * u, k = 0.62, full = (rx: number, ry: number, dy = 0) => { p.ell(mx, y0 + dy * u, rx * k * u, ry * k * u, MOUTH, 0); p.ell(mx, y0 + dy * u, rx * k * u, ry * k * u, null, 3 * u); };
+    const v = typeof hbS === "string" ? hbS : hbS < 0.08 ? "X" : hbS < 0.3 ? "B" : hbS < 0.6 ? "C" : "D";
+    if (v === "X") mouth(p, "smile", mx, hy + (X.sello && moustache ? 25 : 21) * u, u, k);
+    else if (v === "A") p.stroke([[mx - 8 * k * u, y0 + 2 * u], [mx + 8 * k * u, y0 + 2 * u]], 4.4 * u);
+    else if (v === "B") dmouth(p, mx, y0, 10 * k * u, 5.5 * k * u, u);
+    else if (v === "C") dmouth(p, mx, y0, 11.5 * k * u, 10 * k * u, u);
+    else if (v === "D") dmouth(p, mx, y0, 13 * k * u, 15 * k * u, u, true);
+    else if (v === "E") full(7.5, 8, 3);
+    else if (v === "F") full(5, 5.5, 3);
+    else if (v === "G") { dmouth(p, mx, y0, 9 * k * u, 6 * k * u, u); p.stroke([[mx - 7 * k * u, y0 + 4 * u], [mx + 7 * k * u, y0 + 4 * u]], 3 * u); }
+    else dmouth(p, mx, y0, 10.5 * k * u, 11 * k * u, u, true);
+  } else mouth(p, F.mouth, hx + 33 * u, hy + (X.sello && moustache ? 25 : 21) * u, u, 0.62);""")
 open(p,'w',encoding='utf-8').write(s); print('ok')
 
 # sentado de verdad en el 2D (trono o banco): la cadera sube hasta el asiento
