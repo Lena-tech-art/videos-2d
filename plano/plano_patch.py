@@ -78,6 +78,22 @@ rep("""    if (o.hat === "hair" && !side && (o as any).nucaPropia) {""","""    i
 rep('if (X.beard) beardFront(p, mx, cy, u, X.beard, X.beardStyle ?? "full");','const ojon = X.sello && (expr === "shock" || expr === "scared") ? 1 : 0;\n  if (X.beard) beardFront(p, mx, cy + ojon * 5 * u, u, X.beard, X.beardStyle ?? "full");')
 rep('mouth(p, F.mouth, mx, my + baja * u, u,','mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u,')
 rep('bigote(p, mx, cy + (abierta ? 14 : 16.5) * u, u, moustache);','bigote(p, mx, cy + ((abierta ? 14 : 16.5) + ojon * 3) * u, u, moustache);')
+# boca que habla con la voz (14 dic. 2026): globalThis.BOCA_HABLA = forma "A".."H"/"X" (de bocas_texto.py) o número 0..1 (volumen); null = cara normal
+rep('  mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X.sello && F.mouth === "O" ? 0.68 : X.sello && F.mouth === "laugh" ? 0.82 : 1);',
+"""  const hb: any = (globalThis as any).BOCA_HABLA ?? null;
+  if (typeof hb === "string") {
+    const y0 = my + (moustache && X.sello ? 5 : 1) * u, full = (rx: number, ry: number, dy = 0) => { p.ell(mx, y0 + dy * u, rx * u, ry * u, MOUTH, 0); p.ell(mx, y0 + dy * u, rx * u, ry * u, null, 3 * u); };
+    if (hb === "X") mouth(p, "smile", mx, my + (moustache && X.sello ? 6 : 0) * u, u, 0.9);
+    else if (hb === "A") p.stroke([[mx - 8 * u, y0 + 2 * u], [mx + 8 * u, y0 + 2 * u]], 4.4 * u);
+    else if (hb === "B") dmouth(p, mx, y0, 10 * u, 5.5 * u, u);
+    else if (hb === "C") dmouth(p, mx, y0, 11.5 * u, 10 * u, u);
+    else if (hb === "D") dmouth(p, mx, y0, 13 * u, 15 * u, u, true);
+    else if (hb === "E") full(7.5, 8, 4);
+    else if (hb === "F") full(5, 5.5, 4);
+    else if (hb === "G") { dmouth(p, mx, y0, 9 * u, 6 * u, u); p.stroke([[mx - 7 * u, y0 + 5 * u], [mx + 7 * u, y0 + 5 * u]], 3 * u); }
+    else dmouth(p, mx, y0, 10.5 * u, 11 * u, u, true);
+  } else if (hb != null) { if (hb < 0.08) mouth(p, "smile", mx, my + (moustache && X.sello ? 6 : 0) * u, u, 0.9); else dmouth(p, mx, my + (moustache && X.sello ? 5 : 1) * u, (8 + 6 * hb) * u, (3.5 + 14 * hb) * u, u, hb > 0.4); }
+  else mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X.sello && F.mouth === "O" ? 0.68 : X.sello && F.mouth === "laugh" ? 0.82 : 1);""")
 open(p,'w',encoding='utf-8').write(s); print('ok')
 
 # sentado de verdad en el 2D (trono o banco): la cadera sube hasta el asiento
