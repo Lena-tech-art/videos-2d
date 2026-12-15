@@ -575,7 +575,20 @@ var PLANO = (() => {
     if (X2.beard) beardFront(p, mx, cy + ojon * 5 * u, u, X2.beard, X2.beardStyle ?? "full");
     const abierta = F.mouth === "O" || F.mouth === "laugh";
     const baja = !X2.sello ? 0 : F.mouth === "O" ? moustache ? 4.5 : 4 : F.mouth === "laugh" ? moustache ? 4 : -1 : moustache ? 6 : 0;
-    mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X2.sello && F.mouth === "O" ? 0.68 : X2.sello && F.mouth === "laugh" ? 0.82 : 1);
+    const hb = typeof globalThis !== "undefined" && globalThis.BOCA_HABLA != null ? globalThis.BOCA_HABLA : null; // boca que se mueve con la voz (0 cerrada .. 1 abierta)
+    if (typeof hb === "string") { // formas de boca de Rhubarb Lip Sync (A..H, X), 14 dic. 2026
+      const y0 = my + (moustache && X2.sello ? 5 : 1) * u, full = (rx, ry, dy = 0) => { p.ell(mx, y0 + dy * u, rx * u, ry * u, MOUTH, 0); p.ell(mx, y0 + dy * u, rx * u, ry * u, null, 3 * u); };
+      if (hb === "X") mouth(p, "smile", mx, my + (moustache && X2.sello ? 6 : 0) * u, u, 0.9);
+      else if (hb === "A") p.stroke([[mx - 8 * u, y0 + 2 * u], [mx + 8 * u, y0 + 2 * u]], 4.4 * u);
+      else if (hb === "B") dmouth(p, mx, y0, 10 * u, 5.5 * u, u);
+      else if (hb === "C") dmouth(p, mx, y0, 11.5 * u, 10 * u, u);
+      else if (hb === "D") dmouth(p, mx, y0, 13 * u, 15 * u, u, true);
+      else if (hb === "E") full(7.5, 8, 4);
+      else if (hb === "F") full(5, 5.5, 4);
+      else if (hb === "G") { dmouth(p, mx, y0, 9 * u, 6 * u, u); p.stroke([[mx - 7 * u, y0 + 5 * u], [mx + 7 * u, y0 + 5 * u]], 3 * u); }
+      else dmouth(p, mx, y0, 10.5 * u, 11 * u, u, true);
+    } else if (hb != null) { if (hb < 0.08) mouth(p, "smile", mx, my + (moustache && X2.sello ? 6 : 0) * u, u, 0.9); else dmouth(p, mx, my + (moustache && X2.sello ? 5 : 1) * u, (8 + 6 * hb) * u, (3.5 + 14 * hb) * u, u, hb > 0.4); }
+    else mouth(p, F.mouth, mx, my + (baja + ojon * 3) * u, u, X2.sello && F.mouth === "O" ? 0.68 : X2.sello && F.mouth === "laugh" ? 0.82 : 1);
     if (moustache && X2.sello) bigote(p, mx, cy + ((abierta ? 14 : 16.5) + ojon * 3) * u, u, moustache);
     else if (moustache) for (const s of [-1, 1])
       taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
@@ -2322,7 +2335,7 @@ var PLANO = (() => {
     });
   }
   function extras(o, c) {
-    const fem = (!c.barba || c.barba === "ninguna") && (c.ropa === "vestido" || c.ropa === "holandesa" || ["melena", "mono", "trenzas", "colitas"].includes(c.pelo) || ["lazo", "flor", "diadema", "sombrerito", "cofia"].includes(c.accesorio));
+    const fem = (!c.barba || c.barba === "ninguna") && (c.ropa === "vestido" || c.ropa === "holandesa" || ["melena", "mono", "trenzas", "colitas", "cola", "rizos", "cerquillo", "mediacola", "dosmonos", "panoleta"].includes(c.pelo) || ["lazo", "flor", "diadema", "sombrerito", "cofia"].includes(c.accesorio));
     if (fem) {
       o.fem = true;
       o.sinPanuelo = true;
@@ -2364,12 +2377,26 @@ var PLANO = (() => {
       if (fem && (pelo === "trenzas" || pelo === "colitas" || pelo === "mono")) disco(p, G, G.side ? -7 : 0, -3, 54, 48, cp, 3.6);
       if (pelo === "melena") forma(p, G, [...arco(-54, 54, -8, 50), [58, 22], [56, 40], [44, 50], [30, 43], [-30, 43], [-44, 50], [-56, 40], [-58, 22]], cp);
       if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) forma(p, G, [[s * 44, -22], [s * 70, -8], [s * 72, 16], [s * 60, 34], [s * 56, 8], [s * 40, -4]], cp);
+      // peinados nuevos (14 dic. 2026)
+      const sd = G.side ? -1 : 1;
+      if (pelo === "cola" || pelo === "dosmonos" || pelo === "panoleta") disco(p, G, G.side ? -7 : 0, -3, 54, 48, cp, 3.6);
+      if (pelo === "cola") forma(p, G, [[-sd * 22, -58], [-sd * 46, -66], [-sd * 70, -56], [-sd * 84, -30], [-sd * 88, 4], [-sd * 84, 38], [-sd * 74, 62], [-sd * 62, 54], [-sd * 60, 22], [-sd * 58, -8], [-sd * 50, -30], [-sd * 30, -44]], cp);
+      if (pelo === "rizos") { for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, r = 66; disco(p, G, Math.cos(a) * r, -10 + Math.sin(a) * r * 0.9, 20, 18, cp, 3); } disco(p, G, 0, -10, 70, 62, cp, 0); }
+      if (pelo === "cerquillo" || pelo === "mediacola") forma(p, G, [...arco(-54, 54, -8, 50), [58, 22], [56, 40], [44, 50], [30, 43], [-30, 43], [-44, 50], [-56, 40], [-58, 22]], cp);
     };
     o.cabeza = (p, G) => {
       prev.cabeza?.(p, G);
       if (pelo === "trenzas") for (const s of G.side ? [-1] : [-1, 1]) trenza(p, G, s, cp, ca);
       if (pelo === "colitas") for (const s of G.side ? [-1] : [-1, 1]) disco(p, G, s * 47, -18, 6.5, 6.5, ca, 2.4);
       if (pelo === "mono") p.stroke([[G.hx - 13 * G.u, G.hc - 46 * G.u], [G.hx + 13 * G.u, G.hc - 46 * G.u]], 4 * G.u, ca);
+      const sd2 = G.side ? -1 : 1;
+      if (pelo === "cola") disco(p, G, -sd2 * 40, -50, 7.5, 7.5, ca, 2.4);
+      if (pelo === "cerquillo") { forma(p, G, [[-46, -24], [-48, -36], [-38, -48], [-20, -54], [0, -56], [20, -54], [38, -48], [48, -36], [46, -24], [32, -26], [16, -23], [0, -26], [-16, -23], [-32, -26]], c.colorCerquillo || cp, 3); for (const x of [-24, -8, 8, 24]) p.stroke([[G.hx + x * G.u, G.hc - 44 * G.u], [G.hx + (x + 1) * G.u, G.hc - 30 * G.u]], 2.4 * G.u, "rgba(0,0,0,0.25)"); }
+      if (pelo === "mediacola") { disco(p, G, 0, -62, 15, 11, cp, 3); p.stroke([[G.hx - 9 * G.u, G.hc - 54 * G.u], [G.hx + 9 * G.u, G.hc - 54 * G.u]], 4 * G.u, ca); }
+      if (pelo === "dosmonos") for (const s of G.side ? [-1] : [-1, 1]) { disco(p, G, s * 40, -50, 18, 17, cp, 3); p.stroke([[G.hx + s * 28 * G.u, G.hc - 40 * G.u], [G.hx + s * 34 * G.u, G.hc - 36 * G.u]], 4 * G.u, ca); }
+      if (pelo === "panoleta") { forma(p, G, [[-60, -6], ...arco(-58, 58, -14, 52), [60, -6], [48, -20], [0, -30], [-48, -20]], ca, 3.2);
+        for (let i = 0; i < 5; i++) disco(p, G, -36 + i * 18, -40 + Math.abs(i - 2) * 4, 3.5, 3.5, "#ffffff", 0);
+        forma(p, G, [[sd2 * 56, -8], [sd2 * 78, -2], [sd2 * 72, 14], [sd2 * 58, 4]], ca, 3); forma(p, G, [[sd2 * 56, -8], [sd2 * 70, 18], [sd2 * 58, 26], [sd2 * 52, 6]], ca, 3); }
       if (acc === "parche") {
         const dx = G.side ? 19 : G.fx, ex = dx + 14;
         p.stroke([[G.hx + (ex - 14) * G.u, G.hc - 12 * G.u], [G.hx - 50 * G.u, G.hc - 26 * G.u]], 3.2 * G.u, INK);
@@ -2417,7 +2444,7 @@ var PLANO = (() => {
     return o;
   }
   function mujer(o, c) {
-    const col = o.jacket, falda_ = (c.abajo || "falda") === "falda", abajo = falda_ ? c.ropa === "traje" ? mul(col, [0.72, 0.72, 0.8]) : "#3b5ba9" : o.pants;
+    const col = o.jacket, falda_ = (c.abajo || "falda") === "falda", abajo = falda_ ? c.ropa === "traje" ? (c.colorAbajo || mul(col, [0.72, 0.72, 0.8])) : (c.colorAbajo || "#3b5ba9") : (c.colorAbajo || o.pants); // colorAbajo: color de la falda o el pantalón (14 dic. 2026)
     o.talle = 0.84;
     o.manga = col;
     o.pants = falda_ ? o.skin : abajo;

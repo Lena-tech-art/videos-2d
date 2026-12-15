@@ -378,7 +378,7 @@ function dibPersonajeBase(ctx,c,cx,by,alto,lf){
   if(c.pose==='tijeras'&&P.diseno!=='plano')c={...c,pose:'señala'};
   // diseño plano (personajes del 3D): solo si el proyecto lo pide con "diseno":"plano"
   if(P.diseno==='plano'&&typeof PLANO!=='undefined'&&PLANO.soporta(c)){
-    PLANO.dibujar(ctx,c,cx,by,alto,lf,FXon('sombras')&&FXC?Math.max(-30,Math.min(30,(cx-FXC.luz[0])/12)):null);
+    globalThis.BOCA_HABLA=c.habla?bocaNivel(lf):null;PLANO.dibujar(ctx,c,cx,by,alto,lf,FXon('sombras')&&FXC?Math.max(-30,Math.min(30,(cx-FXC.luz[0])/12)):null);globalThis.BOCA_HABLA=null;
     if(c.cara==='mareado'){const s=alto/300,t=lf/30,hx=cx+Math.sin(t*2.6)*7*s,hy=by-alto*0.93;ctx.save();for(let i=0;i<3;i++){const a=t*3+i*2.094,x=hx+Math.cos(a)*62*s,y=hy+Math.sin(a)*14*s,r=11*s;ctx.beginPath();for(let j=0;j<10;j++){const rr=j%2?r*0.45:r,aa=-Math.PI/2+j*Math.PI/5;ctx.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr)}ctx.closePath();ctx.fillStyle='#FFD93D';ctx.fill();ctx.lineWidth=3*s;ctx.strokeStyle=INK;ctx.stroke()}ctx.restore()}
     if(c.conejos)dibConejosPersonaje(ctx,c,cx,by,alto,lf);return}
   if(P.sombreado===false)return dibPersonaje0(ctx,c,cx,by,alto,lf);
@@ -2942,6 +2942,8 @@ function fxEscena(ctx,s,lf,dur){if(P.efectos===false)return;const t=lf/FPS;ctx.s
   // hojas de papel que vuelan (escenas con libro)
   if((s.grafico||{}).icono==='libro'){for(let i=0;i<3;i++){const u=((t*0.22+i*0.33)%1),x=W*1.1-u*W*1.3,y=SAFE.top+260+i*230+Math.sin(t*2+i)*50,r=t*1.5+i;ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(1,0.6+0.4*Math.abs(Math.cos(t*3+i)));ctx.fillStyle='#FBF7EE';ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.fillRect(-40,-52,80,104);ctx.strokeRect(-40,-52,80,104);ctx.strokeStyle='rgba(0,0,0,0.25)';ctx.lineWidth=3;for(let j=0;j<5;j++){ctx.beginPath();ctx.moveTo(-28,-34+j*16);ctx.lineTo(28,-34+j*16);ctx.stroke()}ctx.restore()}}
   ctx.restore()}
+// boca que habla con la voz (14 dic. 2026): el personaje con "habla": true mueve la boca; la escena trae "bocas" = [[segundo, forma A..H/X], ...] (de bocas_texto.py) o "boca" = volumen por cuadro (0..1); sin datos, la boca se mueve sola
+let ESC_ACTUAL=null;function bocaNivel(lf){const bs=ESC_ACTUAL&&ESC_ACTUAL.bocas;if(bs&&bs.length){const tt=lf/30;let v='X';for(const [a,f] of bs){if(a<=tt)v=f;else break}return v}const b=ESC_ACTUAL&&ESC_ACTUAL.boca;if(!b||!b.length)return Math.abs(Math.sin(lf*0.45))*0.6;return b[Math.min(b.length-1,Math.max(0,lf))]||0}
 // transiciones nuevas (14 dic. 2026): rasgado, quemado, humo, barrido, tinta, onda. Mezclan el último cuadro de la escena anterior (A) con la nueva (B)
 const TR_NUEVAS=['rasgado','quemado','humo','barrido','tinta','onda'],TR_ORDEN=['iris','rasgado','cortina','quemado','destello','humo','pagina','barrido','tinta','onda'];
 const _trC=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};let _trA,_trB,_trS,_trR,_trM,_trBo;
@@ -2994,7 +2996,7 @@ function camMov(s,lf,dur){const m=s.mov||'paneo',u=Math.min(1,lf/Math.max(1,dur-
   for(const t0 of tiempos){const d=t-t0;if(d>=0&&d<0.35){const a=(1-d/0.35)*16;dx+=Math.sin(d*90)*a;dy+=Math.cos(d*70)*a*0.6}}
   return {z,dx,dy,ax:W/2,ay:s.movY||1250}}
 function aplicaCam(ctx,cm){ctx.translate(cm.dx,cm.dy);if(cm.z!==1){ctx.translate(cm.ax,cm.ay);ctx.scale(cm.z,cm.z);ctx.translate(-cm.ax,-cm.ay)}}
-function dibEscena(ctx,s,lf,dur){
+function dibEscena(ctx,s,lf,dur){ESC_ACTUAL=s;
   SAFE=ZONAS[P.zona]||ZONAS.normal;
   // paneo: la cámara se desliza de un lado al otro (cada escena al revés de la anterior); el escenario va un poco ampliado para que no se vean los bordes
   const cm=camMov(s,lf,dur),pan=P.paneo!==false&&(!s.mov||s.mov==='paneo'||s.mov==='diagonal')?55*Math.cos(Math.PI*Math.min(1,lf/Math.max(1,dur-1)))*(P.escenas.indexOf(s)%2?-1:1):0;
