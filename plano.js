@@ -636,7 +636,20 @@ var PLANO = (() => {
     else taper(p, [ex + 8 * u, by + dI * u + (X2.sello ? 4 * u : 0)], [ex - 7 * u, by - u + dO * u + (X2.sello ? 4 * u : 0)], (X2.sello ? 8.5 : 5) * u, (X2.sello ? 4.2 : 2.5) * u, X2.sello ? X2.cejaCol : INK);
     if (!X2.sello) p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
     if (X2.beard) p.poly(X2.beardStyle === "long" ? [[hx + 20 * u, hy + 22 * u], [hx + 42 * u, hy + 24 * u], [hx + 30 * u, hy + 90 * u]] : X2.beardStyle === "goatee" ? [[hx + 28 * u, hy + 27 * u], [hx + 40 * u, hy + 27 * u], [hx + 34 * u, hy + 44 * u]] : [[hx - 5 * u, hy + 6 * u], [hx + 44 * u, hy + 18 * u], [hx + 36 * u, hy + 50 * u], [hx + 5 * u, hy + 44 * u]], X2.beard, 2.8 * u);
-    mouth(p, F.mouth, hx + 33 * u, hy + (X2.sello && moustache ? 25 : 21) * u, u, 0.62);
+    const hbS = globalThis.BOCA_HABLA ?? null; // boca de perfil que habla (14 dic. 2026)
+    if (hbS != null) {
+      const mx = hx + 33 * u, y0 = hy + (X2.sello && moustache ? 24 : 20) * u, k = 0.62, full = (rx, ry, dy = 0) => { p.ell(mx, y0 + dy * u, rx * k * u, ry * k * u, MOUTH, 0); p.ell(mx, y0 + dy * u, rx * k * u, ry * k * u, null, 3 * u); };
+      const v = typeof hbS === "string" ? hbS : hbS < 0.08 ? "X" : hbS < 0.3 ? "B" : hbS < 0.6 ? "C" : "D";
+      if (v === "X") mouth(p, "smile", mx, hy + (X2.sello && moustache ? 25 : 21) * u, u, k);
+      else if (v === "A") p.stroke([[mx - 8 * k * u, y0 + 2 * u], [mx + 8 * k * u, y0 + 2 * u]], 4.4 * u);
+      else if (v === "B") dmouth(p, mx, y0, 10 * k * u, 5.5 * k * u, u);
+      else if (v === "C") dmouth(p, mx, y0, 11.5 * k * u, 10 * k * u, u);
+      else if (v === "D") dmouth(p, mx, y0, 13 * k * u, 15 * k * u, u, true);
+      else if (v === "E") full(7.5, 8, 3);
+      else if (v === "F") full(5, 5.5, 3);
+      else if (v === "G") { dmouth(p, mx, y0, 9 * k * u, 6 * k * u, u); p.stroke([[mx - 7 * k * u, y0 + 4 * u], [mx + 7 * k * u, y0 + 4 * u]], 3 * u); }
+      else dmouth(p, mx, y0, 10.5 * k * u, 11 * k * u, u, true);
+    } else mouth(p, F.mouth, hx + 33 * u, hy + (X2.sello && moustache ? 25 : 21) * u, u, 0.62);
     if (moustache && X2.sello) p.poly(curve([hx + 44 * u, hy + 16 * u], [hx + 34 * u, hy + 12.5 * u], [hx + 22 * u, hy + 21 * u]).concat(curve([hx + 22 * u, hy + 21 * u], [hx + 34 * u, hy + 19 * u], [hx + 44 * u, hy + 18.5 * u])), moustache, 1.1 * u);
     else if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + (stout ? 11.5 : 16) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
     if (expr === "nervous") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
